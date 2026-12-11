@@ -210,7 +210,7 @@ HOME_SUMMARY = (
     "post-viral and chronic complex conditions, including Long COVID, PACVS, ME/CFS, POTS, MCAS, "
     "Lyme / PTLDS and Gulf War Illness. It is built from public data: PubMed for the literature feeds, "
     "ClinicalTrials.gov for trial records, and Open Targets, HPO, ChEMBL and DGIdb for the disease "
-    "database, alongside biomarker atlases with DOI citations. All data is CC BY 4.0, and the tracker "
+    "database, alongside biomarker atlases with DOI citations. Our compiled data is CC BY 4.0, and the tracker "
     "is maintained by Open Source Medicine Foundation Inc."
 )
 HERO_LEDE_RE = re.compile(r'(<section class="page-hero">.*?</h1>)(\s*<p>.*?</p>)?', re.S)
