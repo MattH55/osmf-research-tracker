@@ -1,0 +1,69 @@
+name: Weekly Search Console report
+
+# Lists the OSMF network pages that show up in Google a lot but get few clicks,
+# and posts them as one GitHub issue (labelled search-console) that is updated
+# every week. Read-only: nothing is changed on the sites or in Search Console.
+#
+# Setup (once): add the repository secret GSC_SERVICE_ACCOUNT_JSON — see
+# network/README.md, "Weekly Search Console report". Until it exists this
+# workflow skips with a notice instead of failing.
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"   # Mondays 14:00 UTC (8:00 in Saskatchewan / Alberta winter time)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for credentials
+        id: creds
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$GSC_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::notice::GSC_SERVICE_ACCOUNT_JSON is not set; skipping the Search Console report."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.creds.outputs.ready == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Build the report
+        if: steps.creds.outputs.ready == 'true'
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: |
+          pip install --quiet google-auth requests
+          python scripts/search_console_report.py --out report.md
+          head -c 60000 report.md > body.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post or update the weekly issue
+        if: steps.creds.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh label create search-console --repo "$REPO" --color 1d76db \
+            --description "Weekly Search Console report" 2>/dev/null || true
+          title="Search report: week of $(date -u +%Y-%m-%d)"
+          number=$(gh issue list --repo "$REPO" --label search-console --state open \
+                     --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --repo "$REPO" --title "$title" --body-file body.md
+            gh issue comment "$number" --repo "$REPO" --body "Updated with the report for the week of $(date -u +%Y-%m-%d)."
+          else
+            gh issue create --repo "$REPO" --title "$title" --label search-console --body-file body.md
+          fi

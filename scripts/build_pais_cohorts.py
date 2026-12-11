@@ -445,7 +445,7 @@ def html_doc(title, body, extra_head="", eyebrow=None):
             f"<div class=footer-links>"
             f"<a href=https://opensourcemed.info>OSMF</a>"
             f"<a href=https://research.opensourcemed.info/>Research Platform</a>"
-            f"<a href=https://spikeprotein.site>SpikeProtein.site</a>"
+            f"<a href=https://vaccinedatanavigator.org/antigens/spike/>Spike protein hub</a>"
             f"<a href=https://vaccinedatanavigator.org>Vaccine Data Navigator</a>"
             f"<a href=https://pacvssummit.org>PACVS Research Summit</a>"
             f"</div><div class=footer-note>Automated daily via GitHub Actions. Data from PubMed (NLM). Not medical advice.</div>"
