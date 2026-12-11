@@ -12,10 +12,11 @@ Run after any generator that writes HTML:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
-from datetime import date
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -290,8 +291,87 @@ def held_from_sitemap(page: Path, released: tuple[str, ...]) -> bool:
     return not (released and rel.startswith(released))
 
 
+# Per-URL <lastmod>: the date a page's *content* last changed. File mtimes are
+# useless in CI (checkout sets them all to "now") and git commit dates are too:
+# the daily run rewrites ~500 pages whose only change is a "Retrieved <date>" /
+# "Last updated <date>" stamp. So the sitemap keeps a ledger of a normalised
+# content hash per page (data/sitemap-lastmod.json, committed by the daily
+# workflow's `git add data/*.json`); a page's date moves only when that hash
+# changes. Pages new to the ledger get today's date (UTC).
+LASTMOD_LEDGER = ROOT / "data" / "sitemap-lastmod.json"
+_CHROME_BLOCKS = re.compile(
+    r"<!-- (OSMF_UI_HEAD|OSMF_UI_HEADER|OSMF_UI_FOOTER|OSMF_CITE)_START -->.*?<!-- \1_END -->", re.S)
+_NON_CONTENT = re.compile(
+    r"<script\b[^>]*>.*?</script\s*>|<style\b[^>]*>.*?</style\s*>|<!--.*?-->", re.I | re.S)
+_MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+_DATE_STAMP = re.compile(
+    r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2} (?:%s) \d{4}\b|\b(?:%s) \d{1,2}, \d{4}\b" % (_MONTHS, _MONTHS))
+
+
+def content_fingerprint(markup: str) -> str:
+    """sha256 of what a reader sees: title, meta description and body text/markup,
+    minus shared site chrome, scripts (incl. JSON-LD), styles, comments and
+    date stamps. Rebuilding a page with unchanged data keeps the same hash."""
+    markup = markup.replace("\r\n", "\n")
+    title = re.search(r"<title\b[^>]*>(.*?)</title\s*>", markup, re.I | re.S)
+    desc = re.search(r"<meta\b[^>]*\bname\s*=\s*['\"]?description\b[^>]*>", markup, re.I)
+    body = re.search(r"<body\b[^>]*>(.*)</body\s*>", markup, re.I | re.S)
+    body = body.group(1) if body else markup
+    body = _CHROME_BLOCKS.sub(" ", body)
+    body = _NON_CONTENT.sub(" ", body)
+    body = _DATE_STAMP.sub(" ", body)
+    text = "\n".join([title.group(1) if title else "", desc.group(0) if desc else "", body])
+    return hashlib.sha256(re.sub(r"\s+", " ", text).strip().encode("utf-8")).hexdigest()
+
+
+def load_lastmod_ledger() -> dict[str, dict]:
+    try:
+        return json.loads(LASTMOD_LEDGER.read_text(encoding="utf-8")).get("pages", {})
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def save_lastmod_ledger(entries: dict[str, dict]) -> bool:
+    data = {
+        "_about": "Sitemap <lastmod> ledger written by scripts/build_site_seo.py: "
+                  "path -> normalised content sha256 + the date that hash first appeared.",
+        "pages": {k: entries[k] for k in sorted(entries)},
+    }
+    output = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    if LASTMOD_LEDGER.exists() and LASTMOD_LEDGER.read_text(encoding="utf-8") == output:
+        return False
+    LASTMOD_LEDGER.write_text(output, encoding="utf-8")
+    return True
+
+
+_CANONICAL_TAG = re.compile(r"<link\b[^>]*\brel\s*=\s*['\"]?canonical\b[^>]*>", re.I)
+_HREF = re.compile(r"\bhref\s*=\s*['\"]([^'\"]+)['\"]", re.I)
+
+
+def sitemap_loc(page: Path, markup: str) -> str | None:
+    """The URL to list for this page: its own <link rel=canonical> (so e.g.
+    compare/index.html is listed as /compare/ when that is its canonical).
+    None when the page canonicalises to a different page or host: duplicates
+    don't belong in a sitemap."""
+    own = url_for(page)
+    tag = _CANONICAL_TAG.search(markup)
+    match = _HREF.search(tag.group(0)) if tag else None
+    href = html.unescape(match.group(1)).strip() if match else own
+    if href.startswith("/"):
+        href = ORIGIN + href
+    same_page = {own}
+    if own.endswith("/index.html"):
+        same_page.add(own[: -len("index.html")])
+    return href if href in same_page else None
+
+
 def build_sitemap(pages: list[Path], redirects: set[Path], check: bool) -> bool:
-    today = date.today().isoformat()
+    today = datetime.now(timezone.utc).date().isoformat()
+    ledger = load_lastmod_ledger()
+    new_ledger: dict[str, dict] = {}
+    locs: dict[Path, str] = {}
+    seen_locs: set[str] = set()
+    canonical_elsewhere = 0
     urls = []
     noindex_count = 0
     held_count = 0
@@ -304,14 +384,27 @@ def build_sitemap(pages: list[Path], redirects: set[Path], check: bool) -> bool:
             continue
         try:
             markup = page.read_text(encoding="utf-8")
-            if is_noindex(markup):
-                noindex_count += 1
-                continue
-        except Exception:
-            pass
+        except (OSError, UnicodeDecodeError):
+            continue
+        if is_noindex(markup):
+            noindex_count += 1
+            continue
+        loc = sitemap_loc(page, markup)
+        if loc is None or loc in seen_locs:
+            canonical_elsewhere += 1
+            continue
+        seen_locs.add(loc)
+        locs[page] = loc
+        rel = page.relative_to(ROOT).as_posix()
+        digest = content_fingerprint(markup)
+        prior = ledger.get(rel) or {}
+        lastmod = prior.get("lastmod") if prior.get("sha256") == digest and prior.get("lastmod") else today
+        new_ledger[rel] = {"sha256": digest, "lastmod": lastmod}
         urls.append(page)
     if noindex_count:
         print(f"  sitemap: excluded {noindex_count} noindex-flagged page(s)")
+    if canonical_elsewhere:
+        print(f"  sitemap: excluded {canonical_elsewhere} page(s) whose canonical is another URL")
     if held_count:
         print(f"  sitemap: held back {held_count} page(s) under {', '.join(SITEMAP_HELD_PREFIXES)}")
 
@@ -337,8 +430,8 @@ def build_sitemap(pages: list[Path], redirects: set[Path], check: bool) -> bool:
     for page in urls:
         lines.extend([
             "  <url>",
-            f"    <loc>{url_for(page)}</loc>",
-            f"    <lastmod>{today}</lastmod>",
+            f"    <loc>{html.escape(locs[page], quote=False)}</loc>",
+            f"    <lastmod>{new_ledger[page.relative_to(ROOT).as_posix()]['lastmod']}</lastmod>",
             f"    <changefreq>{changefreq_for(page)}</changefreq>",
             f"    <priority>{priority_for(page):.1f}</priority>",
             "  </url>",
@@ -347,8 +440,10 @@ def build_sitemap(pages: list[Path], redirects: set[Path], check: bool) -> bool:
     output = "\n".join(lines) + "\n"
     target = ROOT / "sitemap.xml"
     changed = not target.exists() or target.read_text(encoding="utf-8") != output
-    if changed and not check:
-        target.write_text(output, encoding="utf-8")
+    if not check:
+        if changed:
+            target.write_text(output, encoding="utf-8")
+        save_lastmod_ledger(new_ledger)
     return changed
 
 

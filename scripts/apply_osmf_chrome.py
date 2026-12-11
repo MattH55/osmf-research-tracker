@@ -8,7 +8,10 @@
 2. Add a "Cite this page" + Substack block before the footer of every
    public root-level page that lacks one (marked OSMF_CITE_START/END).
 3. Add Dataset JSON-LD to the hub pages that expose JSON data
-   (marked OSMF_DATASET_START/END).
+   (marked OSMF_DATASET_START/END); creator/publisher reference the OSMF
+   Organization by @id and dateModified comes from the data files.
+4. Write the direct-answer summary under the homepage <h1>
+   (marked OSMF_SUMMARY_START/END).
 
 Run from repo root:  python scripts/apply_osmf_chrome.py [--check]
 """
@@ -152,22 +155,75 @@ DATASETS = {
 }
 
 
+ORG_REF = {"@id": "https://opensourcemed.info/#org"}  # defined once on opensourcemed.info
+
+
+def dataset_date_modified(urls: list[str]) -> str | None:
+    """Latest refresh date (YYYY-MM-DD) recorded inside the dataset's own JSON
+    files ("last_updated" / "last_run"), or None when no file records one."""
+    dates = []
+    for u in urls:
+        if not u.startswith(ORIGIN + "/"):
+            continue
+        try:
+            data = json.loads((ROOT / u[len(ORIGIN) + 1:]).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(data, dict):
+            stamp = data.get("last_updated") or data.get("last_run")
+            if isinstance(stamp, str) and re.match(r"\d{4}-\d{2}-\d{2}", stamp):
+                dates.append(stamp[:10])
+    return max(dates) if dates else None
+
+
 def dataset_block(name: str) -> str:
     graph = []
     for title, desc, urls in DATASETS[name]:
-        graph.append({
+        node = {
             "@type": "Dataset",
             "name": title,
             "description": desc,
             "url": f"{ORIGIN}/{'' if name == 'index.html' else name}",
             "license": "https://creativecommons.org/licenses/by/4.0/",
             "isAccessibleForFree": True,
-            "creator": {"@type": "Organization", "name": "Open Source Medicine Foundation", "url": "https://opensourcemed.info"},
+            "creator": ORG_REF,
+            "publisher": ORG_REF,
             "keywords": ["long COVID", "ME/CFS", "PACVS", "post-viral syndrome", "biomarkers", "clinical trials"],
             "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": u} for u in urls],
-        })
+        }
+        modified = dataset_date_modified(urls)
+        if modified:
+            node["dateModified"] = modified
+        graph.append(node)
     data = {"@context": "https://schema.org", "@graph": graph}
     return f'{DS_START}\n<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n{DS_END}'
+
+
+# Direct-answer summary under the homepage <h1> (for readers and answer engines).
+# Every claim restates copy already on the site: the hero line, the hub cards
+# (PubMed feeds, ClinicalTrials.gov trials, Open Targets / HPO / ChEMBL / DGIdb,
+# DOI-cited biomarker atlases) and the footer (Data CC BY 4.0; Open Source
+# Medicine Foundation Inc.). No counts, so it never goes stale.
+SUMMARY_START, SUMMARY_END = "<!-- OSMF_SUMMARY_START -->", "<!-- OSMF_SUMMARY_END -->"
+HOME_SUMMARY = (
+    "The Research Tracker is a daily automated feed of peer-reviewed studies and clinical trials on "
+    "post-viral and chronic complex conditions, including Long COVID, PACVS, ME/CFS, POTS, MCAS, "
+    "Lyme / PTLDS and Gulf War Illness. It is built from public data: PubMed for the literature feeds, "
+    "ClinicalTrials.gov for trial records, and Open Targets, HPO, ChEMBL and DGIdb for the disease "
+    "database, alongside biomarker atlases with DOI citations. All data is CC BY 4.0, and the tracker "
+    "is maintained by Open Source Medicine Foundation Inc."
+)
+HERO_LEDE_RE = re.compile(r'(<section class="page-hero">.*?</h1>)(\s*<p>.*?</p>)?', re.S)
+
+
+def inject_home_summary(markup: str) -> str:
+    block = f"{SUMMARY_START}\n  <p>{html.escape(HOME_SUMMARY, quote=False)}</p>\n  {SUMMARY_END}"
+    if SUMMARY_START in markup and SUMMARY_END in markup:
+        pre, rest = markup.split(SUMMARY_START, 1)
+        _, post = rest.split(SUMMARY_END, 1)
+        return pre + block + post
+    # First run: the summary replaces the one-line hero lede it is built from.
+    return HERO_LEDE_RE.sub(lambda m: m.group(1) + "\n  " + block, markup, count=1)
 
 
 def inject_in_head(markup: str, block: str, start: str, end: str) -> str:
@@ -209,6 +265,8 @@ def main() -> int:
             if new != markup:
                 ds_added += 1
             markup = new
+        if page.name == "index.html":
+            markup = inject_home_summary(markup)
         if markup != original and not args.check:
             page.write_text(markup, encoding="utf-8")
     print(f"nav fixed: {nav_fixed}; cite blocks written: {cite_added}; dataset blocks written: {ds_added}")
