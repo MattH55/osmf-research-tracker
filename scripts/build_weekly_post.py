@@ -92,8 +92,8 @@ condition that shares a keyword. When the abstract is missing or too thin to tel
 
 For the summary, write one plain sentence of at most 35 words saying what the paper did and what it reports. \
 Use only what the abstract states. Give numbers only if the abstract gives them. Do not judge whether a \
-treatment works, do not give advice, and do not add context from your own knowledge. For a paper that is not \
-relevant, the summary may be an empty string."""
+treatment works, do not give advice, and do not add context from your own knowledge. When no abstract is available, or the \
+paper is not relevant, return an empty string as the summary."""
 
 SCHEMA = {
     "type": "object",
@@ -206,6 +206,8 @@ class Screener:
         if out.get("relevant") and not out["conditions"]:
             out["relevant"] = False
             out["reason"] = (out.get("reason", "") + " (no tracked condition named)").strip()
+        if not study["abstract"]:
+            out["summary"] = ""   # nothing to summarise from: never describe a paper from its title alone
         out["model"] = resp.model
         return out
 
