@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_DIRS = ("biomarkers", "compare", "trials", "pairs", "digest", "reports", "tools", "embed",
                "chronic-disease-interventions", "disease-intelligence", "ntd", "pais-cohorts", "agents", "feeds",
-               "nondrug", "evidence-gaps", "supplement-safety", "briefs")
+               "nondrug", "evidence-gaps", "supplement-safety", "briefs", "access")
 EXCLUDED_NAMES = {"agents-local.html", "clinical_trials-local.html"}
 SKIP_PARTS = {"ntd-pipeline", "__pycache__", "hospital-ranking", "med-freedom-map", "data", "files"}
 # iframe-able / embedded documents keep their own minimal chrome
@@ -64,10 +64,13 @@ MENUS = [
       "evidence-gaps/", "supplement-safety/", "peptideos/"),
      [("/agents.html", "Therapeutic agents"), ("/tools/repurposing-explorer.html", "Repurposing explorer"),
       ("/nondrug/index.html", "Non-drug evidence map"), ("/evidence-gaps/index.html", "Evidence-gap maps"),
-      ("/supplement-safety/index.html", "Supplement safety"), ("/peptideos/index.html", "PeptideOS")]),
-    ("More", "/digest/index.html", ("pais-", "digest/", "reports/", "briefs/", "embed/", "genetics/", "maps/"),
+      ("/supplement-safety/index.html", "Supplement safety"),
+      ("/disease-intelligence/index.html", "RepurpOS: 100 conditions")]),
+    ("More", "/digest/index.html", ("pais-", "digest/", "reports/", "briefs/", "embed/", "genetics/", "maps/",
+                                    "access/", "medical-freedom-map"),
      [("/pais-cohorts.html", "Cohort database"), ("/genetics/index.html", "Genetics explorer"),
-      ("/maps/index.html", "Access maps"), ("https://open-pv.org/", "OpenPV drug safety signals"), ("/digest/index.html", "Weekly digest"),
+      ("/medical-freedom-map.html", "Medical Freedom Map"), ("/access/index.html", "Treatment access by country"),
+      ("/maps/index.html", "US state law maps"), ("https://open-pv.org/", "OpenPV drug safety signals"), ("/digest/index.html", "Weekly digest"),
       ("/reports/index.html", "Evidence reports"), ("/briefs/index.html", "Printable briefs"),
       ("/embed/index.html", "Embed widget"), ("https://opensourcemed.info/", "opensourcemed.info")]),
 ]
