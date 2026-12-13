@@ -41,6 +41,7 @@ import html
 import json
 import os
 import sys
+import time
 from collections import OrderedDict
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -323,13 +324,16 @@ def to_prosemirror(blocks: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 # ── Substack (unofficial web endpoints) ──────────────────────────────────────
 
-def substack_publish(title: str, subtitle: str, doc: Dict[str, Any], send: bool) -> Dict[str, Any]:
+def substack_publish(title: str, subtitle: str, doc: Dict[str, Any], send: bool,
+                     draft_id: Optional[int] = None) -> Dict[str, Any]:
     import requests
     sid = os.environ.get("SUBSTACK_SID", "").strip()
     if not sid:
         raise RuntimeError("SUBSTACK_SID is not set")
     s = requests.Session()
-    s.headers.update({"User-Agent": "Mozilla/5.0 (weekly-post)", "Content-Type": "application/json"})
+    s.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                                    "Chrome/131.0 Safari/537.36", "Accept": "application/json",
+                      "Content-Type": "application/json"})
     s.cookies.set("substack.sid", sid, domain=".substack.com")
     base = f"https://{PUBLICATION}/api/v1"
 
@@ -337,14 +341,28 @@ def substack_publish(title: str, subtitle: str, doc: Dict[str, Any], send: bool)
         if r.status_code >= 400:
             raise RuntimeError(f"Substack {what} failed: HTTP {r.status_code} {r.text[:300]}")
         return r.json() if r.text else {}
-    me = check(s.get("https://substack.com/api/v1/user/profile/self", timeout=30), "login check")
+    me = None
+    for attempt in range(4):   # Substack's bot protection sometimes challenges datacentre addresses
+        r = s.get("https://substack.com/api/v1/user/profile/self", timeout=30)
+        if r.status_code == 403 and "Just a moment" in r.text and attempt < 3:
+            time.sleep(20 * (attempt + 1))
+            continue
+        if r.status_code == 403 and "Just a moment" in r.text:
+            raise RuntimeError("Substack's bot protection blocked this machine (Cloudflare challenge); "
+                               "run the script from another network or paste the post by hand")
+        me = check(r, "login check")
+        break
     user_id = me.get("id")
     if not user_id:
         raise RuntimeError("Substack login check returned no user id; the cookie has probably expired")
-    draft = check(s.post(f"{base}/drafts", timeout=60, data=json.dumps({
-        "draft_title": title, "draft_subtitle": subtitle, "draft_body": json.dumps(doc),
-        "draft_bylines": [{"id": user_id, "is_guest": False}], "audience": "everyone", "type": "newsletter",
-        "section_chosen": True, "draft_section_id": None, "write_comment_permissions": "everyone"})), "draft creation")
+    fields = {"draft_title": title, "draft_subtitle": subtitle, "draft_body": json.dumps(doc),
+              "draft_bylines": [{"id": user_id, "is_guest": False}], "audience": "everyone", "type": "newsletter",
+              "section_chosen": True, "draft_section_id": None, "write_comment_permissions": "everyone"}
+    if draft_id:   # an earlier draft of this issue: bring it up to date so it matches the saved log
+        draft = check(s.put(f"{base}/drafts/{draft_id}", timeout=60, data=json.dumps(fields)), "draft update")
+        draft.setdefault("id", draft_id)
+    else:
+        draft = check(s.post(f"{base}/drafts", timeout=60, data=json.dumps(fields)), "draft creation")
     draft_id = draft.get("id")
     if not draft_id:
         raise RuntimeError(f"Substack returned no draft id: {str(draft)[:300]}")
@@ -378,10 +396,15 @@ def main(argv=None) -> int:
     iso = end.isocalendar()
     issue_id = f"{iso[0]}-W{iso[1]:02d}"
     state = load_state()
-    if args.publish != "none" and issue_id in state["published"]:
-        print(f"{issue_id} was already published ({state['published'][issue_id].get('post_url') or 'draft'}); nothing to do")
+    prior = state["published"].get(issue_id, {})
+    if args.publish != "none" and prior.get("sent"):
+        print(f"{issue_id} was already published ({prior.get('post_url')}); nothing to do")
         return 0
-    first = not state["screened_pmids"]
+    if args.publish == "draft" and prior.get("draft_id"):
+        print(f"{issue_id} already has a draft ({prior.get('draft_url')}); nothing to do")
+        return 0
+    # Re-running an issue must give the same window, so only earlier issues count.
+    first = not any(iid != issue_id for iid in state["screened_pmids"].values())
     start = end - dt.timedelta(days=6 if first else 13)
     already = {p for p, iid in state["screened_pmids"].items() if iid != issue_id}
     studies = collect(bd.load_feeds(), start, end, already)
@@ -441,7 +464,8 @@ def main(argv=None) -> int:
             rc = 1
         else:
             try:
-                res = substack_publish(title, subtitle, to_prosemirror(blocks), send=args.publish == "send")
+                res = substack_publish(title, subtitle, to_prosemirror(blocks), send=args.publish == "send",
+                                       draft_id=prior.get("draft_id"))
                 state["published"][issue_id] = {**res, "at": issue["generated"], "kept": len(kept)}
                 print(f"Substack: {'published ' + res.get('post_url', '') if res['sent'] else 'draft created ' + res['draft_url']}")
             except Exception as exc:  # unofficial API: report, keep the files, fail the job
