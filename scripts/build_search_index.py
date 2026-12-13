@@ -19,7 +19,8 @@ import apply_osmf_ui as ui
 
 ROOT = ui.ROOT
 OUT = ROOT / "js" / "generated" / "site-search.json"
-EXTRA_DIRS = ("peptideos", "genetics", "maps")       # public sections with their own chrome
+EXTRA_DIRS = ("genetics", "maps")       # public sections with their own chrome
+# peptideos/ stays online but is left out of search and menus (owner, 2026-12-13).
 CONDITION_PAGES = {"long-covid.html", "me-cfs.html", "pacvs.html", "pots.html", "mcas.html", "lyme.html",
                    "gulf-war-illness.html", "other-post-viral.html", "post-viral-illness.html"}
 TYPES = (("pairs/", "Condition + therapy"), ("agents/", "Therapy"), ("biomarkers/", "Biomarker"),
@@ -27,7 +28,7 @@ TYPES = (("pairs/", "Condition + therapy"), ("agents/", "Therapy"), ("biomarkers
          ("disease-intelligence/", "Condition"), ("tools/", "Tool"), ("nondrug/", "Therapy"),
          ("supplement-safety/", "Therapy"), ("peptideos/", "Therapy"), ("evidence-gaps/", "Report"),
          ("briefs/", "Report"), ("reports/", "Report"), ("digest/", "Report"), ("genetics/", "Tool"),
-         ("maps/", "Access map"))
+         ("maps/", "Access map"), ("access/", "Access map"))
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
 SUFFIX_RE = re.compile(r"\s*(?:[|–—]|-(?= ))\s*(?:OSMF|Open Source Medicine|Research Tracker|PeptideOS)[^|–—]*$", re.I)
 
@@ -54,7 +55,7 @@ def main() -> int:
     rows, seen = [], set()
     for page in sorted(pages()):
         rel = page.relative_to(ROOT).as_posix()
-        if rel in ui.SKIP_REL or rel.startswith("embed/"):
+        if rel in ui.SKIP_REL or rel.startswith(("embed/", "peptideos/")):
             continue
         head = page.read_text(encoding="utf-8", errors="replace")[:6000]
         if ui.is_redirect(head) or re.search(r'name="robots"[^>]*noindex', head):
