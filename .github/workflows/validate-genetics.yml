@@ -11,6 +11,8 @@ on:
       - "genetics_pipeline/**"
       - "genetics/**"
       - "scripts/validate_genetics.py"
+      - "scripts/apply_osmf_chrome.py"
+      - "scripts/apply_osmf_ui.py"
       - ".github/workflows/validate-genetics.yml"
   push:
     branches: [main]
@@ -19,6 +21,8 @@ on:
       - "genetics_pipeline/**"
       - "genetics/**"
       - "scripts/validate_genetics.py"
+      - "scripts/apply_osmf_chrome.py"
+      - "scripts/apply_osmf_ui.py"
   workflow_dispatch:
 
 jobs:
@@ -39,8 +43,12 @@ jobs:
 
       - name: Confirm committed site artifacts are in sync
         run: |
+          # Committed pages carry the shared header/footer that the daily workflow injects after
+          # the build; apply the same two passes so the comparison is like for like.
+          python scripts/apply_osmf_chrome.py
+          python scripts/apply_osmf_ui.py
           if ! git diff --quiet -- genetics/; then
-            echo "::error::genetics/ is out of date. Run 'python -m genetics_pipeline.main --skip-live' and commit the result."
+            echo "::error::genetics/ is out of date. Run 'python -m genetics_pipeline.main --skip-live', then 'python scripts/apply_osmf_chrome.py' and 'python scripts/apply_osmf_ui.py', and commit the result."
             git --no-pager diff --stat -- genetics/
             exit 1
           fi
