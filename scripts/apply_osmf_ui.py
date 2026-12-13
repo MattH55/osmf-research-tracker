@@ -6,7 +6,7 @@ For each page this:
   * adds class "osmf-ui" to <body>,
   * replaces the page's own top navigation with the shared header,
   * replaces the page's own site footer (and the legacy network banner /
-    donate block that duplicated it) with the shared footer.
+    donate block that duplicated it) with the shared OSMF footer.
 
 All insertions sit between OSMF_UI_* sentinel comments, so re-running
 replaces rather than duplicates.  Run after every generator, before
@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -82,7 +83,8 @@ FTR_START, FTR_END = "<!-- OSMF_UI_FOOTER_START -->", "<!-- OSMF_UI_FOOTER_END -
 HEAD_BLOCK = f"""{HEAD_START}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,50;1,9..144,400..600,50&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/css/osmf-ui.css?v=20261123b">
+<link rel="stylesheet" href="/css/osmf-ui.css?v=20261212">
+<link rel="stylesheet" href="/css/osmf-footer.css?v=20261212">
 <script defer src="/js/osmf-search.js?v=20261123"></script>
 {HEAD_END}"""
 
@@ -142,50 +144,78 @@ def header_html(rel: str) -> str:
             f'</div></div>\n{HDR_END}')
 
 
+# The shared OSMF footer, identical on every OSMF property apart from three
+# per-site parts: aria-current on "Research Tracker", the "This site" list and
+# the data line (left empty here, so it hides itself). Styles: css/osmf-footer.css.
+# The tracker's own disclaimer sits directly above it as the last content block.
 FOOTER = f"""{FTR_START}
-<div class="osmf-footer" role="contentinfo">
-  <div class="osmf-footer__cta">
-    <div>
-      <h2>The research patients need, <em>made open source.</em></h2>
-      <p>Every page here is built from public data and refreshed daily. Get the week's new studies and trial changes in one email.</p>
+<aside class="site-disclaimer" aria-label="About these pages">
+<p>Research information, not medical advice. Discuss treatment decisions with a qualified clinician.</p>
+</aside>
+<footer class="osmf-footer">
+  <div class="osmf-footer__inner">
+
+    <div class="osmf-footer__brand">
+      <a class="osmf-footer__org" href="https://opensourcemed.info/">
+        <img src="/assets/osmf-logo-footer.svg" alt="Open Source Medicine Foundation" width="186" height="56">
+      </a>
+      <p class="osmf-footer__mission">Open evidence infrastructure for medicine: free tools, with the source for every number.</p>
+      <a class="osmf-footer__cta" href="https://opensourcemed.substack.com/">Subscribe to the newsletter</a>
     </div>
-    <div class="osmf-footer__actions">
-      <a class="osmf-cta" href="https://opensourcemed.substack.com/subscribe?utm_source=tracker&amp;utm_medium=footer" rel="noopener">Get the weekly digest</a>
+
+    <nav aria-labelledby="osmf-f-projects">
+      <h2 class="osmf-footer__heading" id="osmf-f-projects">Projects</h2>
+      <ul class="osmf-footer__list">
+        <li><a href="https://vaccinedatanavigator.org/">Vaccine Data Navigator</a></li>
+        <li><a href="https://open-pv.org/">OpenPV</a></li>
+        <li><a href="https://exposomenavigator.org/">Exposome Navigator</a></li>
+        <li><a href="https://research.opensourcemed.info/" aria-current="true">Research Tracker</a></li>
+        <li><span class="osmf-footer__soon">Persistome <small>in development</small></span></li>
+        <li><a href="https://pacvsresearchsummit.com/">PACVS Research Summit</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="osmf-f-foundation">
+      <h2 class="osmf-footer__heading" id="osmf-f-foundation">Foundation</h2>
+      <ul class="osmf-footer__list">
+        <li><a href="https://opensourcemed.info/team.html">About and team</a></li>
+        <li><a href="https://opensourcemed.info/governance.html">Governance</a></li>
+        <li><a href="https://opensourcemed.info/funders.html">For funders</a></li>
+        <li><a href="https://opensourcemed.info/support.html">Ways to help</a></li>
+        <li><a href="https://opensourcemed.info/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="osmf-f-site">
+      <h2 class="osmf-footer__heading" id="osmf-f-site">This site</h2>
+      <ul class="osmf-footer__list">
+        <li><a href="/biomarker-atlas.html">Biomarker atlases</a></li>
+        <li><a href="/trials/index.html">Recruiting trials</a></li>
+        <li><a href="/agents.html">Therapeutic agents</a></li>
+        <li><a href="/clinical_trials.html">Trial finder</a></li>
+        <li><a href="/digest/index.html">Weekly digest</a></li>
+        <li><a href="/reports/index.html">Evidence reports</a></li>
+        <li><a href="/digest/feed.xml">RSS feed</a></li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <div class="osmf-footer__legal">
+    <div class="osmf-footer__legal-inner">
+      <div>
+        <p class="osmf-footer__data"></p>
+        <p><strong>Research information, not medical advice.</strong> Not affiliated with Open Medicine Foundation.</p>
+        <p>&copy; {date.today().year} Open Source Medicine Foundation Inc., a Wyoming nonprofit corporation. 30 N Gould St # 56711, Sheridan, WY 82801. Donations are not tax-deductible.</p>
+      </div>
+      <ul class="osmf-footer__small">
+        <li><a href="https://opensourcemed.info/editorial-policy.html">Editorial policy</a></li>
+        <li><a href="https://opensourcemed.info/corrections.html">Corrections log</a></li>
+        <li><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Data licence: CC BY 4.0</a></li>
+      </ul>
     </div>
   </div>
-  <div class="osmf-footer__grid">
-    <div class="osmf-footer__about">
-      <a class="osmf-brand" href="/"><span class="osmf-brand__mark">{MARK_SVG}</span><span class="osmf-brand__text"><span class="osmf-brand__name">Open Source Medicine</span><span class="osmf-brand__sub">Research Tracker</span></span></a>
-      <p>An independent research initiative mapping biomarkers, trials and repurposed medicines for post-viral and chronic disease. Every claim links to its source.</p>
-    </div>
-    <div><h3>Conditions</h3><ul>
-      <li><a href="/long-covid.html">Long COVID</a></li><li><a href="/me-cfs.html">ME/CFS</a></li>
-      <li><a href="/pacvs.html">PACVS</a></li><li><a href="/pots.html">POTS</a></li>
-      <li><a href="/lyme.html">Lyme / PTLDS</a></li><li><a href="/compare/index.html">Compare conditions</a></li>
-    </ul></div>
-    <div><h3>Data</h3><ul>
-      <li><a href="/biomarker-atlas.html">Biomarker atlases</a></li><li><a href="/biomarkers/index.html">Marker pages</a></li>
-      <li><a href="/trials/index.html">Recruiting trials</a></li><li><a href="/agents.html">Therapeutic agents</a></li>
-      <li><a href="/chronic-disease-interventions/index.html">Chronic disease drugs</a></li><li><a href="/pais-cohorts.html">Cohort database</a></li>
-      <li><a href="/nondrug/index.html">Non-drug evidence map</a></li><li><a href="/evidence-gaps/index.html">Evidence-gap maps</a></li>
-      <li><a href="/supplement-safety/index.html">Supplement safety</a></li><li><a href="/briefs/index.html">Printable briefs</a></li>
-    </ul></div>
-    <div><h3>Tools</h3><ul>
-      <li><a href="/tools/biomarker-lookup.html">Biomarker lookup</a></li><li><a href="/tools/repurposing-explorer.html">Repurposing explorer</a></li>
-      <li><a href="/clinical_trials.html">Trial finder</a></li><li><a href="/embed/index.html">Embed widget</a></li>
-      <li><a href="/digest/index.html">Weekly digest</a></li><li><a href="/reports/index.html">Evidence reports</a></li>
-    </ul></div>
-    <div><h3>Foundation</h3><ul>
-      <li><a href="https://opensourcemed.info/">opensourcemed.info</a></li><li><a href="https://opensourcemed.info/team.html">Team</a></li>
-      <li><a href="https://opensourcemed.info/authors/">Authors</a></li><li><a href="https://opensourcemed.info/editorial-policy.html">Editorial policy</a></li>
-      <li><a href="https://opensourcemed.info/contact.html">Contact</a></li><li><a href="/digest/feed.xml">RSS feed</a></li>
-    </ul></div>
-  </div>
-  <div class="osmf-footer__base">
-    <span>© <strong>Open Source Medicine Foundation Inc. · 30 N Gould St # 56711, Sheridan, WY 82801, USA</strong> · Data CC BY 4.0</span>
-    <span>Research information, not medical advice. Discuss treatment decisions with a qualified clinician.</span>
-  </div>
-</div>
+</footer>
 {FTR_END}"""
 
 # ── legacy chrome patterns ────────────────────────────────────────────────
@@ -200,6 +230,7 @@ LEGACY_BLOCKS = [
 ]
 DONATE_RE = re.compile(r"<div class=\"donate-section\">(?:(?!<div class=\"donate-section\">).)*?<div class=\"donate-btns\">.*?</div>\s*</div>", re.S)
 SITE_FOOTER_RE = re.compile(r"<footer\s+class=\"?(?:osmf-network-footer|site|osmf)\"?>.*?</footer>", re.S)
+STALE_FOOTER_RE = re.compile(r"<footer\b(?![^>]*osmf-footer)[^>]*>(?:(?!<footer\b).)*?</footer>\s*(?=" + re.escape(FTR_START) + ")", re.S)
 SCRIPT_RE = re.compile(r"<script\b[^>]*>(?:(?!</script>).)*</script>", re.S)
 STATUS_BANNER_RE = re.compile(r"\s*<div style=\"background:#fef3c7;[^\"]*\">Status: In preparation\.[^<]*</div>", re.S)
 
@@ -301,6 +332,8 @@ def process(page: Path, check: bool) -> bool:
     done = lite or keep_footer
     if not done:
         markup, done = replace_block(markup, FTR_START, FTR_END, FOOTER)
+        if done:   # an old page footer left directly above the shared one (pages that gained the
+            markup = STALE_FOOTER_RE.sub("", markup)   # sentinels before strip_footer saw it)
     if not done:
         head, tail = markup.rsplit("</body>", 1)
         head = strip_footer(head)
