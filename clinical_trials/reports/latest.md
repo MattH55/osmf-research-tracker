@@ -1,5 +1,5 @@
 # Clinical Trials Card Agent — Weekly Report
-**Date:** 2026-12-13  
+**Date:** 2026-12-14  
 **Conditions covered:** PACVS, Long COVID/PASC, ME/CFS  
 **Total active trials in report:** 637
 
@@ -8,29 +8,273 @@
 
 ---
 
-## All Tracked Trials (Current)
+## New Trials This Week
 
-**RECOVER-TLC Semaglutide Treatment Trial**  
-**NCT07958028** | **NOT_YET_RECRUITING** | **PHASE2** | Last Updated: 2026-12-11
+**Efficacy of Adaptogens in Patients With Long COVID-19**  
+**NCT04795557** | **COMPLETED** | **PHASE2** | Last Updated: 2021-12-28
 
 **Conditions:** Long COVID / PASC
 
 **Therapeutic Agents Being Tested:**
-- Semaglutide
+- Adapt-232 Oral Solution
+
+**Sponsor:** Swedish Herbal Institute AB (INDUSTRY)
+
+**Key Focus / Interventions:**  
+The aim of this clinical trial of a fixed combination of standardized extracts from Rhodiola rosea roots, Schisandra chinensis berry and Eleutherococcus senticosus root (ADAPT-232) in COVID-19 patients is to demonstrate possible efficacy of adjuvant treatment with ADAPT-232 in decreasing the duration of the convalescence, alleviation of fatigue, headache, attention deficit, difficult and rapid respiration, depression, anxiety and other symptoms o...
+
+**Timeline:** Start: 2021-04-19 | Primary Completion: 2021-11-11 | Est. Completion: 2021-12-26
+**Enrollment:** 100 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT04795557
+
+**Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
+
+**Extraction Date:** 2026-12-14
+
+---
+**(CBDRA60) to Prevent or Reduce Symptoms of COVID-19 and Prevention of Post-Acute Sequelae of SARS-CoV-2 Infection PASC**  
+**NCT04777981** | **UNKNOWN** | **NA** | Last Updated: 2022-02-22
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Cbdra60 Supplement
+
+**Sponsor:** Anewsha Therapeutics Inc. (INDUSTRY)
+
+**Key Focus / Interventions:**  
+Coronavirus disease (COVID-19), caused by the novel severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), presents a major threat to human health. SARS-CoV-2 is highly infectious and is associated with extensive morbidity and mortality. Our study shares important features with other clinical trials using supplements or other widely available medications (e.g., Ascorbic Acid, Zinc, Vitamin D, Vitamin C). Our study shares two important elem...
+
+**Timeline:** Start: 2022-07-01 | Primary Completion: 2022-12-05 | Est. Completion: 2022-12-28
+**Enrollment:** 60 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT04777981
+
+**Relevance Tags:** Immunomodulatory | Persistence / Antiviral | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Industry
+
+**Extraction Date:** 2026-12-14
+
+---
+## Updated Trials This Week
+
+**Phase I Open-Label Safety Trial of Pembrolizumab for Neurological Post-Acute Sequelae of SARS-CoV-2 (PD1-PASC I)**  
+**NCT07388550** | **ENROLLING_BY_INVITATION** | **PHASE1** | Last Updated: 2026-12-14
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Keytruda
+
+**Sponsor:** National Institute of Neurological Disorders and Stroke (NINDS) (NIH)
+
+**Key Focus / Interventions:**  
+Background:
+
+SARS-CoV-2 is the virus that causes COVID-19. Some people who recover from an acute COVID-19 infection may continue to have symptoms that persist for months or years. These can include neurological symptoms, such as headaches, loss of taste or smell, dizziness, or trouble walking. Pembrolizumab is a drug approved to treat certain cancers. Researchers think this drug might reduce long-term neurologic symptoms after a COVID-19 infectio...
+
+**Timeline:** Start: 2026-12-17 | Primary Completion: 2028-01-01 | Est. Completion: 2028-01-01
+**Enrollment:** 15 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07388550
+
+**Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Nih
+
+**Extraction Date:** 2026-12-14
+
+---
+**Brain-Training Treatment for Long COVID in Older Adults**  
+**NCT05705193** | **COMPLETED** | **NA** | Last Updated: 2026-12-14
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Neuroflex
+
+**Sponsor:** UConn Health (OTHER)
+
+**Key Focus / Interventions:**  
+This research is being done to collect preliminary data on the potential of computerized "brain-training" exercises for treating Long COVID symptoms in older adults. The investigators hypothesize that computerized brain-training will be an acceptable and feasible intervention for treating Long COVID symptoms in older adults. The investigators also expect to provide initial evidence that computerized brain-training has potential for improving thin...
+
+**Timeline:** Start: 2023-04-07 | Primary Completion: 2025-12-13 | Est. Completion: 2025-12-13
+**Enrollment:** 39 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05705193
+
+**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
+
+---
+**Guanfacine and Cromolyn Sodium for POTS: The DBPOTS Trial**  
+**NCT07757555** | **RECRUITING** | **EARLY_PHASE1** | Last Updated: 2026-12-14
+
+**Conditions:** Unspecified / Overlap
+
+**Therapeutic Agents Being Tested:**
+- Guanfacine
+- Cromolyn Sodium
+
+**Sponsor:** Johns Hopkins University (OTHER)
+
+**Key Focus / Interventions:**  
+The goal of this clinical trial is to learn whether guanfacine or cromolyn sodium can improve symptoms and physical functioning in adults with Postural Orthostatic Tachycardia Syndrome (POTS). Both medications are FDA-approved for other conditions but are investigational for the treatment of POTS.
+
+The main questions this study aims to answer are:
+
+Does treatment with guanfacine or cromolyn sodium improve physical functioning in adults with POTS ...
+
+**Timeline:** Start: 2026-11-20 | Primary Completion: 2027-12-15 | Est. Completion: 2028-02-02
+**Enrollment:** 25 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07757555
+
+**Relevance Tags:** Neurological / Autonomic | EARLY_Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
+
+---
+**Complementary Treatment of PG2 to Improve Clinical Benefit Response and Quality of Life in Fatigue**  
+**NCT00518869** | **TERMINATED** | **PHASE2** | Last Updated: 2026-12-14
+
+**Conditions:** ME/CFS
+
+**Therapeutic Agents Being Tested:**
+- Pg2
+
+**Sponsor:** PhytoHealth Corporation (INDUSTRY)
+
+**Key Focus / Interventions:**  
+The objective of this study is to evaluate the efficacy and safety of PG2 as a complementary treatment to conventional chemotherapy among NSCLC patients. In reference to previous studies, "Clinical Benefit Response" and "Incidence of Grade III plus VI Neutropenia" will be used as the primary endpoints in this study. Clinical Benefit Response is a metric measurement including change in cancer or cancer treatment related "fatigue" which is related ...
+
+**Timeline:** Start: 2007-09 | Primary Completion: 2008-06 | Est. Completion: 2009-12
+**Enrollment:** 15 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT00518869
+
+**Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
+
+**Extraction Date:** 2026-12-14
+
+---
+## All Tracked Trials (Current)
+
+**Phase I Open-Label Safety Trial of Pembrolizumab for Neurological Post-Acute Sequelae of SARS-CoV-2 (PD1-PASC I)**  
+**NCT07388550** | **ENROLLING_BY_INVITATION** | **PHASE1** | Last Updated: 2026-12-14
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Keytruda
+
+**Sponsor:** National Institute of Neurological Disorders and Stroke (NINDS) (NIH)
+
+**Key Focus / Interventions:**  
+Background:
+
+SARS-CoV-2 is the virus that causes COVID-19. Some people who recover from an acute COVID-19 infection may continue to have symptoms that persist for months or years. These can include neurological symptoms, such as headaches, loss of taste or smell, dizziness, or trouble walking. Pembrolizumab is a drug approved to treat certain cancers. Researchers think this drug might reduce long-term neurologic symptoms after a COVID-19 infectio...
+
+**Timeline:** Start: 2026-12-17 | Primary Completion: 2028-01-01 | Est. Completion: 2028-01-01
+**Enrollment:** 15 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07388550
+
+**Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Nih
+
+**Extraction Date:** 2026-12-14
+
+---
+**Brain-Training Treatment for Long COVID in Older Adults**  
+**NCT05705193** | **COMPLETED** | **NA** | Last Updated: 2026-12-14
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Neuroflex
+
+**Sponsor:** UConn Health (OTHER)
+
+**Key Focus / Interventions:**  
+This research is being done to collect preliminary data on the potential of computerized "brain-training" exercises for treating Long COVID symptoms in older adults. The investigators hypothesize that computerized brain-training will be an acceptable and feasible intervention for treating Long COVID symptoms in older adults. The investigators also expect to provide initial evidence that computerized brain-training has potential for improving thin...
+
+**Timeline:** Start: 2023-04-07 | Primary Completion: 2025-12-13 | Est. Completion: 2025-12-13
+**Enrollment:** 39 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05705193
+
+**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
+
+---
+**Randomized Double-Blind Placebo-Controlled Trial EValuating Baricitinib on PERSistent NEurologic and Cardiopulmonary Symptoms of Long COVID**  
+**NCT06631287** | **RECRUITING** | **PHASE3** | Last Updated: 2026-12-11
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Baricitinib
+
+**Sponsor:** Wes Ely (OTHER)
+
+**Key Focus / Interventions:**  
+The overarching goal of this study is to determine if baricitinib, as compared to placebo, will improve neurocognitive function, along with measures of physical function, quality of life, post-exertional malaise, effect of breathlessness on daily activities, post-COVID-19 symptom burden, and biomarkers of inflammation and viral measures, in participants with Long COVID.
+
+**Timeline:** Start: 2024-10-21 | Primary Completion: 2028-05-31 | Est. Completion: 2028-12-31
+**Enrollment:** 550 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT06631287
+
+**Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | Phase 3 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
+
+---
+**Block-LC SGB Treatment Trial**  
+**NCT07947901** | **NOT_YET_RECRUITING** | **PHASE2** | Last Updated: 2026-12-11
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Bupivacaine-Hcl
+- Lidocaine
 
 **Sponsor:** National Institute of Allergy and Infectious Diseases (NIAID) (NIH)
 
 **Key Focus / Interventions:**  
-The Tame-LC trial is a randomized, double-blind, placebo-controlled Phase IIb trial designed to evaluate the safety and efficacy of semaglutide administered subcutaneously once-weekly for improvement of overall Health-related Quality of Life (HRQoL) and select symptoms in adolescents and adults aged 12 to 70 years with Long COVID. A total of 774 participants (642 adults and 132 adolescents) will be randomized in a 2:2:1:1 allocation ratio to rece...
+This study is a randomized, single-blind, sham-controlled trial to assess the efficacy and safety of a series of two sets (four total) of bilateral Study Procedures (SGB or Sham) administered to adults with Long COVID (Figure 1) followed by a sham-to-active OLE trial. Approximately 272 (136 per arm) participants will be randomized 1:1 to receive SGB or a sham Study Procedure. Following screening and completion of baseline PROs, eligible participa...
 
-**Timeline:** Start: 2026-12-28 | Primary Completion: 2028-11-08 | Est. Completion: 2029-02-14
-**Enrollment:** 774 (ESTIMATED) | **Primary Purpose:** N/A
+**Timeline:** Start: 2026-12-09 | Primary Completion: 2029-04-09 | Est. Completion: 2029-04-09
+**Enrollment:** 272 (ESTIMATED) | **Primary Purpose:** N/A
 
-**Link:** https://clinicaltrials.gov/study/NCT07958028
+**Link:** https://clinicaltrials.gov/study/NCT07947901
 
-**Relevance Tags:** Metabolic | Neurological / Autonomic | Phase 2 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Nih
+**Relevance Tags:** General | Phase 2 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Nih
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**The Study of Brave-LC LDN Treatment Trial**  
+**NCT07916259** | **NOT_YET_RECRUITING** | **PHASE3** | Last Updated: 2026-12-11
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Naltrexone
+
+**Sponsor:** National Institute of Allergy and Infectious Diseases (NIAID) (NIH)
+
+**Key Focus / Interventions:**  
+This is a randomized, double-blind, placebo-controlled Phase 3 trial evaluating the efficacy and safety of a 16-week course of low-dose naltrexone (LDN) in approximately 1,300 participants aged 6 to 25 years with fatigue associated with Long COVID. Participants will be enrolled across three age cohorts (6-11, 12-17, and 18-25 years) and randomized 1:1 to receive LDN capsules or matching placebo capsules. LDN will be initiated at 1.5 mg daily and ...
+
+**Timeline:** Start: 2026-11-16 | Primary Completion: 2028-12-31 | Est. Completion: 2029-01-01
+**Enrollment:** 1300 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07916259
+
+**Relevance Tags:** Immunomodulatory | Phase 3 | Very Large (1000+ participants) | Enrollment: Estimated | Sponsor Type: Nih
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Integrated Neurovascular and Sensory Investigation of POTS in Long-COVID With Therapy**  
@@ -56,102 +300,30 @@ The goal of this clinical trial is to determine whether active breathing exercis
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
-**The Study of Brave-LC LDN Treatment Trial**  
-**NCT07916259** | **NOT_YET_RECRUITING** | **PHASE3** | Last Updated: 2026-12-11
+**RECOVER-TLC Semaglutide Treatment Trial**  
+**NCT07958028** | **NOT_YET_RECRUITING** | **PHASE2** | Last Updated: 2026-12-11
 
 **Conditions:** Long COVID / PASC
 
 **Therapeutic Agents Being Tested:**
-- Naltrexone
+- Semaglutide
 
 **Sponsor:** National Institute of Allergy and Infectious Diseases (NIAID) (NIH)
 
 **Key Focus / Interventions:**  
-This is a randomized, double-blind, placebo-controlled Phase 3 trial evaluating the efficacy and safety of a 16-week course of low-dose naltrexone (LDN) in approximately 1,300 participants aged 6 to 25 years with fatigue associated with Long COVID. Participants will be enrolled across three age cohorts (6-11, 12-17, and 18-25 years) and randomized 1:1 to receive LDN capsules or matching placebo capsules. LDN will be initiated at 1.5 mg daily and ...
+The Tame-LC trial is a randomized, double-blind, placebo-controlled Phase IIb trial designed to evaluate the safety and efficacy of semaglutide administered subcutaneously once-weekly for improvement of overall Health-related Quality of Life (HRQoL) and select symptoms in adolescents and adults aged 12 to 70 years with Long COVID. A total of 774 participants (642 adults and 132 adolescents) will be randomized in a 2:2:1:1 allocation ratio to rece...
 
-**Timeline:** Start: 2026-11-16 | Primary Completion: 2028-12-31 | Est. Completion: 2029-01-01
-**Enrollment:** 1300 (ESTIMATED) | **Primary Purpose:** N/A
+**Timeline:** Start: 2026-12-28 | Primary Completion: 2028-11-08 | Est. Completion: 2029-02-14
+**Enrollment:** 774 (ESTIMATED) | **Primary Purpose:** N/A
 
-**Link:** https://clinicaltrials.gov/study/NCT07916259
+**Link:** https://clinicaltrials.gov/study/NCT07958028
 
-**Relevance Tags:** Immunomodulatory | Phase 3 | Very Large (1000+ participants) | Enrollment: Estimated | Sponsor Type: Nih
+**Relevance Tags:** Metabolic | Neurological / Autonomic | Phase 2 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Nih
 
-**Extraction Date:** 2026-12-13
-
----
-**Randomized Double-Blind Placebo-Controlled Trial EValuating Baricitinib on PERSistent NEurologic and Cardiopulmonary Symptoms of Long COVID**  
-**NCT06631287** | **RECRUITING** | **PHASE3** | Last Updated: 2026-12-11
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Baricitinib
-
-**Sponsor:** Wes Ely (OTHER)
-
-**Key Focus / Interventions:**  
-The overarching goal of this study is to determine if baricitinib, as compared to placebo, will improve neurocognitive function, along with measures of physical function, quality of life, post-exertional malaise, effect of breathlessness on daily activities, post-COVID-19 symptom burden, and biomarkers of inflammation and viral measures, in participants with Long COVID.
-
-**Timeline:** Start: 2024-10-21 | Primary Completion: 2028-05-31 | Est. Completion: 2028-12-31
-**Enrollment:** 550 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06631287
-
-**Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | Phase 3 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
-
----
-**Block-LC SGB Treatment Trial**  
-**NCT07947901** | **NOT_YET_RECRUITING** | **PHASE2** | Last Updated: 2026-12-11
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Bupivacaine-Hcl
-- Lidocaine
-
-**Sponsor:** National Institute of Allergy and Infectious Diseases (NIAID) (NIH)
-
-**Key Focus / Interventions:**  
-This study is a randomized, single-blind, sham-controlled trial to assess the efficacy and safety of a series of two sets (four total) of bilateral Study Procedures (SGB or Sham) administered to adults with Long COVID (Figure 1) followed by a sham-to-active OLE trial. Approximately 272 (136 per arm) participants will be randomized 1:1 to receive SGB or a sham Study Procedure. Following screening and completion of baseline PROs, eligible participa...
-
-**Timeline:** Start: 2026-12-09 | Primary Completion: 2029-04-09 | Est. Completion: 2029-04-09
-**Enrollment:** 272 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT07947901
-
-**Relevance Tags:** General | Phase 2 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Nih
-
-**Extraction Date:** 2026-12-13
-
----
-**Phase I Open-Label Safety Trial of Pembrolizumab for Neurological Post-Acute Sequelae of SARS-CoV-2 (PD1-PASC I)**  
-**NCT07388550** | **ENROLLING_BY_INVITATION** | **PHASE1** | Last Updated: 2026-12-11
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Keytruda
-
-**Sponsor:** National Institute of Neurological Disorders and Stroke (NINDS) (NIH)
-
-**Key Focus / Interventions:**  
-Background:
-
-SARS-CoV-2 is the virus that causes COVID-19. Some people who recover from an acute COVID-19 infection may continue to have symptoms that persist for months or years. These can include neurological symptoms, such as headaches, loss of taste or smell, dizziness, or trouble walking. Pembrolizumab is a drug approved to treat certain cancers. Researchers think this drug might reduce long-term neurologic symptoms after a COVID-19 infectio...
-
-**Timeline:** Start: 2026-12-16 | Primary Completion: 2028-01-01 | Est. Completion: 2028-01-01
-**Enrollment:** 15 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT07388550
-
-**Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Nih
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Immunotherapy for Neurological Post-Acute Sequelae of SARS-CoV-2**  
@@ -185,7 +357,30 @@ Adults ages 18 and older ...
 
 **Relevance Tags:** Immunomodulatory | Anti-inflammatory | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Nih
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Evaluation of the Effectiveness of Breathing Control Technique on Long COVID Symptoms at the Reunion University Hospital**  
+**NCT05851859** | **RECRUITING** | **NA** | Last Updated: 2026-12-08
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Cardiac Coherence
+
+**Sponsor:** Centre Hospitalier Universitaire de la Réunion (OTHER)
+
+**Key Focus / Interventions:**  
+Despite the controversy, on October 6, 2021, the World Health Organization (WHO) recognized Long Coronavirus disease (COVID) by officially defining it: " symptoms appeared 3 months after the onset of the primary infection by the Severe Acute Respiratory Syndrome Coronavirus-2 (SARS-CoV-2), persisting for at least 2 months and which cannot be explained by any other condition ". Long COVID can affects any type of patient and has polymorphic and flu...
+
+**Timeline:** Start: 2025-05-05 | Primary Completion: 2027-11-04 | Est. Completion: 2028-04
+**Enrollment:** 200 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05851859
+
+**Relevance Tags:** Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Evaluating the Neuromodulatory Effect of Ketamine in Long COVID-19**  
@@ -210,30 +405,7 @@ This study is a clinical trial to see if ketamine can help treat symptoms of Lon
 
 **Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Evaluation of the Effectiveness of Breathing Control Technique on Long COVID Symptoms at the Reunion University Hospital**  
-**NCT05851859** | **RECRUITING** | **NA** | Last Updated: 2026-12-08
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Cardiac Coherence
-
-**Sponsor:** Centre Hospitalier Universitaire de la Réunion (OTHER)
-
-**Key Focus / Interventions:**  
-Despite the controversy, on October 6, 2021, the World Health Organization (WHO) recognized Long Coronavirus disease (COVID) by officially defining it: " symptoms appeared 3 months after the onset of the primary infection by the Severe Acute Respiratory Syndrome Coronavirus-2 (SARS-CoV-2), persisting for at least 2 months and which cannot be explained by any other condition ". Long COVID can affects any type of patient and has polymorphic and flu...
-
-**Timeline:** Start: 2025-05-05 | Primary Completion: 2027-11-04 | Est. Completion: 2028-04
-**Enrollment:** 200 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05851859
-
-**Relevance Tags:** Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Fatigue in Long COVID**  
@@ -257,7 +429,7 @@ Long COVID affects about 6 in 100 people after a COVID-19 infection. It can caus
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Mind Body Intervention for Long COVID-19**  
@@ -280,7 +452,7 @@ The goal of this study is to determine if a mind-body intervention can help peop
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study to Evaluate the Efficacy and Safety of Plitidepsin in Adults With Post-COVID-19 Condition (PCC)**  
@@ -305,7 +477,7 @@ During t...
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Taurine Supplementation in Adolescents With Post-COVID Condition**  
@@ -328,7 +500,7 @@ The COVID-19 pandemic has swept across the globe, affecting millions of individu
 
 **Relevance Tags:** Metabolic | Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Taurine Supplementation in Long COVID**  
@@ -351,7 +523,7 @@ The COVID-19 pandemic has swept across the globe, affecting millions of individu
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RECOVER-AUTONOMIC: Platform Protocol, Appendix B (Ivabradine)**  
@@ -377,7 +549,7 @@ This protocol is a prospective, multi-center, multi-arm, randomized, controlled 
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Cognitive Rehabilitation Therapy for COVID-19**  
@@ -400,7 +572,7 @@ Cognitive dysfunction, psychiatric symptoms, functional impairment, and disabili
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Fed
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **cMR for Patients With CIED**  
@@ -425,7 +597,7 @@ Aim 4) closed to enrollment Aim 5) The purpose of this study is to use rece...
 
 **Relevance Tags:** General | NA | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Water-based Activity to Enhance Recovery in Long COVID-19**  
@@ -448,7 +620,7 @@ This two-year study will evaluate the feasibility and safety of an exercise + co
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Fed
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Sauna for Long Covid**  
@@ -471,7 +643,7 @@ Research suggests that Whole Body Hyperthermia in a sauna-like environment can r
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Probiotic Use for Recovery Enhancement From Long COVID-19**  
@@ -494,7 +666,7 @@ The goal of this clinical trial is to learn if probiotics can improve symptoms a
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Investigating the Effectiveness of Vimida**  
@@ -517,7 +689,7 @@ This randomized controlled trial (RCT) with 176 patients suffering from fatigue 
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Rimonabant for Cognitive Impairment in People With Post-COVID-19 Syndrome**  
@@ -544,30 +716,7 @@ The study will also help to...
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
-
----
-**Observational Study With CICR-NAM as a Food for Special Medicinal Purposes in Post-COVID Syndrome (PCS)**  
-**NCT07798570** | **RECRUITING** | **NA** | Last Updated: 2026-11-10
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Cicr-Nam
-
-**Sponsor:** University Hospital Schleswig-Holstein (OTHER)
-
-**Key Focus / Interventions:**  
-In patients with post-COVID syndrome, changes in tryptophan metabolism, energy metabolism, and the gut microbiome may occur. In an earlier nutritional study, patients with COVID-19 recovered their physical performance more quickly when taking nicotinamide (vitamin B3). Patients who responded to nicotinamide also developed post-COVID syndrome less frequently. At the University Hospital Schleswig-Holstein in Kiel, special nicotinamide tablets (CICR...
-
-**Timeline:** Start: 2026-09-08 | Primary Completion: 2028-06-30 | Est. Completion: 2028-06-30
-**Enrollment:** 100 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT07798570
-
-**Relevance Tags:** Metabolic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Immunoadsorption in Autoimmune Long COVID**  
@@ -592,7 +741,30 @@ This study will test a treatment called immunoadsorption, which filters the bloo
 
 **Relevance Tags:** Immunomodulatory | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Observational Study With CICR-NAM as a Food for Special Medicinal Purposes in Post-COVID Syndrome (PCS)**  
+**NCT07798570** | **RECRUITING** | **NA** | Last Updated: 2026-11-10
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Cicr-Nam
+
+**Sponsor:** University Hospital Schleswig-Holstein (OTHER)
+
+**Key Focus / Interventions:**  
+In patients with post-COVID syndrome, changes in tryptophan metabolism, energy metabolism, and the gut microbiome may occur. In an earlier nutritional study, patients with COVID-19 recovered their physical performance more quickly when taking nicotinamide (vitamin B3). Patients who responded to nicotinamide also developed post-COVID syndrome less frequently. At the University Hospital Schleswig-Holstein in Kiel, special nicotinamide tablets (CICR...
+
+**Timeline:** Start: 2026-09-08 | Primary Completion: 2028-06-30 | Est. Completion: 2028-06-30
+**Enrollment:** 100 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07798570
+
+**Relevance Tags:** Metabolic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Whole-body Cryotherapy in Those With Chronic Fatigue: A Feasibility Study**  
@@ -615,7 +787,7 @@ Chronic fatiguing illnesses such as Myalgic Encephalomyelitis/Chronic Fatigue Sy
 
 **Relevance Tags:** Metabolic | Immunomodulatory | Neurological / Autonomic | Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RECOVER-ENERGIZE Platform Protocol**  
@@ -641,7 +813,7 @@ This protocol is a prospective, multi-center, multi-arm, randomized, controlled 
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Dapagliflozin for Long COVID Syndrome**  
@@ -664,7 +836,7 @@ This is a randomized, placebo-controlled study. Patients with long COVID will be
 
 **Relevance Tags:** General | Phase 3 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Long COVID Brain Fog: Cognitive Rehabilitation Trial**  
@@ -696,7 +868,30 @@ This study will compare two approaches to cognitive rehabilitation in adults wit
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Fareon Open Label Device Clinical Trial**  
+**NCT07600320** | **ENROLLING_BY_INVITATION** | **NA** | Last Updated: 2026-10-28
+
+**Conditions:** Unspecified / Overlap
+
+**Therapeutic Agents Being Tested:**
+- Fareon Device
+
+**Sponsor:** Icahn School of Medicine at Mount Sinai (OTHER)
+
+**Key Focus / Interventions:**  
+The purpose of this study is to assess the safety and feasibility of an at-home MMT treatment in patients with cognitive dysfunction related to acquired brain injury, Long COVID, traumatic brain injury, myalgic encephalomyelitis (ME/CFS), and other neurodegenerative diagnoses including but not limited to Alzheimer's disease and to collect data on safety and efficacy to inform the design of larger clinical studies.
+
+**Timeline:** Start: 2026-05-11 | Primary Completion: 2027-04-30 | Est. Completion: 2027-04-30
+**Enrollment:** 30 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07600320
+
+**Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **SARS-CoV-2 and Herpesvirus Inhibition for Ending Long COVID Dysfunction**  
@@ -721,30 +916,7 @@ The purpose of this research study is to test if the combination of three drugs,
 
 **Relevance Tags:** Persistence / Antiviral | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Fareon Open Label Device Clinical Trial**  
-**NCT07600320** | **ENROLLING_BY_INVITATION** | **NA** | Last Updated: 2026-10-28
-
-**Conditions:** Unspecified / Overlap
-
-**Therapeutic Agents Being Tested:**
-- Fareon Device
-
-**Sponsor:** Icahn School of Medicine at Mount Sinai (OTHER)
-
-**Key Focus / Interventions:**  
-The purpose of this study is to assess the safety and feasibility of an at-home MMT treatment in patients with cognitive dysfunction related to acquired brain injury, Long COVID, traumatic brain injury, myalgic encephalomyelitis (ME/CFS), and other neurodegenerative diagnoses including but not limited to Alzheimer's disease and to collect data on safety and efficacy to inform the design of larger clinical studies.
-
-**Timeline:** Start: 2026-05-11 | Primary Completion: 2027-04-30 | Est. Completion: 2027-04-30
-**Enrollment:** 30 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT07600320
-
-**Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study of VYD2311 for the Treatment of Adults With Long-COVID or Post-Vaccination Syndrome**  
@@ -767,7 +939,7 @@ This Phase 2a, randomized, double-blind, placebo-controlled, proof-of-concept st
 
 **Relevance Tags:** Immunomodulatory | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **DAOIB for the Treatment of Brain Fog**  
@@ -790,7 +962,7 @@ This is a 24-week open trial. We will enroll long-COVID patients with cognitive 
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Transcraneal Magnetic Stimulation for Treatment of Non-nociceptive Pain in Chronic Diseases**  
@@ -813,7 +985,7 @@ Background: Chronic non-nociceptive or nociplastic pain and neurological sequela
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Hi-OxSR for the Treatment of Post COVID Condition**  
@@ -837,7 +1009,7 @@ The RECLAIM study platform will be used to explore whether the use of the Hi-OxS
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Home-based Brain Stimulation Treatment for Post-acute Sequelae of COVID-19 (PASC)**  
@@ -860,7 +1032,7 @@ The main goal of this study is to improve dysexecutive symptoms (e.g., sustained
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Intensive Home-based Transcranial Direct Current Stimulation for Long COVID**  
@@ -887,7 +1059,7 @@ What are the effects of the treatment sequence on cognition, pain, anxiety,...
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **LIFT: Life Improvement Trial**  
@@ -913,7 +1085,7 @@ This...
 
 **Relevance Tags:** Immunomodulatory | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effectiveness of Transcranial Direct Current in Patients With Persistent COVID-19 With Headaches and Chronic Pain.**  
@@ -936,7 +1108,7 @@ This study aims to verify the efficacy/effectiveness of treatment with transcran
 
 **Relevance Tags:** Immunomodulatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effectiveness of a Personalized In-home Telerehabilitation Program on Self-Care in Patients With Long COVID**  
@@ -964,7 +1136,7 @@ The main questions it aims to answer are:
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Fluvoxamine for Long COVID-19**  
@@ -987,32 +1159,31 @@ This clinical trial aims to test the effects of fluvoxamine as a treatment for L
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
-**PERCEIVE-Outreach: A Scalable, Risk-Based Model for Managing Persistent Cardiovascular Impact in Long COVID**  
-**NCT07661862** | **RECRUITING** | **NA** | Last Updated: 2026-10-06
+**Long Covid (LC)-REVITALIZE - A Long Covid Repurposed Drug Study**  
+**NCT06928272** | **RECRUITING** | **PHASE3** | Last Updated: 2026-10-06
 
 **Conditions:** Long COVID / PASC
 
 **Therapeutic Agents Being Tested:**
-- Perceive-Outreach Disease Management Program
+- Pirfenidone
+- Upadacitinib
 
-**Sponsor:** University of Tasmania (OTHER)
+**Sponsor:** Douglas D. Fraser (OTHER)
 
 **Key Focus / Interventions:**  
-Some people who had COVID-19 continue to have symptoms for weeks, months, or even years after their infection. This is often called "Long COVID" or Post-Acute Sequelae of SARS-CoV-2 (PASC). For some people, Long COVID can affect the heart and lungs, making it harder to exercise or carry out daily activities. It can also affect mental health and quality of life.
+The Long-Covid (LC)-Revitalize clinical study is testing repurposed drug treatments for Long Covid, involving adult participants from Brazil, Canada, Italy, South Africa, Uganda, the United States, and Zambia. To qualify, participants must have had Covid-19 and experienced Long Covid symptoms for at least three months. The main goal of the study is to determine whether the drug treatments can improve symptoms in five key areas: 1) fatigue, 2) bre...
 
-This study is testing a new care model called PERCEIVE-Outreach, designed to help peo...
+**Timeline:** Start: 2025-09-10 | Primary Completion: 2026-12 | Est. Completion: 2027-12
+**Enrollment:** 348 (ESTIMATED) | **Primary Purpose:** N/A
 
-**Timeline:** Start: 2026-04-01 | Primary Completion: 2029-04-01 | Est. Completion: 2029-04-01
-**Enrollment:** 577 (ESTIMATED) | **Primary Purpose:** N/A
+**Link:** https://clinicaltrials.gov/study/NCT06928272
 
-**Link:** https://clinicaltrials.gov/study/NCT07661862
+**Relevance Tags:** Repurposed | Anti-inflammatory | Phase 3 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RECOVER-ENERGIZE Platform Protocol_Appendix B (Structured Pacing (PEM))**  
@@ -1037,31 +1208,32 @@ This protocol is a prospective, multi-center, multi-arm, randomized, controlled 
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
-**Long Covid (LC)-REVITALIZE - A Long Covid Repurposed Drug Study**  
-**NCT06928272** | **RECRUITING** | **PHASE3** | Last Updated: 2026-10-06
+**PERCEIVE-Outreach: A Scalable, Risk-Based Model for Managing Persistent Cardiovascular Impact in Long COVID**  
+**NCT07661862** | **RECRUITING** | **NA** | Last Updated: 2026-10-06
 
 **Conditions:** Long COVID / PASC
 
 **Therapeutic Agents Being Tested:**
-- Pirfenidone
-- Upadacitinib
+- Perceive-Outreach Disease Management Program
 
-**Sponsor:** Douglas D. Fraser (OTHER)
+**Sponsor:** University of Tasmania (OTHER)
 
 **Key Focus / Interventions:**  
-The Long-Covid (LC)-Revitalize clinical study is testing repurposed drug treatments for Long Covid, involving adult participants from Brazil, Canada, Italy, South Africa, Uganda, the United States, and Zambia. To qualify, participants must have had Covid-19 and experienced Long Covid symptoms for at least three months. The main goal of the study is to determine whether the drug treatments can improve symptoms in five key areas: 1) fatigue, 2) bre...
+Some people who had COVID-19 continue to have symptoms for weeks, months, or even years after their infection. This is often called "Long COVID" or Post-Acute Sequelae of SARS-CoV-2 (PASC). For some people, Long COVID can affect the heart and lungs, making it harder to exercise or carry out daily activities. It can also affect mental health and quality of life.
 
-**Timeline:** Start: 2025-09-10 | Primary Completion: 2026-12 | Est. Completion: 2027-12
-**Enrollment:** 348 (ESTIMATED) | **Primary Purpose:** N/A
+This study is testing a new care model called PERCEIVE-Outreach, designed to help peo...
 
-**Link:** https://clinicaltrials.gov/study/NCT06928272
+**Timeline:** Start: 2026-04-01 | Primary Completion: 2029-04-01 | Est. Completion: 2029-04-01
+**Enrollment:** 577 (ESTIMATED) | **Primary Purpose:** N/A
 
-**Relevance Tags:** Repurposed | Anti-inflammatory | Phase 3 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
+**Link:** https://clinicaltrials.gov/study/NCT07661862
 
-**Extraction Date:** 2026-12-13
+**Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **SARS-CoV-2 Specific Monoclonal Antibody for Post-COVID-19 Conditions (Long COVID)**  
@@ -1084,7 +1256,7 @@ This placebo-controlled, randomized, blinded, two-arm phase II study will test t
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Diaphragmatic Breathing Exercises With KOTS Currents in Patients With Long COVID**  
@@ -1108,7 +1280,7 @@ This study will evaluate the effects of diaphragmatic breathing exercises combin
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Heat thErapy And mobiLity in COVID-19 Survivors**  
@@ -1132,7 +1304,7 @@ Post-acute sequelae of SARS-CoV-2 infection (PASC) is becoming a major risk fact
 
 **Relevance Tags:** Metabolic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **QEEG-NEUROFEEDBACK FOR COGNITIVE REHABILITATION IN LONG COVID-19 SURVIVORS WITH BRAIN FOG**  
@@ -1155,7 +1327,7 @@ The pandemic has highlighted social, economic, educational, and political issues
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Study to Examine Anktiva for the Treatment of COVID-19.**  
@@ -1178,7 +1350,7 @@ This study will examine the safety and effectiveness of Anktiva in treating pati
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **NE3107 in Adults With Neurological Symptoms of Long COVID**  
@@ -1203,30 +1375,7 @@ This study is designed as a signal-seeking proof-of-concept Phase 2 study. The p
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
-
----
-**REVERSE-Long COVID-19 With Baricitinib Study**  
-**NCT05858515** | **WITHDRAWN** | **PHASE3** | Last Updated: 2026-09-09
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Baricitinib 4 Mg
-
-**Sponsor:** Vanderbilt University Medical Center (OTHER)
-
-**Key Focus / Interventions:**  
-REVERSE-LC is a phase 3 trial of baricitinib versus placebo in adults with neurocognitive impairment (a form of Alzheimer's Disease and Related Dementias or ADRD) or cardiopulmonary symptoms due to Long COVID.
-
-**Timeline:** Start: 2024-10-21 | Primary Completion: 2027-12-31 | Est. Completion: 2029-12-30
-**Enrollment:** 0 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05858515
-
-**Relevance Tags:** Neurological / Autonomic | Phase 3 | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RCT of Mind-body in Long COVID and Myalgic Encephalomyelitis**  
@@ -1251,7 +1400,30 @@ ME/CFS can affect many different parts of the body, such as the nervous system, 
 
 **Relevance Tags:** Metabolic | Immunomodulatory | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**REVERSE-Long COVID-19 With Baricitinib Study**  
+**NCT05858515** | **WITHDRAWN** | **PHASE3** | Last Updated: 2026-09-09
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Baricitinib 4 Mg
+
+**Sponsor:** Vanderbilt University Medical Center (OTHER)
+
+**Key Focus / Interventions:**  
+REVERSE-LC is a phase 3 trial of baricitinib versus placebo in adults with neurocognitive impairment (a form of Alzheimer's Disease and Related Dementias or ADRD) or cardiopulmonary symptoms due to Long COVID.
+
+**Timeline:** Start: 2024-10-21 | Primary Completion: 2027-12-31 | Est. Completion: 2029-12-30
+**Enrollment:** 0 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05858515
+
+**Relevance Tags:** Neurological / Autonomic | Phase 3 | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Brain Research and Integrative Neuroscience Network for COVID-19**  
@@ -1275,7 +1447,7 @@ The aim of the experimental study is to investigate two interventions for the ma
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Long-Covid-19 Alleviation Through Learning Mindfulness Study**  
@@ -1298,7 +1470,7 @@ This research is being done to study a mindfulness intervention among people who
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Nitrite Supplementation in Long COVID Patients**  
@@ -1321,7 +1493,7 @@ Potential benefits of a nitrate-rich juice supplement to improve skeletal muscle
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Fed
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Mental Intervention and Nicotinamide Riboside Supplementation in Long Covid**  
@@ -1346,7 +1518,7 @@ Long COVID, also referred to as post-acute sequela of COVID-19 (PASC), is presen
 
 **Relevance Tags:** Metabolic | Mitochondrial | Neurological / Autonomic | Anti-inflammatory | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **AT1001 for the Treatment of Long COVID**  
@@ -1369,7 +1541,7 @@ The primary objective of this study is to evaluate the safety and efficacy of La
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Micro-choice-based Intervention for Multicausal Fatigue**  
@@ -1392,30 +1564,7 @@ This proof-of-concept study aims to evaluate the feasibility, acceptability, and
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Brain-Training Treatment for Long COVID in Older Adults**  
-**NCT05705193** | **COMPLETED** | **NA** | Last Updated: 2026-08-14
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Neuroflex
-
-**Sponsor:** UConn Health (OTHER)
-
-**Key Focus / Interventions:**  
-This research is being done to collect preliminary data on the potential of computerized "brain-training" exercises for treating Long COVID symptoms in older adults. The investigators hypothesize that computerized brain-training will be an acceptable and feasible intervention for treating Long COVID symptoms in older adults. The investigators also expect to provide initial evidence that computerized brain-training has potential for improving thin...
-
-**Timeline:** Start: 2023-04-07 | Primary Completion: 2025-12-13 | Est. Completion: 2025-12-13
-**Enrollment:** 39 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05705193
-
-**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **CArdiac REhabilitation for Building Exertional heArt Rate for Chronotropic Incompetence in Long COVID-19**  
@@ -1438,7 +1587,7 @@ The goal of this proof-of-concept clinical trial is to determine whether cardiac
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RECOVER-NEURO: Platform Protocol, Appendix_A to Measure the Effects of BrainHQ, PASC CoRE and tDCS Interventions on Long COVID Symptoms**  
@@ -1466,7 +1615,7 @@ This protocol is a prospective, multi-center, multi-arm, randomized, controlled 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Fully Remote, Telehealth-based Ketogenic Metabolic Therapy for Long COVID**  
@@ -1494,30 +1643,7 @@ Can a ketogenic di...
 
 **Relevance Tags:** Metabolic | Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**tVNS in Long COVID-19**  
-**NCT06585254** | **ACTIVE_NOT_RECRUITING** | **NA** | Last Updated: 2026-08-03
-
-**Conditions:** Long COVID / PASC / ME/CFS
-
-**Therapeutic Agents Being Tested:**
-- Transcutaneous Vagus Nerve Stimulator
-
-**Sponsor:** Icahn School of Medicine at Mount Sinai (OTHER)
-
-**Key Focus / Interventions:**  
-A prior open label study has shown that transcutaneous vagus nerve stimulation \[tVNS\] can improve the health of some patients with postacute sequelae of SARS-CoV-2 infection (PASC), severely affected enough to also fulfill criteria for myalgic encephalomyelitis / chronic fatigue syndrome (ME/CFS). The purpose of this study is to compare two sets of stimulus parameters to determine the one that best improves the health-related quality of life of...
-
-**Timeline:** Start: 2024-11-01 | Primary Completion: 2026-12-31 | Est. Completion: 2027-02-01
-**Enrollment:** 50 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06585254
-
-**Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RECOVER-AUTONOMIC Platform Protocol**  
@@ -1543,7 +1669,53 @@ This protocol is a prospective, multi-center, multi-arm, randomized, controlled 
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**tVNS in Long COVID-19**  
+**NCT06585254** | **ACTIVE_NOT_RECRUITING** | **NA** | Last Updated: 2026-08-03
+
+**Conditions:** Long COVID / PASC / ME/CFS
+
+**Therapeutic Agents Being Tested:**
+- Transcutaneous Vagus Nerve Stimulator
+
+**Sponsor:** Icahn School of Medicine at Mount Sinai (OTHER)
+
+**Key Focus / Interventions:**  
+A prior open label study has shown that transcutaneous vagus nerve stimulation \[tVNS\] can improve the health of some patients with postacute sequelae of SARS-CoV-2 infection (PASC), severely affected enough to also fulfill criteria for myalgic encephalomyelitis / chronic fatigue syndrome (ME/CFS). The purpose of this study is to compare two sets of stimulus parameters to determine the one that best improves the health-related quality of life of...
+
+**Timeline:** Start: 2024-11-01 | Primary Completion: 2026-12-31 | Est. Completion: 2027-02-01
+**Enrollment:** 50 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT06585254
+
+**Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
+
+---
+**Effects of Immulina TM Supplements With PASC Patients**  
+**NCT05524532** | **COMPLETED** | **PHASE3** | Last Updated: 2026-07-31
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Immulina Tm
+
+**Sponsor:** University of Mississippi Medical Center (OTHER)
+
+**Key Focus / Interventions:**  
+This is a multi-site study that will try to determine the effects of Immulina ™, a natural dietary supplement, on blood chemicals associated with inflammation that are often increased in patients with long COVID (also called PASC).
+
+**Timeline:** Start: 2023-07-20 | Primary Completion: 2025-07-29 | Est. Completion: 2025-07-29
+**Enrollment:** 101 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05524532
+
+**Relevance Tags:** Anti-inflammatory | Phase 3 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **RECOVER-AUTONOMIC: Platform Protocol, Appendix A (IVIG)**  
@@ -1569,30 +1741,7 @@ This protocol is a prospective, multi-center, multi-arm, randomized, controlled 
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Effects of Immulina TM Supplements With PASC Patients**  
-**NCT05524532** | **COMPLETED** | **PHASE3** | Last Updated: 2026-07-31
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Immulina Tm
-
-**Sponsor:** University of Mississippi Medical Center (OTHER)
-
-**Key Focus / Interventions:**  
-This is a multi-site study that will try to determine the effects of Immulina ™, a natural dietary supplement, on blood chemicals associated with inflammation that are often increased in patients with long COVID (also called PASC).
-
-**Timeline:** Start: 2023-07-20 | Primary Completion: 2025-07-29 | Est. Completion: 2025-07-29
-**Enrollment:** 101 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05524532
-
-**Relevance Tags:** Anti-inflammatory | Phase 3 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Development of an Accessible Cognitive Behavioral Therapy Digital Therapeutic for Individuals With Long COVID**  
@@ -1615,7 +1764,7 @@ This study will evaluate Toivoa-004 as an experimental digital therapeutic for p
 
 **Relevance Tags:** Neurological / Autonomic | NA | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Chinese Medicine for Patients With LCOVID-19 Symptoms**  
@@ -1640,7 +1789,7 @@ Most of the infected people will develop mild to moderate illness, for example f
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **CD19-B Cell Depletion in PAIS-ME/CFS Patients**  
@@ -1663,7 +1812,7 @@ Post-acute infection syndromes (PAIS) are long-lasting health problems that can 
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Transcranial Direct Current Stimulation for Long COVID Brain Fog and Fatigue**  
@@ -1688,7 +1837,7 @@ The NEUROSTIM-LC study will evaluate the feasibility and potential effects of r.
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Efficacy of Long-Chain Fatty Acids, Eicosapentaenoic Acid (EPA) and Specialized Pro-Resolving Mediators (SPMs), in Treating Long COVID Neuropsychiatric Symptoms**  
@@ -1712,7 +1861,7 @@ Researchers conducted a 12-week, double-blind, randomized, placebo-controlled tr
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other Gov
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Post-acute Infectious Syndrome - Aripiprazole Symptom Evaluation (PAIS-AriSE)**  
@@ -1735,7 +1884,7 @@ Post-acute infectious syndrome (PAIS), including post-COVID-19 condition (PCC or
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Nutritional Management of Post COVID-19 Cognitive Symptoms**  
@@ -1762,7 +1911,7 @@ The goal of this clinical trial is to learn about in brain "fog" complaints asso
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of Individual Tailored Physical Exercise in Patients With POTS After COVID-19 - a Randomized Controlled Study**  
@@ -1785,32 +1934,7 @@ Covid-19 has the potential to affect physical, cognitive and psychological funct
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Magnetic Resonance Analysis of Neural Inflammatory Factors and External Stimulation**  
-**NCT06940609** | **RECRUITING** | **PHASE2** | Last Updated: 2026-07-15
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Accelerated Intermittent Theta Burst Stimulation
-
-**Sponsor:** University of New Mexico (OTHER)
-
-**Key Focus / Interventions:**  
-The goal of this clinical trial is to test whether a type of rapid outpatient brain stimulation that uses magnetic fields, called accelerated intermittent theta burst stimulation (iTBS), can treat symptoms such as brain fog, depression, and anxiety in patients with Long COVID. The main questions it aims to answer are:
-
-* Is iTBS effective and feasible for reducing Long COVID symptoms? We will measure these symptoms using the Symptom Burden Questi...
-
-**Timeline:** Start: 2025-07-07 | Primary Completion: 2029-06-30 | Est. Completion: 2029-06-30
-**Enrollment:** 60 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06940609
-
-**Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Cardiovascular Autonomic and Immune Mechanism of Post COVID-19 Tachycardia Syndrome**  
@@ -1835,7 +1959,32 @@ This syndrome affects mostly women (\~80%), present with chronic tachycardia and
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Magnetic Resonance Analysis of Neural Inflammatory Factors and External Stimulation**  
+**NCT06940609** | **RECRUITING** | **PHASE2** | Last Updated: 2026-07-15
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Accelerated Intermittent Theta Burst Stimulation
+
+**Sponsor:** University of New Mexico (OTHER)
+
+**Key Focus / Interventions:**  
+The goal of this clinical trial is to test whether a type of rapid outpatient brain stimulation that uses magnetic fields, called accelerated intermittent theta burst stimulation (iTBS), can treat symptoms such as brain fog, depression, and anxiety in patients with Long COVID. The main questions it aims to answer are:
+
+* Is iTBS effective and feasible for reducing Long COVID symptoms? We will measure these symptoms using the Symptom Burden Questi...
+
+**Timeline:** Start: 2025-07-07 | Primary Completion: 2029-06-30 | Est. Completion: 2029-06-30
+**Enrollment:** 60 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT06940609
+
+**Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Kisspeptin to Quantify GnRH Neuronal Function in Health and Disease**  
@@ -1858,7 +2007,7 @@ The objective of this protocol is to use a case-control paradigm to compare the 
 
 **Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Pilot Randomized Controlled Trial of Homeopathic Treatment for Long COVID**  
@@ -1882,7 +2031,7 @@ A small-scale test of the intervention, trial design and methods to explore the 
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RECOVER-SLEEP: Platform Protocol, Appendix_B (CPSD)**  
@@ -1906,7 +2055,7 @@ The platform protocol is designed to be flexible so that it is suitable for a ra
 
 **Relevance Tags:** General | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RECOVER-ENERGIZE Platform Protocol_Appendix A (Exercise Intolerance)**  
@@ -1931,7 +2080,7 @@ This protocol is a prospective, multi-center, multi-arm, randomized, controlled 
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Pilot rTMS Trial for Neuropsychiatric Symptoms of Long-COVID**  
@@ -1954,7 +2103,7 @@ This is a pilot randomized trial of rTMS for symptoms of fatigue and brain fog, 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Balance Acceptance and Commitment Therapy for Long COVID**  
@@ -1979,7 +2128,7 @@ The primary objective of this trial is to investigate whether Balance-ACT improv
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Education of Medical Staff to Post Acute Covid susTained sYmptoms**  
@@ -2003,7 +2152,7 @@ Evaluation of the effectiveness of a training and support intervention for gener
 
 **Relevance Tags:** General | NA | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Dietary Intervention to Mitigate Post-Acute COVID-19 Syndrome**  
@@ -2028,7 +2177,7 @@ The main research questions this study aims to answe...
 
 **Relevance Tags:** Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Multi-Center, Individually-Randomized, Double-Blind, Placebo-Controlled, Parallel-Group, Superiority Trial to Evaluate the Efficacy of the Combination of Maraviroc and Atorvastatin for the Treatment of Subjects With Long COVID**  
@@ -2052,7 +2201,7 @@ The IMPACT Long Covid Treatment clinical study (IMPACT-LC) is testing two repurp
 
 **Relevance Tags:** Repurposed | Neurological / Autonomic | Phase 2 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Investigation of Treating Chronic Fatigue Syndrome After COVID With Pharmacotherapy (Pregabalin) or Complex Rehabilitation**  
@@ -2081,7 +2230,7 @@ Patients will be randomized in a 1:1:1:1 ratio to pregabalin (75-300 mg daily in
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Network
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of a Physical Rehabilitation Program on Long COVID**  
@@ -2108,7 +2257,7 @@ Does handgrip strength improve after the intervention? Does the 6-minute walk te
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **sElective Serotonin reuPtake inhibitoRs In posT-covid After COVID-19**  
@@ -2133,7 +2282,7 @@ A promising candidate intervention is fluvoxamine, a selective serotonin reuptak
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Phase 3 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Non-invasive Treatment for Long COVID (Post COVID-19 Condition) Brain Fog**  
@@ -2159,7 +2308,7 @@ This study aims to assess the effects of both acute and chronic exposures to hyp
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Evaluating the Safety and Efficacy of PNMR as Treatment for Long COVID**  
@@ -2185,7 +2334,30 @@ Patients will be assessed in the clinic at scree...
 
 **Relevance Tags:** Metabolic | Immunomodulatory | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Evaluating the Effects of a Fermented Diet on Microbiome Diversity in Individuals With Long COVID**  
+**NCT06560554** | **ENROLLING_BY_INVITATION** | **NA** | Last Updated: 2026-06-03
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Fermented Foods
+
+**Sponsor:** Mayo Clinic (OTHER)
+
+**Key Focus / Interventions:**  
+The purpose of this study is to evaluate the effects of fermented foods on bacterial gut microbiome diversity of long-COVID subjects.
+
+**Timeline:** Start: 2024-09-05 | Primary Completion: 2025-09-30 | Est. Completion: 2026-12-30
+**Enrollment:** 40 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT06560554
+
+**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **RECOVER-SLEEP: Platform Protocol, Appendix_A (Hypersomnia)**  
@@ -2209,30 +2381,7 @@ The platform protocol is designed to be flexible so that it is suitable for a ra
 
 **Relevance Tags:** General | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Evaluating the Effects of a Fermented Diet on Microbiome Diversity in Individuals With Long COVID**  
-**NCT06560554** | **ENROLLING_BY_INVITATION** | **NA** | Last Updated: 2026-06-03
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Fermented Foods
-
-**Sponsor:** Mayo Clinic (OTHER)
-
-**Key Focus / Interventions:**  
-The purpose of this study is to evaluate the effects of fermented foods on bacterial gut microbiome diversity of long-COVID subjects.
-
-**Timeline:** Start: 2024-09-05 | Primary Completion: 2025-09-30 | Est. Completion: 2026-12-30
-**Enrollment:** 40 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06560554
-
-**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Study of Positive Emotions With Long COVID-19**  
@@ -2255,7 +2404,7 @@ This study is testing a new brief mindfulness practice for people suffering from
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Diagnostic and Clinical Management of Non-Obstructive Myocardial Ischemia in Patients With Long Covid-19 Syndrome and New Onset Chest Pain**  
@@ -2278,7 +2427,7 @@ Long Covid-19 INOCA is an investigator-initiated, prospective, randomized, sham-
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Investigating the Effects of Intermittent Hypoxia-Hyperoxia Treatment (IHHT) in People With Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS) to Improve Fatigue, Pain, and Quality of Life by Targeting Mitochondrial Dysfunction and Autonomic Nervous System Impairment**  
@@ -2303,7 +2452,7 @@ The treatment being studied is called Intermittent Hypoxia-Hyperoxia Treatment (
 
 **Relevance Tags:** Metabolic | Mitochondrial | Neurological / Autonomic | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Multiparametric [18F]F-AraG Imaging in Post-Acute Sequelae of COVID-19 (PASC)**  
@@ -2329,30 +2478,7 @@ This study uses total-body \[¹⁸F\]F-AraG PET/CT imaging to investigate immune
 
 **Relevance Tags:** Immunomodulatory | EARLY_Phase 1 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Fatigability in Long COVID-19**  
-**NCT05699538** | **COMPLETED** | **NA** | Last Updated: 2026-05-18
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Minimal-Dose Home-Based Resistance Exercise
-
-**Sponsor:** VA Office of Research and Development (FED)
-
-**Key Focus / Interventions:**  
-The overall goal of this project is to advance the understanding of underlying mechanisms impacting performance fatigability and perceived fatigability in Veterans with post-COVID-19 fatigue and explore the safety and feasibility of a home-based "minimal-dose" resistance exercise program in this population. The central hypothesis is that declines in force capacity, skeletal muscle oxygen extraction, and affective responses to physical activity of...
-
-**Timeline:** Start: 2023-07-31 | Primary Completion: 2025-07-04 | Est. Completion: 2025-09-30
-**Enrollment:** 21 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05699538
-
-**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Fed
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Low Dose Sirolimus in People With Post-Acute Sequelae of COVID-19 (PASC) Long COVID-19**  
@@ -2379,7 +2505,30 @@ This study aims to evaluate the efficacy of Sirolimus in adults with Long COVID.
 
 **Relevance Tags:** Immunomodulatory | Repurposed | Phase 3 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Fatigability in Long COVID-19**  
+**NCT05699538** | **COMPLETED** | **NA** | Last Updated: 2026-05-18
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Minimal-Dose Home-Based Resistance Exercise
+
+**Sponsor:** VA Office of Research and Development (FED)
+
+**Key Focus / Interventions:**  
+The overall goal of this project is to advance the understanding of underlying mechanisms impacting performance fatigability and perceived fatigability in Veterans with post-COVID-19 fatigue and explore the safety and feasibility of a home-based "minimal-dose" resistance exercise program in this population. The central hypothesis is that declines in force capacity, skeletal muscle oxygen extraction, and affective responses to physical activity of...
+
+**Timeline:** Start: 2023-07-31 | Primary Completion: 2025-07-04 | Est. Completion: 2025-09-30
+**Enrollment:** 21 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05699538
+
+**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Fed
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Intermittent Fasting and a No-Sugar Diet for Long COVID Symptoms**  
@@ -2403,7 +2552,7 @@ This cross-over study will assess a no added sugar diet, a restricted daily eati
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **DMSO Dual-Route Therapy for Refractory Tinnitus in Long-COVID and Post-COVID-19 Vaccine Injury**  
@@ -2429,7 +2578,7 @@ All participants will receive two study treatments for 30 days: a DMSO-based ear
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Pain Relief With Integrative Medicine (PRIMe)?: Feasibility of Acupuncture for Long COVID**  
@@ -2452,7 +2601,7 @@ The goal of this preliminary study is to test methods and procedures to be used 
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Study to Assess Anktiva in Patients With Long Covid-19.**  
@@ -2475,7 +2624,7 @@ This study will test the safety and tolerability of Anktiva in patients with Lon
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **NC Testing in LC & POTS**  
@@ -2498,31 +2647,7 @@ Patients with Postural Orthostatic Tachycardia Syndrome (POTS) and Post-Acute Se
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Cognitive Muscular Therapy for Patients With Long-COVID and Breathing Pattern Disorder**  
-**NCT06503913** | **COMPLETED** | **NA** | Last Updated: 2026-05-06
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Cognitive Muscular Therapy
-- Breathing Visualisation
-
-**Sponsor:** University of Salford (OTHER)
-
-**Key Focus / Interventions:**  
-The aim of the study is to test a treatment known as "Cognitive Muscular Therapy (CMT)" for reducing breathlessness and improving autonomic function in patients with long-COVID.
-
-**Timeline:** Start: 2024-08-01 | Primary Completion: 2026-03-01 | Est. Completion: 2026-03-01
-**Enrollment:** 18 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06503913
-
-**Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Transcutaneous Vagus Nerve Stimulation as a Complementary Therapy to Exercise in Chronic Fatigue**  
@@ -2546,7 +2671,31 @@ Chronic fatigue is enhanced by adapted physical activity (APA) programs. Patient
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Cognitive Muscular Therapy for Patients With Long-COVID and Breathing Pattern Disorder**  
+**NCT06503913** | **COMPLETED** | **NA** | Last Updated: 2026-05-06
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Cognitive Muscular Therapy
+- Breathing Visualisation
+
+**Sponsor:** University of Salford (OTHER)
+
+**Key Focus / Interventions:**  
+The aim of the study is to test a treatment known as "Cognitive Muscular Therapy (CMT)" for reducing breathlessness and improving autonomic function in patients with long-COVID.
+
+**Timeline:** Start: 2024-08-01 | Primary Completion: 2026-03-01 | Est. Completion: 2026-03-01
+**Enrollment:** 18 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT06503913
+
+**Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Intranasal Heparin Treatment to Reduce Transmission Among Household Contacts of COVID 19 Positive Adults and Children**  
@@ -2569,7 +2718,7 @@ Coronavirus-induced disease 2019 (COVID-19) is an infection caused by a virus wh
 
 **Relevance Tags:** General | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Digital Multimodal Rehabilitation for People With Post-acute COVID-19 Syndrome.**  
@@ -2595,7 +2744,7 @@ RehabCOVID (also referred to as RehabNautilus) is b...
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Long COVID-19 [11C]CPPC Study**  
@@ -2618,7 +2767,7 @@ The goal of this study is to evaluate the safety of using the \[5-cyano-N-(4-(4-
 
 **Relevance Tags:** General | EARLY_Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Pycnogenol® in Post-COVID-19 Condition**  
@@ -2641,7 +2790,7 @@ To determine the effect of Pycnogenol® versus placebo on patient-reported healt
 
 **Relevance Tags:** General | Phase 3 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Tele-exercise Training Program for Long COVID**  
@@ -2664,7 +2813,7 @@ Patients with long coronavirus disease (COVID-19) experience multisystem symptom
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **COVID-OUT: Early Outpatient Treatment for SARS-CoV-2 Infection (COVID-19)**  
@@ -2690,7 +2839,7 @@ Patients with long coronavirus disease (COVID-19) experience multisystem symptom
 
 **Relevance Tags:** General | Phase 3 | Very Large (1000+ participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Harnessing Optimism and Perseverance in the Face of Long COVID-Español**  
@@ -2713,30 +2862,7 @@ The Harnessing Optimism and Perseverance in the Face of Long COVID (HOPE-LC) pro
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Study to Investigate the Efficacy of Abrocitinib in Adult Participants With Severe Fatigue From Post COVID Condition/Long COVID**  
-**NCT06597396** | **ACTIVE_NOT_RECRUITING** | **PHASE2** | Last Updated: 2026-04-20
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Abrocitinib
-
-**Sponsor:** Beth Israel Deaconess Medical Center (OTHER)
-
-**Key Focus / Interventions:**  
-The primary purpose of this phase 2a study is to compare the efficacy of abrocitinib to placebo in improving severe fatigue in non-hospitalized adults with symptomatic Post-COVID Condition (PCC) (also called Long COVID). We are also interested in learning if abrocitinib is effective in improving overall health status in people suffering from severe fatigue from PCC. Eligible participants with a confirmed history of COVID19 infection who also have...
-
-**Timeline:** Start: 2024-12-27 | Primary Completion: 2026-03-27 | Est. Completion: 2026-09-30
-**Enrollment:** 46 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06597396
-
-**Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Prospective, Open-label Study of Seraph 100 in Patients With Prolonged COVID (PC)**  
@@ -2759,33 +2885,30 @@ This study will use a prospective, open, single-arm design, in which a group of 
 
 **Relevance Tags:** General | NA | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
-**A Multicenter, Adaptive, Randomized, doublE-blinded, Placebo-controlled Study in Participants With Long COVID-19: The REVIVE Trial**  
-**NCT06128967** | **COMPLETED** | **PHASE3** | Last Updated: 2026-04-13
+**Study to Investigate the Efficacy of Abrocitinib in Adult Participants With Severe Fatigue From Post COVID Condition/Long COVID**  
+**NCT06597396** | **ACTIVE_NOT_RECRUITING** | **PHASE2** | Last Updated: 2026-04-20
 
-**Conditions:** Long COVID / PASC / ME/CFS
+**Conditions:** Long COVID / PASC
 
 **Therapeutic Agents Being Tested:**
-- Fluvoxamine Maleate 100 Mg
-- Metformin
+- Abrocitinib
 
-**Sponsor:** Cardresearch (OTHER)
+**Sponsor:** Beth Israel Deaconess Medical Center (OTHER)
 
 **Key Focus / Interventions:**  
-IRB approval date 14-APR-2024 and public at https://plataformabrasil.saude.gov.br/login.jsf since IURB approval
+The primary purpose of this phase 2a study is to compare the efficacy of abrocitinib to placebo in improving severe fatigue in non-hospitalized adults with symptomatic Post-COVID Condition (PCC) (also called Long COVID). We are also interested in learning if abrocitinib is effective in improving overall health status in people suffering from severe fatigue from PCC. Eligible participants with a confirmed history of COVID19 infection who also have...
 
-Long COVID is a multi-systemic condition comprising often severe and persistent symptoms (longer than 12 weeks) that follow a known episode of COVID-19 and cannot be explained by another medical condition. This condition is observed in up to 15% of all individuals after an acute episode of COVID-19, even in those who had a mild and oli...
+**Timeline:** Start: 2024-12-27 | Primary Completion: 2026-03-27 | Est. Completion: 2026-09-30
+**Enrollment:** 46 (ACTUAL) | **Primary Purpose:** N/A
 
-**Timeline:** Start: 2023-10-18 | Primary Completion: 2025-07-01 | Est. Completion: 2025-08-01
-**Enrollment:** 399 (ACTUAL) | **Primary Purpose:** N/A
+**Link:** https://clinicaltrials.gov/study/NCT06597396
 
-**Link:** https://clinicaltrials.gov/study/NCT06128967
+**Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Relevance Tags:** Immunomodulatory | Anti-inflammatory | Phase 3 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Evaluating the Impact of a Functional and Cognitive Strategy in Patients With Long Covid-19**  
@@ -2811,54 +2934,33 @@ Researchers will compare a structured rehabilitation program to informational su
 
 **Relevance Tags:** Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
-**Study of Chemosensory Enhancement Through Neuromodulation Training (SCENT for Long COVID)**  
-**NCT05855369** | **RECRUITING** | **PHASE2** | Last Updated: 2026-04-02
+**A Multicenter, Adaptive, Randomized, doublE-blinded, Placebo-controlled Study in Participants With Long COVID-19: The REVIVE Trial**  
+**NCT06128967** | **COMPLETED** | **PHASE3** | Last Updated: 2026-04-13
 
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Trigeminal Nerve Stimulation
-- Active Smell Training
-
-**Sponsor:** Medical University of South Carolina (OTHER)
-
-**Key Focus / Interventions:**  
-Persistent smell loss that can include diminished or distorted smell function is a common symptom of long COVID syndrome. There are limited treatment options for long COVID-related smell loss. This study aims to determine the efficacy of two at-home treatments, smell training and non-invasive trigeminal nerve stimulation. This study requires participants to conduct daily at-home treatment sessions, attend three in-person study visits at the MUSC ...
-
-**Timeline:** Start: 2023-10-02 | Primary Completion: 2028-05-31 | Est. Completion: 2028-05-31
-**Enrollment:** 145 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05855369
-
-**Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
-
----
-**Ensitrelvir for Viral Persistence and Inflammation in People Experiencing Long COVID**  
-**NCT06161688** | **ACTIVE_NOT_RECRUITING** | **PHASE2** | Last Updated: 2026-04-02
-
-**Conditions:** Long COVID / PASC
+**Conditions:** Long COVID / PASC / ME/CFS
 
 **Therapeutic Agents Being Tested:**
-- Ensitrelvir
+- Fluvoxamine Maleate 100 Mg
+- Metformin
 
-**Sponsor:** Timothy Henrich (OTHER)
+**Sponsor:** Cardresearch (OTHER)
 
 **Key Focus / Interventions:**  
-Persistent viral infection with viral reservoirs and detection of circulating spike protein after the initial acute illness is one potential pathogenic mechanism for Long COVID. This mechanism may be susceptible to antiviral therapy that blocks viral replication, which has the potential to alleviate long COVID symptoms. This trial will study the safety and efficacy of Ensitrelvir (S-217622), an antiviral, to treat individuals with Long COVID in a...
+IRB approval date 14-APR-2024 and public at https://plataformabrasil.saude.gov.br/login.jsf since IURB approval
 
-**Timeline:** Start: 2024-04-09 | Primary Completion: 2024-12-20 | Est. Completion: 2026-12-31
-**Enrollment:** 40 (ACTUAL) | **Primary Purpose:** N/A
+Long COVID is a multi-systemic condition comprising often severe and persistent symptoms (longer than 12 weeks) that follow a known episode of COVID-19 and cannot be explained by another medical condition. This condition is observed in up to 15% of all individuals after an acute episode of COVID-19, even in those who had a mild and oli...
 
-**Link:** https://clinicaltrials.gov/study/NCT06161688
+**Timeline:** Start: 2023-10-18 | Primary Completion: 2025-07-01 | Est. Completion: 2025-08-01
+**Enrollment:** 399 (ACTUAL) | **Primary Purpose:** N/A
 
-**Relevance Tags:** Persistence / Antiviral | Anti-inflammatory | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
+**Link:** https://clinicaltrials.gov/study/NCT06128967
 
-**Extraction Date:** 2026-12-13
+**Relevance Tags:** Immunomodulatory | Anti-inflammatory | Phase 3 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Improving Attention in Individuals With Long COVID-19**  
@@ -2882,31 +2984,54 @@ This study is to find out if the Attention Processing Training program is a pote
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
-**Is Swimming a More Tolerable Form of Movement for Individuals With Myalgic Encephalomyelitis/ Chronic Fatigue Syndrome?**  
-**NCT07454395** | **SUSPENDED** | **NA** | Last Updated: 2026-03-30
+**Ensitrelvir for Viral Persistence and Inflammation in People Experiencing Long COVID**  
+**NCT06161688** | **ACTIVE_NOT_RECRUITING** | **PHASE2** | Last Updated: 2026-04-02
 
-**Conditions:** Long COVID / PASC / ME/CFS
+**Conditions:** Long COVID / PASC
 
 **Therapeutic Agents Being Tested:**
-- Swimming
-- Cycling
+- Ensitrelvir
 
-**Sponsor:** Simon Fraser University (OTHER)
+**Sponsor:** Timothy Henrich (OTHER)
 
 **Key Focus / Interventions:**  
-Individuals with ME/CFS experience profound exercise intolerance and post-exertional malaise. This remote (app-based) pilot study explores whether light, fully self-paced, swimming may be a tolerable form of movement for people with ME/CFS and related conditions, due to the distinct physiological effects of water immersion. The horizontal posture and hydrostatic pressure of water supports venous return and reduces orthostatic stress, while cool w...
+Persistent viral infection with viral reservoirs and detection of circulating spike protein after the initial acute illness is one potential pathogenic mechanism for Long COVID. This mechanism may be susceptible to antiviral therapy that blocks viral replication, which has the potential to alleviate long COVID symptoms. This trial will study the safety and efficacy of Ensitrelvir (S-217622), an antiviral, to treat individuals with Long COVID in a...
 
-**Timeline:** Start: 2026-02-20 | Primary Completion: 2027-01 | Est. Completion: 2027-06
-**Enrollment:** 50 (ESTIMATED) | **Primary Purpose:** N/A
+**Timeline:** Start: 2024-04-09 | Primary Completion: 2024-12-20 | Est. Completion: 2026-12-31
+**Enrollment:** 40 (ACTUAL) | **Primary Purpose:** N/A
 
-**Link:** https://clinicaltrials.gov/study/NCT07454395
+**Link:** https://clinicaltrials.gov/study/NCT06161688
 
-**Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+**Relevance Tags:** Persistence / Antiviral | Anti-inflammatory | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Study of Chemosensory Enhancement Through Neuromodulation Training (SCENT for Long COVID)**  
+**NCT05855369** | **RECRUITING** | **PHASE2** | Last Updated: 2026-04-02
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Trigeminal Nerve Stimulation
+- Active Smell Training
+
+**Sponsor:** Medical University of South Carolina (OTHER)
+
+**Key Focus / Interventions:**  
+Persistent smell loss that can include diminished or distorted smell function is a common symptom of long COVID syndrome. There are limited treatment options for long COVID-related smell loss. This study aims to determine the efficacy of two at-home treatments, smell training and non-invasive trigeminal nerve stimulation. This study requires participants to conduct daily at-home treatment sessions, attend three in-person study visits at the MUSC ...
+
+**Timeline:** Start: 2023-10-02 | Primary Completion: 2028-05-31 | Est. Completion: 2028-05-31
+**Enrollment:** 145 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05855369
+
+**Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Study of Liraglutide (A Weight Loss Drug) in High Risk Obese Participants With Cognitive and Memory Issues**  
@@ -2932,7 +3057,31 @@ By doing this study, researchers hope to learn how liraglutide (Saxenda®), a we
 
 **Relevance Tags:** Neurological / Autonomic | EARLY_Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Is Swimming a More Tolerable Form of Movement for Individuals With Myalgic Encephalomyelitis/ Chronic Fatigue Syndrome?**  
+**NCT07454395** | **SUSPENDED** | **NA** | Last Updated: 2026-03-30
+
+**Conditions:** Long COVID / PASC / ME/CFS
+
+**Therapeutic Agents Being Tested:**
+- Swimming
+- Cycling
+
+**Sponsor:** Simon Fraser University (OTHER)
+
+**Key Focus / Interventions:**  
+Individuals with ME/CFS experience profound exercise intolerance and post-exertional malaise. This remote (app-based) pilot study explores whether light, fully self-paced, swimming may be a tolerable form of movement for people with ME/CFS and related conditions, due to the distinct physiological effects of water immersion. The horizontal posture and hydrostatic pressure of water supports venous return and reduces orthostatic stress, while cool w...
+
+**Timeline:** Start: 2026-02-20 | Primary Completion: 2027-01 | Est. Completion: 2027-06
+**Enrollment:** 50 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07454395
+
+**Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Assessing Safety of Coronavirus Infection (COVID-19) Messenger RNA (mRNA) Vaccine Administration in the Setting of a Previous Adverse Reaction**  
@@ -2956,7 +3105,7 @@ This study will evaluate the safety of administering an additional dose of an mR
 
 **Relevance Tags:** General | Phase 4 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RECOVER-VITAL: Platform Protocol, Appendix to Measure the Effects of Paxlovid on Long COVID Symptoms**  
@@ -2980,7 +3129,7 @@ This is an appendix of master protocol (NCT05595369) designed to be flexible so 
 
 **Relevance Tags:** Immunomodulatory | Persistence / Antiviral | Anti-inflammatory | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Using Enhanced External Counterpulsation to Recover Cardiovascular Function for Patient of Chronic Diseases**  
@@ -3008,7 +3157,33 @@ The main questions it aims to answer are:
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Antiviral Clinical Trial for Long Covid-19**  
+**NCT06511063** | **RECRUITING** | **PHASE2** | Last Updated: 2026-03-13
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Tenofovir Disoproxil/Emtricitabine
+- Selzentry
+
+**Sponsor:** Icahn School of Medicine at Mount Sinai (OTHER)
+
+**Key Focus / Interventions:**  
+The trial will test if two repurposed HIV antivirals can reduce symptom burden in adult participants with Long Covid compared to placebo. Viral infection and viral reactivation have been documented in Long Covid.
+
+Participants will be randomly allocated to receive antivirals, Truvada (tenofovir disoproxil/emtricitabine, TDF/FTC, Group 1) or Selzentry (Group 2), or a placebo (pill) (Group 3), taken daily for 90 days.
+
+**Timeline:** Start: 2024-10-01 | Primary Completion: 2026-11 | Est. Completion: 2026-12
+**Enrollment:** 90 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT06511063
+
+**Relevance Tags:** Repurposed | Persistence / Antiviral | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Lumbrokinase for Adults With Long Covid, Post-treatment Lyme Disease Syndrome, and Myalgic Encephalomyelitis/Chronic Fatigue Syndrome**  
@@ -3035,33 +3210,7 @@ This will be a pilot multi-arm clinical trial investigating the feasibility of L
 
 **Relevance Tags:** General | Phase 1 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Antiviral Clinical Trial for Long Covid-19**  
-**NCT06511063** | **RECRUITING** | **PHASE2** | Last Updated: 2026-03-13
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Tenofovir Disoproxil/Emtricitabine
-- Selzentry
-
-**Sponsor:** Icahn School of Medicine at Mount Sinai (OTHER)
-
-**Key Focus / Interventions:**  
-The trial will test if two repurposed HIV antivirals can reduce symptom burden in adult participants with Long Covid compared to placebo. Viral infection and viral reactivation have been documented in Long Covid.
-
-Participants will be randomly allocated to receive antivirals, Truvada (tenofovir disoproxil/emtricitabine, TDF/FTC, Group 1) or Selzentry (Group 2), or a placebo (pill) (Group 3), taken daily for 90 days.
-
-**Timeline:** Start: 2024-10-01 | Primary Completion: 2026-11 | Est. Completion: 2026-12
-**Enrollment:** 90 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06511063
-
-**Relevance Tags:** Repurposed | Persistence / Antiviral | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study of Xiflam™ Treatment in Patients Post COVID-19 Infection Suffering From What is Known as Long COVID (LC)**  
@@ -3086,7 +3235,7 @@ Xiflam (n=10) or placebo (n=5) will be administered orally once a day (QD) for 1
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Recovering From COVID-19 Lingering Symptoms Adaptive Integrative Medicine Trial - Effect of Hyperbaric Oxygen Therapy for the Treatment of Post COVID Condition**  
@@ -3111,7 +3260,7 @@ Hyperbaric oxygen therapy is a well-established medical treatment. HBOT promotes
 
 **Relevance Tags:** Immunomodulatory | Persistence / Antiviral | Neurological / Autonomic | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RECLAIM: Recovering From COVID-19 Lingering Symptoms Adaptive Integrative Medicine**  
@@ -3137,7 +3286,30 @@ Interventions will las...
 
 **Relevance Tags:** General | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**An Open-label, Clinical Feasibility Study of the Efficacy of Remdesivir for Long-COVID.**  
+**NCT05911906** | **COMPLETED** | **PHASE4** | Last Updated: 2026-02-20
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Remdesivir
+
+**Sponsor:** University of Derby (OTHER)
+
+**Key Focus / Interventions:**  
+Following an infection with Severe Acute Respiratory Syndrome coronavirus 2 (SARS-CoV2), one in ten people will experience persisting symptoms, or develop symptoms which can last for months and even years. These symptoms affect people in different ways and have been demonstrated to broadly impact physical, mental, and cognitive health. This is called Long COVID. Currently, there are no treatments available to address the issues that patients expe...
+
+**Timeline:** Start: 2024-10-08 | Primary Completion: 2025-09-17 | Est. Completion: 2025-09-17
+**Enrollment:** 73 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05911906
+
+**Relevance Tags:** Persistence / Antiviral | Neurological / Autonomic | Phase 4 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **HOBSCOTCH for People With Post Acute COVID-19 Syndrome (PACS)**  
@@ -3166,30 +3338,7 @@ Will people with PACS experience improved quality of life similar to that found 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**An Open-label, Clinical Feasibility Study of the Efficacy of Remdesivir for Long-COVID.**  
-**NCT05911906** | **COMPLETED** | **PHASE4** | Last Updated: 2026-02-20
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Remdesivir
-
-**Sponsor:** University of Derby (OTHER)
-
-**Key Focus / Interventions:**  
-Following an infection with Severe Acute Respiratory Syndrome coronavirus 2 (SARS-CoV2), one in ten people will experience persisting symptoms, or develop symptoms which can last for months and even years. These symptoms affect people in different ways and have been demonstrated to broadly impact physical, mental, and cognitive health. This is called Long COVID. Currently, there are no treatments available to address the issues that patients expe...
-
-**Timeline:** Start: 2024-10-08 | Primary Completion: 2025-09-17 | Est. Completion: 2025-09-17
-**Enrollment:** 73 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05911906
-
-**Relevance Tags:** Persistence / Antiviral | Neurological / Autonomic | Phase 4 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Fasting Pilot Study for Long COVID**  
@@ -3216,7 +3365,7 @@ The aim of this single center...
 
 **Relevance Tags:** Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Stellate Ganglion Block for COVID-19-Induced Olfactory Dysfunction**  
@@ -3239,57 +3388,7 @@ Chronic olfactory dysfunction from the COVID-19 pandemic is a growing public hea
 
 **Relevance Tags:** Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Clinical Trial on a Natural Compound to Improve Chronic Inflammation After SARS-CoV-2 Infection**  
-**NCT07397910** | **NOT_YET_RECRUITING** | **NA** | Last Updated: 2026-02-09
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Experimental Product
-- Physical Exercise
-- No Physical Exercise
-
-**Sponsor:** Universidad Católica San Antonio de Murcia (OTHER)
-
-**Key Focus / Interventions:**  
-A controlled, randomized clinical trial is proposed to demonstrate the effectiveness of the experimental product in controlling hepato-pulmonary inflammation and neurovascular encephalic inflammation, which may constitute the etiopathogenic basis of persistent COVID. In addition, an individualized training program will be implemented for each participant in order to improve chronic symptoms and, consequently, their quality of life.
-
-**Timeline:** Start: 2026-02-23 | Primary Completion: 2026-07-06 | Est. Completion: 2026-08-03
-**Enrollment:** 40 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT07397910
-
-**Relevance Tags:** Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
-
----
-**Inspiratory Muscle Pressure and Diaphragmatic Strength in Women With Long COVID-19: A Pressure Biofeedback-Guided Training Study**  
-**NCT07397130** | **COMPLETED** | **NA** | Last Updated: 2026-02-09
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Pressure Biofeedback Unit
-
-**Sponsor:** RSUP Persahabatan (OTHER)
-
-**Key Focus / Interventions:**  
-COVID-19 is an infectious disease that can cause long-term health problems even after the acute infection has resolved. Many people who have recovered from COVID-19 continue to experience breathing difficulties, fatigue, and reduced physical capacity. These ongoing problems are often related to decreased lung function and weakness of the breathing muscles, especially the diaphragm, which plays a major role in breathing.
-
-In women after COVID-19, ...
-
-**Timeline:** Start: 2024-07-01 | Primary Completion: 2025-08-01 | Est. Completion: 2025-10-01
-**Enrollment:** 80 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT07397130
-
-**Relevance Tags:** Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Stellate Ganglion Block for Long COVID Symptoms: A Randomized Controlled Trial**  
@@ -3312,7 +3411,7 @@ This single-center, randomized, controlled, single-blind clinical trial evaluate
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Trial of Shengmai Liquid for Long COVID Fatigue.**  
@@ -3338,7 +3437,57 @@ The goal of this clinical trial is to learn if Shengmai liquid works to treat Lo
 
 **Relevance Tags:** General | Phase 4 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Inspiratory Muscle Pressure and Diaphragmatic Strength in Women With Long COVID-19: A Pressure Biofeedback-Guided Training Study**  
+**NCT07397130** | **COMPLETED** | **NA** | Last Updated: 2026-02-09
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Pressure Biofeedback Unit
+
+**Sponsor:** RSUP Persahabatan (OTHER)
+
+**Key Focus / Interventions:**  
+COVID-19 is an infectious disease that can cause long-term health problems even after the acute infection has resolved. Many people who have recovered from COVID-19 continue to experience breathing difficulties, fatigue, and reduced physical capacity. These ongoing problems are often related to decreased lung function and weakness of the breathing muscles, especially the diaphragm, which plays a major role in breathing.
+
+In women after COVID-19, ...
+
+**Timeline:** Start: 2024-07-01 | Primary Completion: 2025-08-01 | Est. Completion: 2025-10-01
+**Enrollment:** 80 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07397130
+
+**Relevance Tags:** Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
+
+---
+**Clinical Trial on a Natural Compound to Improve Chronic Inflammation After SARS-CoV-2 Infection**  
+**NCT07397910** | **NOT_YET_RECRUITING** | **NA** | Last Updated: 2026-02-09
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Experimental Product
+- Physical Exercise
+- No Physical Exercise
+
+**Sponsor:** Universidad Católica San Antonio de Murcia (OTHER)
+
+**Key Focus / Interventions:**  
+A controlled, randomized clinical trial is proposed to demonstrate the effectiveness of the experimental product in controlling hepato-pulmonary inflammation and neurovascular encephalic inflammation, which may constitute the etiopathogenic basis of persistent COVID. In addition, an individualized training program will be implemented for each participant in order to improve chronic symptoms and, consequently, their quality of life.
+
+**Timeline:** Start: 2026-02-23 | Primary Completion: 2026-07-06 | Est. Completion: 2026-08-03
+**Enrollment:** 40 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07397910
+
+**Relevance Tags:** Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Humanity Neurotech Device Clinical Trial in Adults With Long COVID Cognitive Dysfunction**  
@@ -3361,7 +3510,31 @@ The purpose of this study is to assess the feasibility of an at-home MMT treatme
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**The COVID-RASi Trial (COVID-19)**  
+**NCT04591210** | **COMPLETED** | **PHASE3** | Last Updated: 2026-01-28
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Angiotensin Converting Enzyme Inhibitor
+- Angiotensin Ii Receptor Blockers
+
+**Sponsor:** Ottawa Heart Institute Research Corporation (OTHER)
+
+**Key Focus / Interventions:**  
+The COVID-RASi study is an international randomized clinical trial that will evaluate the potential benefit of angiotensin modulators on clinical outcomes, in COVID-19 patients. The purpose of this study is to determine if renin-angiotensin system inhibitors (RASi), with angiotensin-converting enzyme inhibitors (ACEi) or angiotensin II receptor blockers (ARB), has a beneficial effect in patients with COVID-19 infections, by reducing ICU admission...
+
+**Timeline:** Start: 2021-01-27 | Primary Completion: 2024-12-30 | Est. Completion: 2024-12-30
+**Enrollment:** 372 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT04591210
+
+**Relevance Tags:** General | Phase 3 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Study to Investigate Improvement in Physical Function in SF-36 With Vericiguat Compared With Placebo in Participants With Post-COVID-19 Syndrome**  
@@ -3386,31 +3559,7 @@ Par...
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**The COVID-RASi Trial (COVID-19)**  
-**NCT04591210** | **COMPLETED** | **PHASE3** | Last Updated: 2026-01-28
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Angiotensin Converting Enzyme Inhibitor
-- Angiotensin Ii Receptor Blockers
-
-**Sponsor:** Ottawa Heart Institute Research Corporation (OTHER)
-
-**Key Focus / Interventions:**  
-The COVID-RASi study is an international randomized clinical trial that will evaluate the potential benefit of angiotensin modulators on clinical outcomes, in COVID-19 patients. The purpose of this study is to determine if renin-angiotensin system inhibitors (RASi), with angiotensin-converting enzyme inhibitors (ACEi) or angiotensin II receptor blockers (ARB), has a beneficial effect in patients with COVID-19 infections, by reducing ICU admission...
-
-**Timeline:** Start: 2021-01-27 | Primary Completion: 2024-12-30 | Est. Completion: 2024-12-30
-**Enrollment:** 372 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT04591210
-
-**Relevance Tags:** General | Phase 3 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Amantadine Therapy for Cognitive Impairment in Long COVID**  
@@ -3433,7 +3582,7 @@ This study will look at the effects of amantadine on cognitive function in perso
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of 2-HOBA in Persistent Immune Activation in Long COVID POTS**  
@@ -3463,7 +3612,7 @@ Research has found tha...
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RECOVER-SLEEP: Platform Protocol**  
@@ -3489,7 +3638,7 @@ The platform protocol is designed to be flexible so that it is suitable for a ra
 
 **Relevance Tags:** General | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Effect of Acupuncture Treatment on Cognitive Functions and Brain Networks for Long COVID**  
@@ -3514,7 +3663,7 @@ Long COVID(LC) is a prevalent sequalae of SARS-CoV-2 infection and can affect mu
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Evaluating a Comprehensive Multimodal Outpatient Rehabilitation Program for PASC Program to Improve Functioning of Persons Suffering From Post-COVID-19 Syndrome: A Randomized Controlled Trial**  
@@ -3537,7 +3686,7 @@ About 10-20% of persons who contract SARS CoV-2 will experience persistent post-
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Long COVID-19 Intervention (COVIDL/MIQoL)**  
@@ -3563,7 +3712,7 @@ The goal of this clinical trial is to assess the effectiveness of a multicompone
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Immunoadsorption in Patients With Chronic Fatigue Syndrome Including Patients With Post-COVID-19 CFS**  
@@ -3588,7 +3737,7 @@ The main questions it aims to answer are: (1) Does repeated immunoadsorption rel
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Long COVID Diagnostic Reactivity Assesment Test**  
@@ -3615,7 +3764,7 @@ The study involves a single-session, non-invasive diagnostic procedure without..
 
 **Relevance Tags:** Persistence / Antiviral | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Qigong for Post Acute Sequelae of COVID-19 Infection**  
@@ -3638,30 +3787,7 @@ The purpose of this study is to conduct a pilot feasibility study of a combinati
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Diaphragmatic Breathing Exercises for Post-COVID-19 Diaphragmatic Dysfunction (DD)**  
-**NCT06330376** | **COMPLETED** | **NA** | Last Updated: 2026-01-08
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Specific Db Program/Diaphragmatic Manipulation Program
-
-**Sponsor:** University of Minnesota (OTHER)
-
-**Key Focus / Interventions:**  
-Diaphragm is the principal muscle of inspiration. Diaphragmatic dysfunction is seen in many conditions including following intubation, lung disease, prolonged ventilation, neuromuscular disease, phrenic nerve injury. The possible mechanisms of diaphragmatic dysfunction in patients with COVID19 are critical illness myopathy, ventilator-induced diaphragm dysfunction, iatrogenic phrenic nerve injury particularly secondary to line placement, post-inf...
-
-**Timeline:** Start: 2024-03-01 | Primary Completion: 2025-08-15 | Est. Completion: 2025-08-15
-**Enrollment:** 16 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06330376
-
-**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Safety and Efficacy of Anakinra Treatment for Patients With Post Acute Covid Syndrome**  
@@ -3684,7 +3810,56 @@ The PRECISION is a proof-of-concept, phase II randomized clinical trial aiming t
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Diaphragmatic Breathing Exercises for Post-COVID-19 Diaphragmatic Dysfunction (DD)**  
+**NCT06330376** | **COMPLETED** | **NA** | Last Updated: 2026-01-08
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Specific Db Program/Diaphragmatic Manipulation Program
+
+**Sponsor:** University of Minnesota (OTHER)
+
+**Key Focus / Interventions:**  
+Diaphragm is the principal muscle of inspiration. Diaphragmatic dysfunction is seen in many conditions including following intubation, lung disease, prolonged ventilation, neuromuscular disease, phrenic nerve injury. The possible mechanisms of diaphragmatic dysfunction in patients with COVID19 are critical illness myopathy, ventilator-induced diaphragm dysfunction, iatrogenic phrenic nerve injury particularly secondary to line placement, post-inf...
+
+**Timeline:** Start: 2024-03-01 | Primary Completion: 2025-08-15 | Est. Completion: 2025-08-15
+**Enrollment:** 16 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT06330376
+
+**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
+
+---
+**Vagal Approaches on Long COVID-19**  
+**NCT07190105** | **COMPLETED** | **NA** | Last Updated: 2026-01-07
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Sonocea Sonic Augmentation Technology
+- Truvaga Electrical Vagus Nerve Stimulator
+
+**Sponsor:** Leidos Life Sciences (INDUSTRY)
+
+**Key Focus / Interventions:**  
+The purpose of this study is to explore whether two general wellness products, alone or combined, can support individuals experiencing Long COVID symptoms. Both wellness products stimulate the vagus nerve - a nerve that helps regulate stress, relaxation, mood, breathing, heart rate, inflammation, and digestion.
+
+The investigators will use a Fitbit to track participants' health measurements including, but not limited to, activity, heart rate, and ...
+
+**Timeline:** Start: 2025-10-27 | Primary Completion: 2025-12-11 | Est. Completion: 2025-12-11
+**Enrollment:** 546 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07190105
+
+**Relevance Tags:** Anti-inflammatory | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Industry
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Long COVID Ultrasound Trial**  
@@ -3712,33 +3887,7 @@ Specific Aims include:
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
-
----
-**Vagal Approaches on Long COVID-19**  
-**NCT07190105** | **COMPLETED** | **NA** | Last Updated: 2026-01-07
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Sonocea Sonic Augmentation Technology
-- Truvaga Electrical Vagus Nerve Stimulator
-
-**Sponsor:** Leidos Life Sciences (INDUSTRY)
-
-**Key Focus / Interventions:**  
-The purpose of this study is to explore whether two general wellness products, alone or combined, can support individuals experiencing Long COVID symptoms. Both wellness products stimulate the vagus nerve - a nerve that helps regulate stress, relaxation, mood, breathing, heart rate, inflammation, and digestion.
-
-The investigators will use a Fitbit to track participants' health measurements including, but not limited to, activity, heart rate, and ...
-
-**Timeline:** Start: 2025-10-27 | Primary Completion: 2025-12-11 | Est. Completion: 2025-12-11
-**Enrollment:** 546 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT07190105
-
-**Relevance Tags:** Anti-inflammatory | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Industry
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study of LAU-7b for the Treatment of Long COVID in Adults**  
@@ -3761,7 +3910,7 @@ ESSOR is a double-blind, placebo-controlled study of the orally-administered ant
 
 **Relevance Tags:** Persistence / Antiviral | Anti-inflammatory | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Whole-Body Electrostimulation for Functional Recovery in Post-COVID Syndrome**  
@@ -3786,7 +3935,7 @@ The purpose of this study is to evaluate whe...
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Long COVID Treatment Trial**  
@@ -3809,30 +3958,7 @@ The goal of this study is to determine whether a medicine called tirzepatide, al
 
 **Relevance Tags:** General | Phase 2 | Very Large (1000+ participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Brain Stimulation in Long COVID**  
-**NCT07278206** | **RECRUITING** | **NA** | Last Updated: 2025-12-19
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Repetitive Transcranial Magnetic Stimulation
-
-**Sponsor:** Amsterdam UMC, location VUmc (OTHER)
-
-**Key Focus / Interventions:**  
-Cognitive problems and severe fatigue are two frequently occurring symptoms in long COVID, also known as Post-Covid Condition or Post-Acute Sequelae of COVID-19 (PASC), and their causes are currently unknown. Previous studies have shown reduced blood flow and increased inflammation in the brains of people with PASC. These brain processes are related to fatigue and cognitive problems. In other conditions, these disrupted brain processes have been ...
-
-**Timeline:** Start: 2025-11-17 | Primary Completion: 2028-11-17 | Est. Completion: 2029-05-12
-**Enrollment:** 66 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT07278206
-
-**Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study to Investigate the Health Benefits of a Quercetin/Curcumin-Based Supplement for Mild to Moderate Long COVID-19 Symptoms**  
@@ -3855,7 +3981,30 @@ This pragmatic clinical study aims to evaluate the efficacy and tolerance of a c
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Brain Stimulation in Long COVID**  
+**NCT07278206** | **RECRUITING** | **NA** | Last Updated: 2025-12-19
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Repetitive Transcranial Magnetic Stimulation
+
+**Sponsor:** Amsterdam UMC, location VUmc (OTHER)
+
+**Key Focus / Interventions:**  
+Cognitive problems and severe fatigue are two frequently occurring symptoms in long COVID, also known as Post-Covid Condition or Post-Acute Sequelae of COVID-19 (PASC), and their causes are currently unknown. Previous studies have shown reduced blood flow and increased inflammation in the brains of people with PASC. These brain processes are related to fatigue and cognitive problems. In other conditions, these disrupted brain processes have been ...
+
+**Timeline:** Start: 2025-11-17 | Primary Completion: 2028-11-17 | Est. Completion: 2029-05-12
+**Enrollment:** 66 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07278206
+
+**Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Acupuncture and Chinese Herbal Medicine for Long COVID**  
@@ -3884,7 +4033,7 @@ Specific Aims of This Research (...
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Assessing the Efficacy of Sirolimus in Patients With COVID-19 Pneumonia for Prevention of Post-COVID Fibrosis**  
@@ -3907,7 +4056,7 @@ The primary purpose of this study is to determine whether the drug sirolimus red
 
 **Relevance Tags:** Immunomodulatory | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Neural Mechanisms of Fatigue in Post-Acute Sequela of SARS-CoV-2**  
@@ -3930,7 +4079,7 @@ This proposal aims to understand the neurobiological mechanisms of fatigue in in
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Modulation of the Brain Fog Scale by Eicosapentaenoic Acid Monoglycerides (MAG-EPA).**  
@@ -3954,7 +4103,7 @@ A growing body of studies shows that omega-3s act directly in molecular signalin
 
 **Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | Phase 4 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Design and Validation of Innovative Strategies Based on Dual-Task Approach**  
@@ -3978,7 +4127,7 @@ People affected by Stroke, Multiple Sclerosis (MS), and Parkinson's disease (PD)
 
 **Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Myocardial Protection in Patients With Post-acute Inflammatory Cardiac Involvement Due to COVID-19**  
@@ -4002,7 +4151,7 @@ Long COVID or Postacute sequelae of COVID-19 infection (PASC) are increasingly r
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Anti-inflammatory | Phase 3 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Physiology of Long COVID-19 and the Impact of Cardiopulmonary Rehabilitation on Quality-of-Life and Functional Capacity**  
@@ -4025,30 +4174,7 @@ The primary objectives of this study are to determine whether exercise training 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**RECOVER-VITAL: Platform Protocol to Measure the Effects of Antiviral Therapies on Long COVID Symptoms**  
-**NCT05595369** | **COMPLETED** | **PHASE2** | Last Updated: 2025-12-02
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Paxlovid (Nirmatrelvir/Ritonavir)
-
-**Sponsor:** Kanecia Obie Zimmerman (OTHER)
-
-**Key Focus / Interventions:**  
-This study is a platform protocol designed to be flexible so that it is suitable for a wide range of settings within health care systems and in community settings where it can be integrated into COVID-19 programs and subsequent treatment plans. This protocol is a prospective, multi-center, multi-arm, double-blind, randomized, controlled platform trial with different interventions organized as appendices to the protocol. Each appendix (or sub-stud...
-
-**Timeline:** Start: 2023-07-26 | Primary Completion: 2024-08-06 | Est. Completion: 2025-03-13
-**Enrollment:** 963 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05595369
-
-**Relevance Tags:** Immunomodulatory | Persistence / Antiviral | Anti-inflammatory | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of Kneipp Hydrotherapy in Post-COVID-19 Patients**  
@@ -4071,7 +4197,30 @@ This randomized controlled study evaluates the effects of cold water hydrotherap
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**RECOVER-VITAL: Platform Protocol to Measure the Effects of Antiviral Therapies on Long COVID Symptoms**  
+**NCT05595369** | **COMPLETED** | **PHASE2** | Last Updated: 2025-12-02
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Paxlovid (Nirmatrelvir/Ritonavir)
+
+**Sponsor:** Kanecia Obie Zimmerman (OTHER)
+
+**Key Focus / Interventions:**  
+This study is a platform protocol designed to be flexible so that it is suitable for a wide range of settings within health care systems and in community settings where it can be integrated into COVID-19 programs and subsequent treatment plans. This protocol is a prospective, multi-center, multi-arm, double-blind, randomized, controlled platform trial with different interventions organized as appendices to the protocol. Each appendix (or sub-stud...
+
+**Timeline:** Start: 2023-07-26 | Primary Completion: 2024-08-06 | Est. Completion: 2025-03-13
+**Enrollment:** 963 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05595369
+
+**Relevance Tags:** Immunomodulatory | Persistence / Antiviral | Anti-inflammatory | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **PAxlovid loNg cOvid-19 pRevention triAl With recruitMent In the Community in Norway**  
@@ -4100,7 +4249,7 @@ Participants with acute COVID-19, documented with positive lateral flow ...
 
 **Relevance Tags:** Persistence / Antiviral | Phase 3 | Very Large (1000+ participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Stellate Ganglion Block for COVID-induced Parosmia**  
@@ -4123,7 +4272,7 @@ Chronic olfactory dysfunction, both hyposmia and parosmia, from the COVID-19 pan
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Anti-SARS-CoV-2 Monoclonal Antibodies for Long COVID (COVID-19)**  
@@ -4146,7 +4295,7 @@ Persistent viral infection with viral reservoirs and detection of circulating sp
 
 **Relevance Tags:** Persistence / Antiviral | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Open Label Extension of Efgartigimod in Adults With Post-COVID-19 POTS**  
@@ -4169,7 +4318,7 @@ The OLE study aims to investigate the safety, efficacy, pharmacodynamics (PD), p
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Tele-Rehabilitative Exercise Training Program in Nurses With Long COVID**  
@@ -4193,7 +4342,7 @@ Long COVID can cause a decline in cardiorespiratory fitness, resulting in fatigu
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Use of a Cysteine-rich Whey Protein Isolate in Post COVID-19 Cognitive Impairment**  
@@ -4219,7 +4368,7 @@ Objective: To evaluate the efficacy of Immuno...
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Study of Human Umbilical Cord Blood (REGENECYTE) Infusion in Patients With Post-COVID Condition**  
@@ -4242,7 +4391,7 @@ REGENECYTE (HPC, Cord Blood) for treatment in patients with post-COVID.
 
 **Relevance Tags:** General | Phase 3 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Long COVID-19 Rehabilitation & Recovery Research Program**  
@@ -4265,7 +4414,7 @@ The purpose of the study is to assess the physiologic, immunologic, and mental h
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Tragus Stimulation for POTS Treatment**  
@@ -4288,7 +4437,32 @@ Postural Tachycardia Syndrome (POTS) is a form of dysautonomia characterized by 
 
 **Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Transcranial Ultrasound Stimulation for Cognitive Function Modulation in Patients With Post COVID-19 Brain Fog**  
+**NCT07154199** | **RECRUITING** | **NA** | Last Updated: 2025-09-04
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Real Transcranial Ultrasound Stimulation
+
+**Sponsor:** Xuanwu Hospital, Beijing (OTHER)
+
+**Key Focus / Interventions:**  
+This study aims to investigate whether a specific brain region mediates the cognitive deficit in long COVID brain fog, and whether targeted modulation of this region can improve cognition.
+
+In observational study, the objective was to identify potential intervention targets for patients with long COVID brain fog. A total of 120 patients with long COVID were enrolled. Brain fog (BF) severity was quantified using the Brain Fog Assessment (BFA). Par...
+
+**Timeline:** Start: 2023-01-06 | Primary Completion: 2027-12 | Est. Completion: 2027-12
+**Enrollment:** 40 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07154199
+
+**Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Paxlovid for Treatment of Long Covid**  
@@ -4316,32 +4490,31 @@ This study uses the term post-acute sequelae of SARS-CoV-2 (PASC), which is anot
 
 **Relevance Tags:** Persistence / Antiviral | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
-**Transcranial Ultrasound Stimulation for Cognitive Function Modulation in Patients With Post COVID-19 Brain Fog**  
-**NCT07154199** | **RECRUITING** | **NA** | Last Updated: 2025-09-04
+**Synbiotic Therapy for NP-PASC**  
+**NCT06620406** | **COMPLETED** | **NA** | Last Updated: 2025-08-26
 
 **Conditions:** Long COVID / PASC
 
 **Therapeutic Agents Being Tested:**
-- Real Transcranial Ultrasound Stimulation
+- Synbiotic Ivs-1
+- Maltodextrin
 
-**Sponsor:** Xuanwu Hospital, Beijing (OTHER)
+**Sponsor:** Columbia University (OTHER)
 
 **Key Focus / Interventions:**  
-This study aims to investigate whether a specific brain region mediates the cognitive deficit in long COVID brain fog, and whether targeted modulation of this region can improve cognition.
+Gut microbiome dysbiosis has been noted in patients with Post-acute sequelae (PASC) of Severe Acute Respiratory Syndrome-CoronaVirus -2 (SARS-CoV-2). A study performed at Columbia found that plasma levels of the short chain fatty acid (SCFA), butyric acid, remained lower in people with Neuropsychiatric PASC (NP-PASC) than in people with PASC after SAR-CoV-2 infection. Synbiotics improve SCFA levels and are well-tolerated in the general population...
 
-In observational study, the objective was to identify potential intervention targets for patients with long COVID brain fog. A total of 120 patients with long COVID were enrolled. Brain fog (BF) severity was quantified using the Brain Fog Assessment (BFA). Par...
+**Timeline:** Start: 2024-12-09 | Primary Completion: 2025-08-06 | Est. Completion: 2025-08-06
+**Enrollment:** 36 (ACTUAL) | **Primary Purpose:** N/A
 
-**Timeline:** Start: 2023-01-06 | Primary Completion: 2027-12 | Est. Completion: 2027-12
-**Enrollment:** 40 (ESTIMATED) | **Primary Purpose:** N/A
+**Link:** https://clinicaltrials.gov/study/NCT06620406
 
-**Link:** https://clinicaltrials.gov/study/NCT07154199
+**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Study of Amantadine for Cognitive Dysfunction in Patients With Long-Covid**  
@@ -4367,31 +4540,7 @@ Purpose: To decrease symptom burden, improve cognitive function, improve enduran
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Synbiotic Therapy for NP-PASC**  
-**NCT06620406** | **COMPLETED** | **NA** | Last Updated: 2025-08-26
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Synbiotic Ivs-1
-- Maltodextrin
-
-**Sponsor:** Columbia University (OTHER)
-
-**Key Focus / Interventions:**  
-Gut microbiome dysbiosis has been noted in patients with Post-acute sequelae (PASC) of Severe Acute Respiratory Syndrome-CoronaVirus -2 (SARS-CoV-2). A study performed at Columbia found that plasma levels of the short chain fatty acid (SCFA), butyric acid, remained lower in people with Neuropsychiatric PASC (NP-PASC) than in people with PASC after SAR-CoV-2 infection. Synbiotics improve SCFA levels and are well-tolerated in the general population...
-
-**Timeline:** Start: 2024-12-09 | Primary Completion: 2025-08-06 | Est. Completion: 2025-08-06
-**Enrollment:** 36 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06620406
-
-**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Use of Incentive Spirometry in Adult Patients Hospitalised in a Rehabilitation Center With Long-covid Syndrome**  
@@ -4414,7 +4563,7 @@ The aim of this clinical trial is to investigate the efficacy of Triflow in the 
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Vagus Nerve Stimulation to the Ear to Improve Symptoms in Post-COVID-19 and ME/CFS**  
@@ -4439,7 +4588,7 @@ Participants will try two different types of stimula...
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study to Evaluate Benefits & Safety of Endourage Formula C™ Oral Drops in People With Post-Acute COVID-19 Syndrome.**  
@@ -4462,7 +4611,7 @@ This study will explore the contribution of CBD oral drops in persons experienci
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Long COVID-19 Syndrome Lifestyle Intervention Study**  
@@ -4485,7 +4634,7 @@ Rationale: Hyper-inflammatory responses seen in acute COVID-19 are also a featur
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Does a Technology Enabled Multi-disciplinary Team-based Care Model for the Management of Long COVID and Other Fatiguing Illnesses Improve Clinical Care of Patients and Represent a Sustainable Approach Within a Federally Qualified Health Center?**  
@@ -4508,7 +4657,7 @@ The primary objective of the present research is to determine the effectiveness 
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Pursuing Reduction in Fatigue After COVID-19 Via Exercise and Rehabilitation (PREFACER): A Randomized Feasibility Trial**  
@@ -4531,7 +4680,7 @@ Long COVID is a complex condition that affects approximately 1.4 million Canadia
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Bevacizumab in Post-acute Sequelae of COVID-19 : Efficacy and Safety (Pilot Study)**  
@@ -4554,7 +4703,7 @@ The aim of this research is to evaluate an innovative treatment, Bevacizumab, in
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Telerehabilitation Decision Support System: Pilot Testing Protocol**  
@@ -4577,7 +4726,7 @@ This study follows the successfully completed HOLOBalance project which was fund
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RECOVER-NEURO: Platform Protocol to Measure the Effects of Cognitive Dysfunction Interventions on Long COVID Symptoms**  
@@ -4605,7 +4754,7 @@ This protocol is a prospective, multi-center, multi-arm, randomized, controlled 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Double-Blind Randomized Placebo-Controlled Trial of a Proprietary Full Hemp Flower Formulation for Long COVID**  
@@ -4628,7 +4777,7 @@ This is a double-blind, randomized, placebo-controlled single-center clinical tr
 
 **Relevance Tags:** General | NA | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Telerehabilitation of Balance Clinical and Economic Decision Support System**  
@@ -4654,7 +4803,7 @@ This study follows the successfully completed HOLOBalance project which was fund
 
 **Relevance Tags:** Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Feasibility of an Augmented Two-Day Step Test and Causal Modeling for Post-Exertional Symptom Exacerbation in Post Covid-19 Syndrome**  
@@ -4678,7 +4827,7 @@ This study aims to evaluate exercise capacity and identify causes of Post-Exerti
 
 **Relevance Tags:** Metabolic | Mitochondrial | Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects os Physiotherapeutic Rehabilitation on Function Autonomic and Inflammatory in Patients With Long Covid**  
@@ -4701,7 +4850,7 @@ Introduction: Long COVID is characterized by persistent symptoms that persist fo
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Study Evaluating the Efficacy of the Vielight Neuro RX Gamma in the Treatment of Post COVID-19 Cognitive Impairment**  
@@ -4724,7 +4873,7 @@ Some people who have been infected with the virus that causes COVID-19 can exper
 
 **Relevance Tags:** Metabolic | Mitochondrial | Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of an Active Coping Program in Patients With Persistent Post-Covid Pain.**  
@@ -4747,7 +4896,7 @@ Justification: among the sequelae of Covid-19 in clinical practice we frequently
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of Auricular Vagus Nerve Stimulation Combined With Slow-paced Breathing on Individuals With Postural Orthostatic Tachycardia Syndrome.**  
@@ -4773,7 +4922,7 @@ This randomized, controlle...
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Exploring the Therapeutic Effects of Creatine Supplementation for Long COVID-19**  
@@ -4796,7 +4945,7 @@ Individuals living with Long COVID often experiencing a degree of undue fatigue 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Efficacy and Safety Study of Efgartigimod in Adults With Post-COVID-19 POTS**  
@@ -4819,7 +4968,7 @@ The study aims to investigate the safety, tolerability, efficacy, pharmacodynami
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effectiveness and Acceptability of the Unified Protocol for the Transdiagnostic Treatment of Emotional Disorders in People With Long COVID-19.**  
@@ -4845,7 +4994,7 @@ In this study it wi...
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Long COVID-19 Wearable Device Study**  
@@ -4868,7 +5017,7 @@ To further characterize Long COVID-19 by collecting data from individuals who al
 
 **Relevance Tags:** Neurological / Autonomic | NA | Very Large (1000+ participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Feasibility and Preliminary Efficacy of a Group-based Telerehabilitation Program in People With Post-COVID-19 Sequelae (TEPCO).**  
@@ -4894,7 +5043,7 @@ The goal of this study pilot randomized controlled study is to evaluate the feas
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Effect of Smart Sensor Combined With APP for Individualized Precise Exercise Training in Long Covid-19**  
@@ -4918,7 +5067,7 @@ The coronavirus (COVID -19) has rapidly turned into a global pandemic. For patie
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Roles of Vitamin D and Microbiome in Children With Post-acute COVID-19 Syndromes (PACS) and Long COVID**  
@@ -4941,7 +5090,7 @@ A double-blind study to evaluate the role of human microbiome and vitamin D in t
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Statin TReatment for COVID-19 to Optimise NeuroloGical recovERy**  
@@ -4964,7 +5113,7 @@ STRONGER is an international, investigator initiated and conducted, pragmatic cl
 
 **Relevance Tags:** Neurological / Autonomic | Phase 3 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Physical Training in Patients With POTS After Covid-19**  
@@ -4987,7 +5136,7 @@ Covid-19 has the potential to affect physical, cognitive and psychological funct
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Developing an Integrative, Recovery-Based, Post-Acute COVID-19 Syndrome (PACS) Psychotherapeutic Intervention**  
@@ -5010,7 +5159,7 @@ Post-Acute COVID-19 Syndrome (PACS), colloquially known as Long COVID, is a prev
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Fed
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Periodic Fasting for Treatment of Long Covid in Adults: a Pilot Study**  
@@ -5035,7 +5184,7 @@ Long COVID, characterized by persistent symptoms following acute COVID-19 infect
 
 **Relevance Tags:** Metabolic | Immunomodulatory | Neurological / Autonomic | Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Symptom-based Rehabilitation Compared to Usual Care in Post-COVID - a Randomized Controlled Trial**  
@@ -5058,7 +5207,7 @@ Inpatient, multimodal rehabilitation represents one of the most important interv
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Cardiopulmonary Rehabilitation in Post-acute COVID-19 Syndrome**  
@@ -5081,7 +5230,7 @@ In 2022, though the optimized acute medical treatment of COVID-19 was determined
 
 **Relevance Tags:** General | NA | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Human Umbilical Cord Blood (RegeneCyte) Infusion in Patients with Post-COVID Syndrome**  
@@ -5104,7 +5253,7 @@ REGENECYTE (HPC, Cord Blood, hUCB) for treatment in patients with post-COVID.
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A MHealth System for Patients with POTS**  
@@ -5127,7 +5276,7 @@ Postural Orthostatic Tachycardia Syndrome (POTS) affects approximately 500,000 -
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Osteopathic Manipulative Therapy Effects on Post-Acute Sequelae of COVID-19 (PASC) or Long COVID**  
@@ -5156,7 +5305,7 @@ The questions this study is trying to answer are:
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **NENCA Study on Neurological Complications of Long COVID-19 in Children and Adolescents; Neurophysiological, Electroencephalographic and Neuroradiological Investigation**  
@@ -5179,7 +5328,7 @@ The study seeks to investigate the neurological effects caused by Covid-19 in ch
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Dual Sympathetic Blocks for Patients Experiencing Sympathetically-Mediated Symptoms From Long COVID**  
@@ -5202,7 +5351,7 @@ The main purpose of this study is to gather data and assess changes in patient-r
 
 **Relevance Tags:** Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Telerehabilitation in People With Long COVID**  
@@ -5225,7 +5374,7 @@ The aim of our study is to investigate the effectiveness of telerehabilitation i
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effectiveness of Testofen Compared to Placebo on Long COVID Symptoms**  
@@ -5249,7 +5398,7 @@ This is a double blind, randomised, placebo-controlled trial to evaluate orally-
 
 **Relevance Tags:** General | Phase 3 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Post-COVID-19 Chronic Fatigue Syndrome**  
@@ -5272,7 +5421,7 @@ Fatigue is recognized as one of the most commonly presented long-term complaints
 
 **Relevance Tags:** General | Phase 4 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of L-ARGinine and Liposomal Vitamin C Supplementation On Physical Performance**  
@@ -5295,7 +5444,30 @@ In older age, reduced mobility is associated with an increased risk of reduced q
 
 **Relevance Tags:** Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**A Web-based Platform to Improve Physical Function, Nutrition, and Mindfulness in Patients With Long COVID**  
+**NCT05422924** | **COMPLETED** | **NA** | Last Updated: 2025-03-06
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Web-Based Platform.
+
+**Sponsor:** University of Alberta (OTHER)
+
+**Key Focus / Interventions:**  
+Patients with COVID-19 may experience prolonged physical and psychological symptoms after weeks or months of the infection. This may be caused by a combination of factors including poor nutrition, low physical activity, and lack of emotional support. Leading to poor overall health and low quality of life. This evidence indicated that people with long COVID-19 need a personalized intervention. Our objective is to determine if the use of an online ...
+
+**Timeline:** Start: 2023-08-25 | Primary Completion: 2023-10-31 | Est. Completion: 2025-01-31
+**Enrollment:** 45 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05422924
+
+**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Evaluating Immunomodulatory Interventions in Post-Acute Sequelae of SARS-CoV-2 InfEction**  
@@ -5321,30 +5493,7 @@ This study is a prospective, randomized controlled, basket trial. Patients diagn
 
 **Relevance Tags:** Immunomodulatory | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**A Web-based Platform to Improve Physical Function, Nutrition, and Mindfulness in Patients With Long COVID**  
-**NCT05422924** | **COMPLETED** | **NA** | Last Updated: 2025-03-06
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Web-Based Platform.
-
-**Sponsor:** University of Alberta (OTHER)
-
-**Key Focus / Interventions:**  
-Patients with COVID-19 may experience prolonged physical and psychological symptoms after weeks or months of the infection. This may be caused by a combination of factors including poor nutrition, low physical activity, and lack of emotional support. Leading to poor overall health and low quality of life. This evidence indicated that people with long COVID-19 need a personalized intervention. Our objective is to determine if the use of an online ...
-
-**Timeline:** Start: 2023-08-25 | Primary Completion: 2023-10-31 | Est. Completion: 2025-01-31
-**Enrollment:** 45 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05422924
-
-**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Lithium Therapy on Long COVID Symptoms**  
@@ -5367,7 +5516,7 @@ This study will assess low-dose lithium's effects on several different symptoms 
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Brain and Gut Plasticity in Mild TBI or Post-acute COVID Syndrome Following Growth Hormone Therapy**  
@@ -5390,7 +5539,7 @@ Patients with a history of mild traumatic brain injury (mTBI) or post acute sequ
 
 **Relevance Tags:** Neurological / Autonomic | Phase 3 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **CISCO-21 Prevent and Treat Long COVID-19.**  
@@ -5413,7 +5562,7 @@ Many people have long-lasting symptoms after COVID-19, such as breathlessness, f
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Group Psychotherapy in Long COVID**  
@@ -5436,7 +5585,7 @@ The aim of the present study was to establish a single-arm group psychotherapy a
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Yogic Breathing and Guided Meditation for Long Covid Symptoms**  
@@ -5460,7 +5609,7 @@ This study aims to assess the impact of brief digitally delivered breathing prac
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **REGAIN: RCT of Oxaloacetate for Fatigue in Long COVID**  
@@ -5486,7 +5635,7 @@ A "Proof...
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Antiviral Strategies in the Prevention of Long-term Cardiovascular Outcomes Following COVID-19: The paxloviD/Remdesivir Effectiveness For the prEvention of loNg coviD Clinical Trial**  
@@ -5510,7 +5659,7 @@ The DEFEND trial will be the world's first clinical trial to study the effective
 
 **Relevance Tags:** Persistence / Antiviral | Phase 4 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Research of the Long-COVID-19 Syndrome in the Children**  
@@ -5533,7 +5682,7 @@ During the pandemic of the new coronavirus infection COVID-19 in the world commu
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Cognitive Rehabilitation for Long COVID**  
@@ -5556,7 +5705,30 @@ The investigators are comparing two different methods for helping adults with Lo
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Study to Evaluate the Efficacy and Safety of Ampligen in Patients With Post-COVID Conditions**  
+**NCT05592418** | **COMPLETED** | **PHASE2** | Last Updated: 2025-01-22
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Rintatolimod
+
+**Sponsor:** AIM ImmunoTech Inc. (INDUSTRY)
+
+**Key Focus / Interventions:**  
+The purpose of this study is to assess the efficacy and safety of Ampligen® administered twice weekly by intravenous (IV) infusions in subjects experiencing the Post-COVID Condition of fatigue.
+
+**Timeline:** Start: 2023-06-30 | Primary Completion: 2023-11-17 | Est. Completion: 2023-11-30
+**Enrollment:** 80 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05592418
+
+**Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Valacyclovir Plus Celecoxib for Post-Acute Sequelae of SARS-CoV-2**  
@@ -5580,30 +5752,7 @@ To explore the safety and efficacy of daily doses of celecoxib + valacyclovir in
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Study to Evaluate the Efficacy and Safety of Ampligen in Patients With Post-COVID Conditions**  
-**NCT05592418** | **COMPLETED** | **PHASE2** | Last Updated: 2025-01-22
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Rintatolimod
-
-**Sponsor:** AIM ImmunoTech Inc. (INDUSTRY)
-
-**Key Focus / Interventions:**  
-The purpose of this study is to assess the efficacy and safety of Ampligen® administered twice weekly by intravenous (IV) infusions in subjects experiencing the Post-COVID Condition of fatigue.
-
-**Timeline:** Start: 2023-06-30 | Primary Completion: 2023-11-17 | Est. Completion: 2023-11-30
-**Enrollment:** 80 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05592418
-
-**Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Optimising General Practice Long COVID Care - an Educational Intervention.**  
@@ -5628,7 +5777,7 @@ Our first objective is to conduct focus groups with key stakeholders (GPs, other
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of a Home-Based Exercise Intervention in Subjects with Long COVID**  
@@ -5651,7 +5800,7 @@ The current Coronavirus Disease 2019 (COVID-19) pandemic is the most severe heal
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Narrative Intervention for Long COVID-19 (NICO)**  
@@ -5674,7 +5823,7 @@ This T1 proof of concept trial is designed to test the Narrative Intervention fo
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Obesity, Insulin Resistance, and PASC: Persistent SARS-CoV-2**  
@@ -5698,7 +5847,7 @@ The investigators are studying the pathophysiologic links between obesity, insul
 
 **Relevance Tags:** Persistence / Antiviral | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **ImPROving Quality of LIFe in the Long COVID Patient**  
@@ -5721,30 +5870,7 @@ The purpose of this study is to investigate the efficacy of orally administered 
 
 **Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Post-Acute Sequelae of Coronavirus-19 (COVID-19) With Dyspnea on Exertion And Associated TaChycardia TrEatment Study**  
-**NCT05096884** | **TERMINATED** | **EARLY_PHASE1** | Last Updated: 2024-12-03
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Metoprolol Succinate
-
-**Sponsor:** Hackensack Meridian Health (OTHER)
-
-**Key Focus / Interventions:**  
-Most patients with acute COVID-19 (Coronavirus 19) recover within weeks, however a significant number of individuals will develop the post-acute COVID 19 syndrome (PASC). As of July 2021, the post COVID syndrome qualifies as a disability under the Americans with Disabilities Act. The symptoms which comprise this condition are highly variable and often extraordinarily debilitating. They may be distinct from the initial presentation or may mimic th...
-
-**Timeline:** Start: 2022-03-23 | Primary Completion: 2023-09-12 | Est. Completion: 2023-09-12
-**Enrollment:** 14 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05096884
-
-**Relevance Tags:** General | EARLY_Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Combined Pulmonary Rehabilitation and PMR for Long-Term COVID-19 Symptoms: A RCT**  
@@ -5768,7 +5894,30 @@ Our study aimed to evaluate the effectiveness of a 21-day program combining pulm
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other Gov
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Post-Acute Sequelae of Coronavirus-19 (COVID-19) With Dyspnea on Exertion And Associated TaChycardia TrEatment Study**  
+**NCT05096884** | **TERMINATED** | **EARLY_PHASE1** | Last Updated: 2024-12-03
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Metoprolol Succinate
+
+**Sponsor:** Hackensack Meridian Health (OTHER)
+
+**Key Focus / Interventions:**  
+Most patients with acute COVID-19 (Coronavirus 19) recover within weeks, however a significant number of individuals will develop the post-acute COVID 19 syndrome (PASC). As of July 2021, the post COVID syndrome qualifies as a disability under the Americans with Disabilities Act. The symptoms which comprise this condition are highly variable and often extraordinarily debilitating. They may be distinct from the initial presentation or may mimic th...
+
+**Timeline:** Start: 2022-03-23 | Primary Completion: 2023-09-12 | Est. Completion: 2023-09-12
+**Enrollment:** 14 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05096884
+
+**Relevance Tags:** General | EARLY_Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **A Decentralized, Randomized Phase 2 Efficacy and Safety Study of Nirmatrelvir/Ritonavir in Adults with Long COVID.**  
@@ -5792,7 +5941,30 @@ This decentralized trial is a Phase 2, 1:1 randomized, double-blind, superiority
 
 **Relevance Tags:** Immunomodulatory | Persistence / Antiviral | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Virtual Physical Rehabilitation for Patients Living with Long COVID**  
+**NCT05298878** | **COMPLETED** | **NA** | Last Updated: 2024-11-27
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Intervention Group: Virtual Home-Based Rehabilitation Plus Usual Outpatient Care
+
+**Sponsor:** McGill University Health Centre/Research Institute of the McGill University Health Centre (OTHER)
+
+**Key Focus / Interventions:**  
+The purpose of this study is to investigate whether a timely, virtual home-based physical rehabilitation program for patients living with long COVID can improve functional mobility compared to usual care.
+
+**Timeline:** Start: 2022-08-01 | Primary Completion: 2023-09-22 | Est. Completion: 2024-03-28
+**Enrollment:** 132 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05298878
+
+**Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Covid-19 Long Haul Preventative and Health Promotion Care Clinical Trial Acceleration Program.**  
@@ -5821,30 +5993,7 @@ Investigators are conducting a study on alternative treatments for patients who 
 
 **Relevance Tags:** Persistence / Antiviral | Neurological / Autonomic | Phase 4 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Network
 
-**Extraction Date:** 2026-12-13
-
----
-**Virtual Physical Rehabilitation for Patients Living with Long COVID**  
-**NCT05298878** | **COMPLETED** | **NA** | Last Updated: 2024-11-27
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Intervention Group: Virtual Home-Based Rehabilitation Plus Usual Outpatient Care
-
-**Sponsor:** McGill University Health Centre/Research Institute of the McGill University Health Centre (OTHER)
-
-**Key Focus / Interventions:**  
-The purpose of this study is to investigate whether a timely, virtual home-based physical rehabilitation program for patients living with long COVID can improve functional mobility compared to usual care.
-
-**Timeline:** Start: 2022-08-01 | Primary Completion: 2023-09-22 | Est. Completion: 2024-03-28
-**Enrollment:** 132 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05298878
-
-**Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Phase 2 Study to Evaluate the Efficacy and Safety of TNX-102 SL in Patients With Multi-Site Pain Associated With Post-Acute Sequelae of SARS-CoV-2 Infection**  
@@ -5867,7 +6016,7 @@ This is a Phase 2, randomized, parallel-group, double-blind, placebo-controlled,
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Self-Management Interventions for Long COVID-19**  
@@ -5890,7 +6039,7 @@ The purpose of this study is to investigate and compare the feasibility and effi
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Fascial Tissue Response to Manual Therapy: Implications in Long COVID-19**  
@@ -5914,7 +6063,7 @@ According to the World Health Organization (WHO), as of mid-September 2022, more
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Acupuncture for Post COVID-19 Condition (Long COVID) Neuropsychiatric Symptoms**  
@@ -5937,7 +6086,7 @@ In this study, a 12-week pragmatic, randomized, double-blinded clinical trial wi
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **VNS for Long-COVID-19**  
@@ -5962,30 +6111,7 @@ This will be a placebo controlled, randomized controlled trial with a crossover 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Cardiopulmonary Rehabilitation in Long COVID-19 Patients With Persistent Breathlessness and Fatigue**  
-**NCT05035628** | **COMPLETED** | **NA** | Last Updated: 2024-11-05
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Cardiopulmonary Exercise Training
-
-**Sponsor:** Louis Bherer (OTHER)
-
-**Key Focus / Interventions:**  
-The objective of this project is to assess the effects of a 2-month cardiopulmonary rehabilitation program on cardiorespiratory fitness in long COVID19 patients. Quality of life, functional capacity, functional respiratory capacity, inflammatory profile, coagulation markers, cognitive functions and brain O2 saturation will also be assessed before and after the exercise rehabilitation program.
-
-**Timeline:** Start: 2021-09-15 | Primary Completion: 2023-05-31 | Est. Completion: 2023-05-31
-**Enrollment:** 40 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05035628
-
-**Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Role of Glutathione Deficiency and MSIDS Variables in Long COVID-19**  
@@ -6008,7 +6134,30 @@ The purpose of this research study is to assess if glutathione, along with NAC (
 
 **Relevance Tags:** General | EARLY_Phase 1 | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Cardiopulmonary Rehabilitation in Long COVID-19 Patients With Persistent Breathlessness and Fatigue**  
+**NCT05035628** | **COMPLETED** | **NA** | Last Updated: 2024-11-05
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Cardiopulmonary Exercise Training
+
+**Sponsor:** Louis Bherer (OTHER)
+
+**Key Focus / Interventions:**  
+The objective of this project is to assess the effects of a 2-month cardiopulmonary rehabilitation program on cardiorespiratory fitness in long COVID19 patients. Quality of life, functional capacity, functional respiratory capacity, inflammatory profile, coagulation markers, cognitive functions and brain O2 saturation will also be assessed before and after the exercise rehabilitation program.
+
+**Timeline:** Start: 2021-09-15 | Primary Completion: 2023-05-31 | Est. Completion: 2023-05-31
+**Enrollment:** 40 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05035628
+
+**Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Stellate Ganglion Block With Lidocaine for the Treatment of COVID-19-Induced Parosmia**  
@@ -6031,7 +6180,7 @@ Chronic olfactory dysfunction, both hyposmia and parosmia, from the COVID-19 pan
 
 **Relevance Tags:** Neurological / Autonomic | Phase 3 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Lithium Long COVID Dose-finding Study**  
@@ -6054,7 +6203,7 @@ This open-label study will assess if lithium dosages of 30-45mg/day are associat
 
 **Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Utilizing Novel Blood RNA Biomarkers as a Diagnostic Tool in the Identification of Long COVID-19**  
@@ -6077,7 +6226,7 @@ The Primary objective of this study is to determine, using unblinded samples, if
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Randomised Study to Investigate the Effectiveness of Acupuncture for the Relief of Long COVID-19 Related Fatigue**  
@@ -6100,7 +6249,7 @@ The Covid pandemic has left us with a significant number of people suffering fro
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Uninterrupted and Interrupted Sitting in Long COVID-19**  
@@ -6123,7 +6272,7 @@ People who sit uninterrupted for prolonged periods time have been shown to have 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Pulmonary Rehabilitation for Long COVID (Post COVID-19 Condition)**  
@@ -6148,30 +6297,7 @@ In the PuRe COVID study (a randomized, controlled, multicenter, pragmatic trial)
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Effects of Cacao Flavonoids in Long COVID-19 Patients (FLALOC)**  
-**NCT06064838** | **COMPLETED** | **NA** | Last Updated: 2024-10-01
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Flavonoids
-
-**Sponsor:** Guillermo Ceballos Reyes (OTHER)
-
-**Key Focus / Interventions:**  
-The study use a triple blind, placebo-controlled design enrolling male and female subjects between 30-70 yo to evaluate the effect of daily consumption of a cacao supplement on inflammation, endothelial damage, handgrip strength, fatigue scale and quality of life.
-
-**Timeline:** Start: 2023-08-01 | Primary Completion: 2024-08-01 | Est. Completion: 2024-09-30
-**Enrollment:** 46 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06064838
-
-**Relevance Tags:** Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **BIO 300 Oral Suspension in Previously Hospitalized Long COVID Patients**  
@@ -6194,7 +6320,30 @@ This is a randomized, double-blinded, placebo-controlled, two-arm study to evalu
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Effects of Cacao Flavonoids in Long COVID-19 Patients (FLALOC)**  
+**NCT06064838** | **COMPLETED** | **NA** | Last Updated: 2024-10-01
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Flavonoids
+
+**Sponsor:** Guillermo Ceballos Reyes (OTHER)
+
+**Key Focus / Interventions:**  
+The study use a triple blind, placebo-controlled design enrolling male and female subjects between 30-70 yo to evaluate the effect of daily consumption of a cacao supplement on inflammation, endothelial damage, handgrip strength, fatigue scale and quality of life.
+
+**Timeline:** Start: 2023-08-01 | Primary Completion: 2024-08-01 | Est. Completion: 2024-09-30
+**Enrollment:** 46 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT06064838
+
+**Relevance Tags:** Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Pilot Study of Vitamin K2 (MK-7) and Vitamin D3 Supplementation and the Effects on PASC Symptomatology and Inflammatory Biomarkers**  
@@ -6218,7 +6367,7 @@ Participants are being asked to take part in this research study because they ha
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Feasibility Pilot Clinical Trial of Omega-3 Supplement vs. Placebo for Post Covid-19 Recovery Among Health Care Workers**  
@@ -6241,7 +6390,7 @@ This is a two-arm, double blind randomized 12-week study to supplement omega-3 (
 
 **Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Impact of Chiropractic on Long COVID-19**  
@@ -6264,7 +6413,7 @@ The purpose of this waitlist-controlled, single-blind, one-way crossover, pilot 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Treatment of COVID-19 Post-acute Cognitive Impairment Sequelae With tDCS**  
@@ -6289,7 +6438,7 @@ This troubling scenario raises important questions about the impact of COVID-19 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Safety and Efficacy of Hyperbaric Oxygen Therapy for Long COVID Syndrome**  
@@ -6312,7 +6461,7 @@ Long COVID Syndrome (Long COVID), Post Acute COVID-19 Syndrome (PACS) or Post CO
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Efficacy of Lactobacillus Paracasei PS23 for Patients With Post-COVID-19 Syndrome**  
@@ -6335,7 +6484,7 @@ To evaluate whether probiotics PS23 can improve the symptoms of patients with lo
 
 **Relevance Tags:** Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Red Beetroot Juice Intake in Adults With Long COVID-19**  
@@ -6358,7 +6507,7 @@ Red beetroot juice may have positive effects on multiple pathways involved in lo
 
 **Relevance Tags:** Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Resonance Breathing Training for Long Covid-related Myocardial Injury**  
@@ -6381,7 +6530,7 @@ An investigation of the efficacy of resonance breathing training in the rehabili
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Addressing Cognitive Fog in Long-COVID-19 Patients**  
@@ -6405,7 +6554,7 @@ This study will assess two options to help patients better manage the cognitive 
 
 **Relevance Tags:** Neurological / Autonomic | Phase 4 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Glutamatergic Modulation as a Treatment for Depressive Symptoms Among Patients With Post-acute Sequelae of COVID (PASC): A Pilot Trial**  
@@ -6429,7 +6578,7 @@ Post-acute sequelae of SARS-CoV2 (PASC), colloquially known as "long-COVID," is 
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Transcutaneous Electrical Nerve Stimulation (TENS) in Patients With Postacute Sequelae of Sars-CoV-2**  
@@ -6453,7 +6602,7 @@ The purpose of the pilot study is to examine acceptability and proof of concept 
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Examining the Function of Cs4 on Post-COVID-19 Disorders**  
@@ -6476,7 +6625,7 @@ Cordyceps is a medicinal Chinese medicine. The benefits of cordyceps-related the
 
 **Relevance Tags:** Immunomodulatory | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effectiveness and Safety of Mesenchymal Stem Cell Therapy in Long COVID Patients**  
@@ -6504,7 +6653,7 @@ Participants' demographics, chief complaints, and vital signs will be collected 
 
 **Relevance Tags:** General | Phase 1 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Pilot Randomized Study of RD-X19 Tx Device in Subjects With PCC (Long Covid) in the Outpatient Setting**  
@@ -6529,30 +6678,7 @@ Following Randomization on Week 1 Day 1, Subjects will continue to have televisi
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
-
----
-**Enhancing COVID Rehabilitation With Technology**  
-**NCT05019963** | **UNKNOWN** | **NA** | Last Updated: 2024-07-03
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Nexj Connected Wellness
-
-**Sponsor:** University of Ottawa (OTHER)
-
-**Key Focus / Interventions:**  
-In March 2020, the World Health Organization (WHO) declared the novel coronavirus (COVID-19) a global pandemic. Ontario has confirmed more than 547,000 cases of COVID-19 since testing began. For many of these patients, symptoms resolve within 4 weeks of onset. However, it is becoming apparent that a significant number of individuals are experiencing symptoms that persist long after the acute infection, known as Long COVID. These individuals have ...
-
-**Timeline:** Start: 2022-05-02 | Primary Completion: 2024-08 | Est. Completion: 2024-09
-**Enrollment:** 106 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05019963
-
-**Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Efficacy of Montelukast in Mild-moderate Respiratory Symptoms in Patients With Long-COVID-19:**  
@@ -6575,7 +6701,30 @@ Recently, a new clinical presentation called "long covid" has been reported, for
 
 **Relevance Tags:** General | Phase 3 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Enhancing COVID Rehabilitation With Technology**  
+**NCT05019963** | **UNKNOWN** | **NA** | Last Updated: 2024-07-03
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Nexj Connected Wellness
+
+**Sponsor:** University of Ottawa (OTHER)
+
+**Key Focus / Interventions:**  
+In March 2020, the World Health Organization (WHO) declared the novel coronavirus (COVID-19) a global pandemic. Ontario has confirmed more than 547,000 cases of COVID-19 since testing began. For many of these patients, symptoms resolve within 4 weeks of onset. However, it is becoming apparent that a significant number of individuals are experiencing symptoms that persist long after the acute infection, known as Long COVID. These individuals have ...
+
+**Timeline:** Start: 2022-05-02 | Primary Completion: 2024-08 | Est. Completion: 2024-09
+**Enrollment:** 106 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05019963
+
+**Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Cognitive Rehabilitation for People With Cognitive Covid19**  
@@ -6600,7 +6749,7 @@ This study will focus on helping people recover from cognitive Covid. This will 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Mindfulness in Post Acute Sequelae of SARS-CoV-2 Infection (PASC) Dysautonomia**  
@@ -6623,7 +6772,7 @@ The current pilot study will recruit participants experiencing new, returning, o
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effectiveness of Non-invasive Neuromodulation in Patients With Long-COVID**  
@@ -6646,7 +6795,7 @@ Sleep quality and duration are critical to cognitive, emotional and physical wel
 
 **Relevance Tags:** Metabolic | Immunomodulatory | Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RCT Long COVID-19 Rehabilitation**  
@@ -6670,7 +6819,7 @@ The Coronavirus 2019 (COVID-19) pandemic has resulted in at least four million i
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Restoring Energy With Sub-symptom Threshold Optimized Rehabilitation Exercise for Long COVID**  
@@ -6694,7 +6843,7 @@ The overall goal of this study is to find out if rehabilitation exercise can hel
 
 **Relevance Tags:** Metabolic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of Physiotherapy Via Telerehabilitation in Patients With COVID-19**  
@@ -6717,7 +6866,7 @@ This study aims to evaluate the effects of Physiotherapy Via Video Calls on Card
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Phase 2 Study of RSLV-132 in Subjects With Long COVID**  
@@ -6740,7 +6889,7 @@ The purpose of this study is to assess the efficacy (decrease in profound fatigu
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Efficacy of Photobiomodulation in the Rehabilitation of Olfactory Dysfunctions Induced by Long COVID-19**  
@@ -6763,7 +6912,7 @@ On January 30, 2020, the WHO (World Health Organization) declared the new corona
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Temelimab as a Disease Modifying Therapy in Patients With Neuropsychiatric Symptoms in Post-COVID 19 or PASC Syndrome**  
@@ -6786,7 +6935,7 @@ This study is a Phase 2, 24-week, randomized, prospective, double-blind, multice
 
 **Relevance Tags:** General | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Efficacy of Aerobic Exercise in the Rehabilitation of Patients With COVID-19-Related Myocardial Injury**  
@@ -6810,7 +6959,7 @@ A study of the efficacy of aerobic exercise based on cardiopulmonary exercise te
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Prevention of Long Covid Syndrome**  
@@ -6836,7 +6985,7 @@ The main objective of the study is to verify the feasibility of an HVR biofeedba
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Merging Yoga and Self-Management Skills for Symptoms of Long COVID**  
@@ -6859,7 +7008,7 @@ Long COVID patients experience high symptom burden for many months after initial
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Nutrition and LOComotoric Rehabilitation in Long COVID-19**  
@@ -6884,7 +7033,7 @@ The aim of this pilot-study is to learn about which complaints patients continue
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Exercise Interventions in Post-acute Sequelae of Covid-19**  
@@ -6907,7 +7056,7 @@ The COVID-19 pandemic severely impacted the medical system both directly but als
 
 **Relevance Tags:** Immunomodulatory | NA | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Electro-acupuncture for Long Covid Neuropsychiatric Symptoms**  
@@ -6930,7 +7079,7 @@ In this study, a 16-week randomized, sham-controlled, double-blinded clinical tr
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Digital Cognition Study During Long-COVID**  
@@ -6955,7 +7104,7 @@ When we refer to cognition, we refer to everything associated with knowledge,...
 
 **Relevance Tags:** Persistence / Antiviral | Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other Gov
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **tDCS in the Management of Post-COVID Disorders**  
@@ -6980,7 +7129,7 @@ Different physical and mental morbidities such as pain, fatigue, depressed mood 
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Anti-inflammatory | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Multi-systemic Rehabilitative Interventions in Long COVID-19 Patients in Two Different Settings: a Randomized Controlled Trial**  
@@ -7005,7 +7154,7 @@ Design: Randomized controlled trial. Settings: Health resort and home-based. Par
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Virtual Reality in Patients With Long Covid-19**  
@@ -7032,7 +7181,7 @@ Covid-19 infection is transmitted through droplets during coughing and sneezing 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Probiotic Strain Lactobacillus Paracasei PS23 on Brain Fog in People With Long COVID**  
@@ -7060,7 +7209,7 @@ Researchers will compare the probiotic group and the placebo to see if probiotic
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other Gov
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Efficacy of a Dietary Supplementation in Reducing Hospital Admissions for COVID-19. Randomized Clinical Trial**  
@@ -7085,7 +7234,30 @@ We want to assess the need for hospital admission for severe acute respiratory s
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Exercise for Health in Patients With Post-acute Sequelae of COVID-19**  
+**NCT05848518** | **COMPLETED** | **NA** | Last Updated: 2024-03-19
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Rehabilitation Program
+
+**Sponsor:** Campus docent Sant Joan de Déu-Universitat de Barcelona (OTHER)
+
+**Key Focus / Interventions:**  
+Background: Many patients with COVID-19 present the so-called post-acute sequelae of COVID-19 such as fatigue, post-stress discomfort, dyspnea, headache, pain mental impairment, incapacity to perform daily physical tasks ant exercise intolerance. This study aims to investigate the effects of different exercise programs on physical and mental fitness, physical condition and biomarkers of the immune system and oxidative stress in older COVID-19 sur...
+
+**Timeline:** Start: 2023-05-15 | Primary Completion: 2023-09-30 | Est. Completion: 2024-01-31
+**Enrollment:** 120 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05848518
+
+**Relevance Tags:** Immunomodulatory | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Evaluation of the Efficacy of Respicure® (Resveratrol / Quercetin) in the Management of Respiratory Conditions Including Asthma,COPD and Long COVID.**  
@@ -7109,30 +7281,7 @@ Interventional, Prospective, National, Multicentre, Randomised, Open-label, Cont
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
-
----
-**Exercise for Health in Patients With Post-acute Sequelae of COVID-19**  
-**NCT05848518** | **COMPLETED** | **NA** | Last Updated: 2024-03-19
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Rehabilitation Program
-
-**Sponsor:** Campus docent Sant Joan de Déu-Universitat de Barcelona (OTHER)
-
-**Key Focus / Interventions:**  
-Background: Many patients with COVID-19 present the so-called post-acute sequelae of COVID-19 such as fatigue, post-stress discomfort, dyspnea, headache, pain mental impairment, incapacity to perform daily physical tasks ant exercise intolerance. This study aims to investigate the effects of different exercise programs on physical and mental fitness, physical condition and biomarkers of the immune system and oxidative stress in older COVID-19 sur...
-
-**Timeline:** Start: 2023-05-15 | Primary Completion: 2023-09-30 | Est. Completion: 2024-01-31
-**Enrollment:** 120 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05848518
-
-**Relevance Tags:** Immunomodulatory | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Use of Photobiomodulation in the Treatment of Oral Complaints of Long COVID-19.A Randomized Controlled Trial.**  
@@ -7156,7 +7305,7 @@ Coronavirus (COVID-19) is a newly emerging zoonotic agent that emerged in Decemb
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Sulfureous Water Therapy in Viral Respiratory Diseases**  
@@ -7184,7 +7333,7 @@ The main questions it aims to answer are:
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **High-definition Transcranial Direct Current Stimulation and Chlorella Pyrenoidosa to Reduce Cardiovascular Risk**  
@@ -7208,7 +7357,7 @@ Recent investigations have shown that of the patients who were affected by SARCo
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Metformin in Reducing Fatigue in Long COVID in Adolescents**  
@@ -7231,7 +7380,7 @@ Long Covid is a multisystem condition comprising often severe symptoms that foll
 
 **Relevance Tags:** Neurological / Autonomic | Phase 3 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Treatment of Post-COVID-19 With Hyperbaric Oxygen Therapy: a Randomized, Controlled Trial**  
@@ -7259,7 +7408,7 @@ The main questions it aims to answer are:
 
 **Relevance Tags:** General | Phase 3 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Pre-probiotic Supplementation for Post-covid Fatigue Syndrome**  
@@ -7282,7 +7431,7 @@ The goal of this randomized controlled double-blind parallel-group interventiona
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study on the Effect of Incentive Spirometer-based Respiratory Training on the Long COVID-19**  
@@ -7305,7 +7454,7 @@ The COVID-19 pandemic has emerged as the most significant public health crisis o
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Hyperbaric Oxygen for Long COVID-19 Pulmonary Sequela**  
@@ -7328,7 +7477,7 @@ This is a pilot study in 24 subjects where half will be randomized to 10 treatme
 
 **Relevance Tags:** General | Phase 2 | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Vagus Nerve Stimulation as Treatment for Long Covid**  
@@ -7351,7 +7500,7 @@ Many patients do not recover following Covid infection. The resulting illness is
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Vagus Nerve Stimulation for Post-COVID Syndrome**  
@@ -7378,7 +7527,7 @@ Question 2:Is b...
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **IMMUNERECOV CONTRIBUTES TO IMPROVEMENT OF RESPIRATORY AND IMMUNOLOGICAL RESPONSE IN POST-COVID-19 PATIENTS.**  
@@ -7401,7 +7550,7 @@ Background: COVID-19 left consequences in different organs from months to years 
 
 **Relevance Tags:** Immunomodulatory | Anti-inflammatory | Phase 3 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Inhaled Hydroxy Gas on Long COVID Symptoms**  
@@ -7424,30 +7573,7 @@ The goal of this clinical trial is to see if several weeks of self-administered,
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Stem Cell Study for Long COVID-19 Neurological Symptoms**  
-**NCT06156241** | **UNKNOWN** | **PHASE1** | Last Updated: 2023-12-05
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Stem Cell
-
-**Sponsor:** Charles Cox (OTHER)
-
-**Key Focus / Interventions:**  
-The purpose of this research study is to test the safety and benefit of a human cord blood derived stem cell infusion as a treatment for individuals with post COVID-19 neurological problems. Participants in the study will have 6 clinic visits over a 12 to 14 mo. period with each visit lasting 2 to 6 hours. Participants will receive 1 stem cell infusion at study visit #3. Participants will have a brain PET and MRI scan at the baseline and 6mo. pos...
-
-**Timeline:** Start: 2024-01 | Primary Completion: 2025-12 | Est. Completion: 2026-02
-**Enrollment:** 12 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06156241
-
-**Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Kinesio Tape Versus Diaphragmatic Breathing Exercise In Post COVID-19**  
@@ -7473,7 +7599,53 @@ According to WHO, current evidence suggests some people experience a variety of 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Stem Cell Study for Long COVID-19 Neurological Symptoms**  
+**NCT06156241** | **UNKNOWN** | **PHASE1** | Last Updated: 2023-12-05
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Stem Cell
+
+**Sponsor:** Charles Cox (OTHER)
+
+**Key Focus / Interventions:**  
+The purpose of this research study is to test the safety and benefit of a human cord blood derived stem cell infusion as a treatment for individuals with post COVID-19 neurological problems. Participants in the study will have 6 clinic visits over a 12 to 14 mo. period with each visit lasting 2 to 6 hours. Participants will receive 1 stem cell infusion at study visit #3. Participants will have a brain PET and MRI scan at the baseline and 6mo. pos...
+
+**Timeline:** Start: 2024-01 | Primary Completion: 2025-12 | Est. Completion: 2026-02
+**Enrollment:** 12 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT06156241
+
+**Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
+
+---
+**Inspiratory Muscle Training in People With Long COVID-19- A Pilot Investigation.**  
+**NCT06091358** | **UNKNOWN** | **NA** | Last Updated: 2023-11-30
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Pro2
+
+**Sponsor:** University of Bath (OTHER)
+
+**Key Focus / Interventions:**  
+This pilot investigation will recruit people with Long COVID to participate in a 4 week individualized inspiratory muscle training intervention with pre and post spirometry testing and additional functional outcomes to assess the effectiveness of the intervention.
+
+**Timeline:** Start: 2023-10-20 | Primary Completion: 2024-03-29 | Est. Completion: 2024-04-20
+**Enrollment:** 16 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT06091358
+
+**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Enhanced External Counterpulsation to Treat Long COVID-19 Fatigue**  
@@ -7501,30 +7673,7 @@ The main question\[s\] it aims to answer are:
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other Gov
 
-**Extraction Date:** 2026-12-13
-
----
-**Inspiratory Muscle Training in People With Long COVID-19- A Pilot Investigation.**  
-**NCT06091358** | **UNKNOWN** | **NA** | Last Updated: 2023-11-30
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Pro2
-
-**Sponsor:** University of Bath (OTHER)
-
-**Key Focus / Interventions:**  
-This pilot investigation will recruit people with Long COVID to participate in a 4 week individualized inspiratory muscle training intervention with pre and post spirometry testing and additional functional outcomes to assess the effectiveness of the intervention.
-
-**Timeline:** Start: 2023-10-20 | Primary Completion: 2024-03-29 | Est. Completion: 2024-04-20
-**Enrollment:** 16 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06091358
-
-**Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Ivabradine for Long-Term Effects of COVID-19 With POTS Cohort**  
@@ -7547,7 +7696,7 @@ The purpose of the study is three-fold. The primary aim is to identify the propo
 
 **Relevance Tags:** Neurological / Autonomic | Phase 4 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Fed
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Efficacy of Two Therapeutic Exercise Modalities for Patients With Persistent COVID**  
@@ -7570,7 +7719,7 @@ Symptoms of long-standing sequelae and complications of COVID-19, termed Long CO
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Efficacy and Safety of Umbilical Cord Mesenchymal Stem Cells in the Treatment of Long COVID-19**  
@@ -7593,7 +7742,7 @@ To explore the efficacy and safety of Umbilical cord mesenchymal stem cells in t
 
 **Relevance Tags:** General | Phase 2 | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **WHO COVID-19 - Evaluation of the Efficacy of Probiotics to Reduce the Occurrence of Long COVID**  
@@ -7616,7 +7765,7 @@ Probiotics may be considered as an option of treatment for long COVID since they
 
 **Relevance Tags:** Immunomodulatory | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **FMT for Post-acute COVID-19 Syndrome**  
@@ -7641,7 +7790,7 @@ In a recent study, the five most common ...
 
 **Relevance Tags:** Immunomodulatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Practical RCT of TCM in the Treatment of LCOVID and Analysis of Syndrome Types and Medication Characteristics.**  
@@ -7667,7 +7816,7 @@ Totally 162 patients with long COVID recruited into the study will be randomly a
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Magnesium and Vitamin D Combination for Post-COVID Syndrome**  
@@ -7693,30 +7842,7 @@ The participants will be integrated: a) Intervention group that will receive 1 g
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other Gov
 
-**Extraction Date:** 2026-12-13
-
----
-**Non-pharmacological and TCM-based Treatment for Long COVID Symptoms**  
-**NCT06042777** | **UNKNOWN** | **NA** | Last Updated: 2023-09-21
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Acupuncture And Tcm-Based Lifestyle Management
-
-**Sponsor:** The Hong Kong Polytechnic University (OTHER)
-
-**Key Focus / Interventions:**  
-Cognitive impairment is one of the commonly reported Long COVID symptoms, mainly in terms of memory, attention, and executive function. The cognitive symptoms of Long COVID are similar to "brain fog" or "chemo brain", manifested as low energy, disorientation, difficulties in attention and communication which are common conditions in cancer patients after chemotherapy. Given the negative impact of such cognitive impairment in daily living and work...
-
-**Timeline:** Start: 2023-09-30 | Primary Completion: 2024-05-31 | Est. Completion: 2024-08-31
-**Enrollment:** 100 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06042777
-
-**Relevance Tags:** Metabolic | Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Study to Evaluate Ampion in Patients With Prolonged Respiratory Symptoms Due to COVID-19 (Long COVID)**  
@@ -7739,7 +7865,30 @@ This is a phase I study to evaluate the safety and efficacy of inhaled Ampion on
 
 **Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Non-pharmacological and TCM-based Treatment for Long COVID Symptoms**  
+**NCT06042777** | **UNKNOWN** | **NA** | Last Updated: 2023-09-21
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Acupuncture And Tcm-Based Lifestyle Management
+
+**Sponsor:** The Hong Kong Polytechnic University (OTHER)
+
+**Key Focus / Interventions:**  
+Cognitive impairment is one of the commonly reported Long COVID symptoms, mainly in terms of memory, attention, and executive function. The cognitive symptoms of Long COVID are similar to "brain fog" or "chemo brain", manifested as low energy, disorientation, difficulties in attention and communication which are common conditions in cancer patients after chemotherapy. Given the negative impact of such cognitive impairment in daily living and work...
+
+**Timeline:** Start: 2023-09-30 | Primary Completion: 2024-05-31 | Est. Completion: 2024-08-31
+**Enrollment:** 100 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT06042777
+
+**Relevance Tags:** Metabolic | Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Connecting Breath and Mind for CYP With Long COVID**  
@@ -7766,7 +7915,7 @@ Methods: Phase I: Co-design Design and setting The intervention will be co-desig
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of Exercise Training on Patients With Long COVID-19**  
@@ -7789,7 +7938,7 @@ Effects of Exercise training on Patients With Long COVID-19, is a single-center,
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Pilot Study of a PhysiOthErapy-based Tailored Intervention for Long COVID (COVID-19)**  
@@ -7812,7 +7961,7 @@ The purpose of this study is to determine the benefits and feasibility of physio
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Plasmapheresis on Clinical Improvement and Biological Parameters of Patients With Long-haul COVID**  
@@ -7842,7 +7991,7 @@ According to the literature, the pathophysiological mechanisms involved in post-
 
 **Relevance Tags:** Immunomodulatory | Persistence / Antiviral | Neurological / Autonomic | NA | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Feasibility of Personalised Health Behaviour Coaching to Support Symptoms and Activities of Daily Living in Those With Long COVID-19.**  
@@ -7867,7 +8016,7 @@ Participants will be randomised to receive an 8-week physical activity behaviour
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Investigation of the Use of a Probiotic Supplement in People With Long COVID**  
@@ -7890,7 +8039,7 @@ This study is a double-blinded randomised trial to assess the efficacy of a prob
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Telerehabilitation for Post COVID-19 Condition**  
@@ -7913,7 +8062,7 @@ Telerehabilitation is a great alternative to offering care during a global pande
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Feasibility Study of Adhera® Fatigue Digital Program for Patients With Long COVID-related Fatigue**  
@@ -7938,7 +8087,7 @@ The digital health solution is designed to be used for 3 months, and includes a 
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effectiveness of a Psychological Intervention on Mental Health and Sleep.**  
@@ -7961,7 +8110,7 @@ Background: The COVID-19 pandemic represented a global public health problem tha
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other Gov
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Exercise and Post-COVID/ Long-COVID: Effects of Different Training Modalities on Various Parameters in People Affected by the Sequelae of COVID-19**  
@@ -7985,7 +8134,7 @@ The current COVID-19 pandemic is the most severe health crisis of the 21st centu
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Safety, Efficacy, and Dosing of VIX001 in Patients With Neurological Symptoms of Post Acute COVID-19 Syndrome (PACS).**  
@@ -8008,7 +8157,7 @@ The study, identified as VIX001-PACS-01, is a Phase 1, open-label, dose-escalati
 
 **Relevance Tags:** Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Multimodal Investigation of Post COVID-19 in Females**  
@@ -8031,7 +8180,7 @@ The purpose of this study is to investigate the effects of transcutaneous vagus 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Multimodal Long Covid19**  
@@ -8054,7 +8203,7 @@ Due to the COVID-19 pandemic, the world has seen the need to identify groups of 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Cognitive-behavioral Therapy for Mental Disorder in COVID-19 Survivors**  
@@ -8079,7 +8228,7 @@ Among the ex-covid patients discharged from our Intensive Care Unit and with at 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Efficacy and Safety of a Chinese Herbal Medicine for Long COVID Associated Fatigue**  
@@ -8102,7 +8251,7 @@ This is a randomized, double-blinded, placebo-controlled clinical trial to deter
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Vagus Stimulation in Female Long COVID Patients.**  
@@ -8127,7 +8276,7 @@ For this purpose, a total of 45 female Long COVID patients will participate in t
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Treatment of Long COVID Symptoms Utilizing Autologous Stem Cells Following COVID-19 Infection**  
@@ -8151,7 +8300,7 @@ The project is described as a Phase 1 Clinical Safety Study intended to provide 
 
 **Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Plasma Exchange Therapy for Post- COVID-19 Condition: A Pilot, Randomized Double-Blind Study**  
@@ -8174,7 +8323,7 @@ PAX is a prospective, randomized (1:1), double-blind, placebo-controlled study, 
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Physiotherapy for Persistent Function by Superficial Neuromodulation**  
@@ -8203,7 +8352,7 @@ This trial can be a tool for patients affected by CP who present pain and fatigu
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **VSL#3® vs Placebo in the Treatment of Fatigue and Other Symptoms in Long Covid (DELong#3)**  
@@ -8226,7 +8375,7 @@ This study aims to evaluate the effectiveness of VSL#3® in reducing Fatigue and
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Post Covid-19 Dysautonomia Rehabilitation Randomized Controlled Trial**  
@@ -8250,33 +8399,7 @@ Dysautonomia in post-covid-19 condition appears to affect a significant number o
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Osteopathy and Physiotherapy Compared to Physiotherapy Alone on Fatigue and Functional Status in Long COVID**  
-**NCT05012826** | **UNKNOWN** | **NA** | Last Updated: 2023-05-10
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Osteopathic Manipulative Treatment In Addition To Physiotherapy
-- Physiotherapy
-
-**Sponsor:** Centro Universitário Augusto Motta (OTHER)
-
-**Key Focus / Interventions:**  
-Background: Fatigue is among the most common symptoms of the long-term effects of coronavirus (long COVID). This study aims to compare the effectiveness of osteopathic manipulative treatment (OMT) combined with physiotherapy treatment (PT) compared to PT alone on fatigue and functional limitations after two months post randomization in adults with long COVID.
-
-Methods: This is a study protocol for a two-arm, assessor-blinded, pragmatic randomized...
-
-**Timeline:** Start: 2021-09-20 | Primary Completion: 2023-06-06 | Est. Completion: 2023-07-06
-**Enrollment:** 104 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05012826
-
-**Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Amygdala Insula Retraining in the Management of Long COVID Symptoms**  
@@ -8304,7 +8427,33 @@ Our research questions include
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Fed
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Osteopathy and Physiotherapy Compared to Physiotherapy Alone on Fatigue and Functional Status in Long COVID**  
+**NCT05012826** | **UNKNOWN** | **NA** | Last Updated: 2023-05-10
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Osteopathic Manipulative Treatment In Addition To Physiotherapy
+- Physiotherapy
+
+**Sponsor:** Centro Universitário Augusto Motta (OTHER)
+
+**Key Focus / Interventions:**  
+Background: Fatigue is among the most common symptoms of the long-term effects of coronavirus (long COVID). This study aims to compare the effectiveness of osteopathic manipulative treatment (OMT) combined with physiotherapy treatment (PT) compared to PT alone on fatigue and functional limitations after two months post randomization in adults with long COVID.
+
+Methods: This is a study protocol for a two-arm, assessor-blinded, pragmatic randomized...
+
+**Timeline:** Start: 2021-09-20 | Primary Completion: 2023-06-06 | Est. Completion: 2023-07-06
+**Enrollment:** 104 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05012826
+
+**Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Biosound Therapy as a Treatment for Long COVID Patients**  
@@ -8331,7 +8480,7 @@ The goal of this clinical trial is to learn about Biosound Therapy System's impa
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Telerehabilitation Practice in Long COVID-19 Patients**  
@@ -8357,7 +8506,7 @@ Participants will receive 12 weeks of telerehabilitation practice Researchers wi
 
 **Relevance Tags:** Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Safety and Efficacy of Umbilical Cord Mesenchymal Stem Cell Exosomes in Treating Chronic Cough After COVID-19**  
@@ -8382,7 +8531,7 @@ Participants will be asked to complete a questionnaire to help researchers ev...
 
 **Relevance Tags:** General | EARLY_Phase 1 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Inspiratory Muscle Training in ME/CFS and COVID-19 Survivors**  
@@ -8405,7 +8554,7 @@ Coronavirus-2019 (COVID-19) is a viral disease leading to respiratory dysfunctio
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Long COVID-19 Intervention Using Digital Health & Technology**  
@@ -8428,7 +8577,7 @@ The current study seeks to pilot test the iENDURE (Enhancing Distress tolerance 
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **TDCS-potentiated Generalization of Cognitive Training in the Rehabilitation of Long COVID Symptoms**  
@@ -8451,7 +8600,7 @@ The overarching goals of this study are to employ cognitive testing to understan
 
 **Relevance Tags:** Neurological / Autonomic | NA | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **COVID-19 Sequelae: Treatment and Monitoring. A Dietary Supplement Based on Sea Urchin Eggs With Echinochroma A**  
@@ -8474,7 +8623,7 @@ The aim of this study is to assess the efficacy and efficiency of a nutraceutica
 
 **Relevance Tags:** Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **TaiChi-DTx for Treating Long Covid Symptoms**  
@@ -8497,7 +8646,7 @@ The randomized controlled trial will be conducted to evaluate the effectiveness 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Exercise Intervention Using mHealth in Patients With Post-Acute COVID-19 Syndrome: a Randomized Clinical Trial**  
@@ -8520,7 +8669,7 @@ Post-Acute Syndrome COVID-19 is a disease resulting from infection by the severe
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Phase 2/Phase 3 Study To Evaluate The Efficacy And Safety Of Ramatroban Along With The Standard Of Care In Subjects Hospitalized For COVID Pneumonia**  
@@ -8553,7 +8702,7 @@ To evaluate the safety of Ramatroban 75 mg tablet...
 
 **Relevance Tags:** General | Phase 2 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Pilot Study Into LDN and NAD+ for Treatment of Patients With Post-COVID-19 Syndrome**  
@@ -8577,7 +8726,7 @@ Pilot study into low dose naltrexone (LDN) and NAD+ for treatment of patients wi
 
 **Relevance Tags:** Immunomodulatory | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Acupressure and Qigong in Chronic Fatigue Post COVID-19.**  
@@ -8602,7 +8751,7 @@ International observational studies confirm the high incidence of post-infectiou
 
 **Relevance Tags:** Anti-inflammatory | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Feasibility of Cannabidiol for the Treatment of Long COVID**  
@@ -8625,7 +8774,7 @@ This is an open label, phase 2 clinical trial to assess the feasibility of a can
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **BREATHE: Virtual Self-management for Long COVID-19**  
@@ -8648,7 +8797,7 @@ A mixed-methods evaluation of a virtual self-management program for people livin
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of IMT on Functional Capacity in Patients With Chronic COVID After Hospital Discharge**  
@@ -8671,7 +8820,30 @@ Exercise intolerance and fatigue are the most common symptoms in patients with c
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Efficacy of a Physical and Respiratory Rehabilitation Program for Patients With Persistent COVID-19 (SARS-CoV-2).**  
+**NCT05629884** | **UNKNOWN** | **NA** | Last Updated: 2022-11-29
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Coperia-Rehab
+
+**Sponsor:** Fundacin Biomedica Galicia Sur (OTHER)
+
+**Key Focus / Interventions:**  
+The pandemic caused by SARS-CoV-2 infection has resulted, in addition to the well-known acute symptoms, in the emergence of a plethora of persistent, diffuse and heterogeneous symptoms such as fatigue, shortness of breath and cognitive dysfunction among others, that have come to be called persistent COVID. Patients have reported that physical activity, stress and sleep disturbances often trigger exacerbations of their symptoms related by some aut...
+
+**Timeline:** Start: 2022-12-14 | Primary Completion: 2023-11-14 | Est. Completion: 2023-11-14
+**Enrollment:** 56 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05629884
+
+**Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Differential Diagnosis of Persistent COVID-19 by Artificial Intelligence**  
@@ -8696,30 +8868,7 @@ Common symptoms include fatigue, shortness of breath, and cognitive dysfunction,
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Efficacy of a Physical and Respiratory Rehabilitation Program for Patients With Persistent COVID-19 (SARS-CoV-2).**  
-**NCT05629884** | **UNKNOWN** | **NA** | Last Updated: 2022-11-29
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Coperia-Rehab
-
-**Sponsor:** Fundacin Biomedica Galicia Sur (OTHER)
-
-**Key Focus / Interventions:**  
-The pandemic caused by SARS-CoV-2 infection has resulted, in addition to the well-known acute symptoms, in the emergence of a plethora of persistent, diffuse and heterogeneous symptoms such as fatigue, shortness of breath and cognitive dysfunction among others, that have come to be called persistent COVID. Patients have reported that physical activity, stress and sleep disturbances often trigger exacerbations of their symptoms related by some aut...
-
-**Timeline:** Start: 2022-12-14 | Primary Completion: 2023-11-14 | Est. Completion: 2023-11-14
-**Enrollment:** 56 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05629884
-
-**Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Digital Physiotherapy Practice in Long Covid-19 Patients**  
@@ -8742,30 +8891,35 @@ The COVID-19 can cause important sequels in the respiratory system by bilateral 
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
-**Nivolumab/Ipilimumab and Chemotherapy Combination in Advanced NSCLC Patients With HIV, HBV, HCV and Long Covid Syndrome**  
-**NCT05597800** | **NOT_YET_RECRUITING** | **PHASE2** | Last Updated: 2022-10-28
+**Guanfacine and Cromolyn Sodium for POTS: The DBPOTS Trial**  
+**NCT07757555** | **RECRUITING** | **EARLY_PHASE1** | Last Updated: 2026-12-14
 
-**Conditions:** Long COVID / PASC
+**Conditions:** Unspecified / Overlap
 
 **Therapeutic Agents Being Tested:**
-- Nivolumab And Ipilimumab
+- Guanfacine
+- Cromolyn Sodium
 
-**Sponsor:** Universita di Verona (OTHER)
+**Sponsor:** Johns Hopkins University (OTHER)
 
 **Key Focus / Interventions:**  
-Study type: Phase 2 - Interventional Trial Number of patients to be enrolled: 105 Participating countries: Italy Study drugs: nivolumab and ipilimumab Cohort A: HBV and HCV patients Cohort B: HIV patients Cohort C: Long COVID syndrome The stratification factors are HBV/HCV positive (cohort A), HIV positive (cohort B), patients with Long Covid syndrome (Cohort C), histology (squamous vs non-squamous histology), and gender (male vs female).
+The goal of this clinical trial is to learn whether guanfacine or cromolyn sodium can improve symptoms and physical functioning in adults with Postural Orthostatic Tachycardia Syndrome (POTS). Both medications are FDA-approved for other conditions but are investigational for the treatment of POTS.
 
-**Timeline:** Start: 2023-02-01 | Primary Completion: 2026-12-31 | Est. Completion: 2027-03-30
-**Enrollment:** 105 (ESTIMATED) | **Primary Purpose:** N/A
+The main questions this study aims to answer are:
 
-**Link:** https://clinicaltrials.gov/study/NCT05597800
+Does treatment with guanfacine or cromolyn sodium improve physical functioning in adults with POTS ...
 
-**Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+**Timeline:** Start: 2026-11-20 | Primary Completion: 2027-12-15 | Est. Completion: 2028-02-02
+**Enrollment:** 25 (ESTIMATED) | **Primary Purpose:** N/A
 
-**Extraction Date:** 2026-12-13
+**Link:** https://clinicaltrials.gov/study/NCT07757555
+
+**Relevance Tags:** Neurological / Autonomic | EARLY_Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Blood Pressure Effects on Cognition and Brain Blood Flow in PD**  
@@ -8788,7 +8942,7 @@ Parkinson's disease (PD) is the second most common neurodegenerative disorder wo
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Non-invasive Vagus Nerve Stimulation for Chronic Musculoskeletal Pain**  
@@ -8811,7 +8965,7 @@ Chronic musculoskeletal (MSK) pain affects an estimated 20-33% of the global pop
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Splanchnic Venous Capacitance in Postural Tachycardia Syndrome**  
@@ -8837,35 +8991,7 @@ The splanchnic circula...
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Guanfacine and Cromolyn Sodium for POTS: The DBPOTS Trial**  
-**NCT07757555** | **RECRUITING** | **EARLY_PHASE1** | Last Updated: 2026-11-24
-
-**Conditions:** Unspecified / Overlap
-
-**Therapeutic Agents Being Tested:**
-- Guanfacine
-- Cromolyn Sodium
-
-**Sponsor:** Johns Hopkins University (OTHER)
-
-**Key Focus / Interventions:**  
-The goal of this clinical trial is to learn whether guanfacine or cromolyn sodium can improve symptoms and physical functioning in adults with Postural Orthostatic Tachycardia Syndrome (POTS). Both medications are FDA-approved for other conditions but are investigational for the treatment of POTS.
-
-The main questions this study aims to answer are:
-
-Does treatment with guanfacine or cromolyn sodium improve physical functioning in adults with POTS ...
-
-**Timeline:** Start: 2026-11-20 | Primary Completion: 2027-12-15 | Est. Completion: 2028-02-02
-**Enrollment:** 25 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT07757555
-
-**Relevance Tags:** Neurological / Autonomic | EARLY_Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Autoimmune Basis for Postural Tachycardia Syndrome**  
@@ -8896,7 +9022,7 @@ The purpose of this study is to see if some people with postural tachycardia syn
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Restoring Iron Deficiency in POTS**  
@@ -8919,7 +9045,7 @@ People with postural orthostatic tachycardia syndrome (POTS) often have low red 
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of Whole-body Electrical Muscle Stimulation Exercise on Adults With Neuromuscular Disease**  
@@ -8942,7 +9068,7 @@ This single-arm pilot study evaluates the effects of whole-body electrical muscl
 
 **Relevance Tags:** Metabolic | Mitochondrial | Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Ultrasound Guided Stellate Ganglion Block in Postural Tachycardia Syndrome**  
@@ -8967,7 +9093,7 @@ This single-center study aims to evaluate both immediate and long-term outcomes 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study of the Link Between Structural Alterations in the Hypothalamus and Cardiac Dysautonomia in Drug-resistant Epilepsy**  
@@ -8991,7 +9117,7 @@ Patients with drug-resistant epilepsy may have cardiac dysautonomia, with reduce
 
 **Relevance Tags:** Metabolic | Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Ivabradine on Adolescent Dysautonomia**  
@@ -9014,7 +9140,7 @@ Dysautonomia of Adolescence (dysautonomia) is an umbrella term used to describe 
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Intravenous (IV) Saline and Exercise in Postural Tachycardia Syndrome (POTS)**  
@@ -9037,7 +9163,7 @@ The investigators will test whether an intravenous infusion of saline (salt wate
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Pathophysiology of Orthostatic Intolerance**  
@@ -9062,7 +9188,7 @@ The purpose of this study is to describe the mechanism of orthostatic intoleranc
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Cervicothoracic Sympathetic Block Evaluation for Post COVID Condition**  
@@ -9087,7 +9213,7 @@ A key mechanism underlying many treatment-resistant PCC symptoms appears to be d
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Anti-inflammatory | Phase 4 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **NORTHERA (DROXIDOPA) for Dysautonomia in Pediatric Survivors of Menkes Disease**  
@@ -9110,7 +9236,7 @@ This clinical trial will evaluate the safety, tolerability, dosing, and efficacy
 
 **Relevance Tags:** Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Cardiac Involvement in Wilson's Disease**  
@@ -9133,7 +9259,7 @@ Heart damage by copper accumulation has been reported in Wilson's Disease. Howev
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Network
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RESET-POTS: Multimodal Phenotyping and Stellate Ganglion Block in Postural Orthostatic Tachycardia Syndrome**  
@@ -9156,7 +9282,7 @@ RESET-POTS is a pilot study for adults with postural orthostatic tachycardia syn
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **fMRI in Postural Tachycardia Syndrome**  
@@ -9179,7 +9305,7 @@ Postural tachycardia syndrome (POTS) is one of the most common forms of chronic 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Impact of Improved Vagal Function on Periaqueductal Gray Connectivity**  
@@ -9202,7 +9328,7 @@ This study is being to see if participating in breathing exercise training and p
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Effect of Physical Activity on Postural Orthostatic Tachycardia Syndrome**  
@@ -9225,7 +9351,7 @@ Postural orthostatic tachycardia syndrome (POTS) is a disorder of unknown origin
 
 **Relevance Tags:** Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Autoimmune Basis for Postural Tachycardia Syndrome**  
@@ -9248,7 +9374,7 @@ The purpose of this study is to test the hypothesis that an antibody-mediated au
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study of Natriuretic Peptide Receptor 1 (NPR1) Antagonist in Adult Patients With Postural Orthostatic Tachycardia Syndrome (POTS)**  
@@ -9279,7 +9405,7 @@ The study is looking at several other research questions, including:
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Vagal Stimulation in POTS**  
@@ -9304,7 +9430,7 @@ The purpose of this study is to investigate how the electrical stimulation of a 
 
 **Relevance Tags:** Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Evaluation of Medical Cannabis and Prescription Opioid Taper Support for Reduction of Pain and Opioid Dose in Patients With Chronic Non-Cancer Pain**  
@@ -9328,7 +9454,7 @@ This study will use a randomized controlled design to test whether medical marij
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Beta-3 Enhanced Autonomic Therapy for POTS**  
@@ -9351,7 +9477,7 @@ The study will test the hypothesis that mirabegron is more effective than a plac
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of Breathing Retraining Exercises in Pregnant Females With Postural Orthostatic Tachycardia Syndrome.**  
@@ -9374,7 +9500,7 @@ Postural orthostatic tachycardia POTS is characterized by excessive increase in 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Effects of Chiropractic in a Population With High Central Adiposity**  
@@ -9397,7 +9523,7 @@ Since 1980, the global prevalence of obesity, commonly defined as a body mass in
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Hypercapnia and Orthostatic Tolerance in Postural Orthostatic Tachycardia Syndrome**  
@@ -9422,30 +9548,7 @@ The purpose of this research study is to determine if higher CO2 levels have any
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**CAlgary SAlt for POTS**  
-**NCT05924646** | **RECRUITING** | **NA** | Last Updated: 2026-05-07
-
-**Conditions:** Unspecified / Overlap
-
-**Therapeutic Agents Being Tested:**
-- Microcystalline Cellulose Capsules
-
-**Sponsor:** University of Calgary (OTHER)
-
-**Key Focus / Interventions:**  
-Many patients with postural orthostatic tachycardia syndrome (POTS) have decreased plasma volume. Current POTS guidelines recommend \~10 g of salt and 2-3 L of fluid per day. Despite this recommendation, there is no long term data evaluating the use of salt in POTS. This randomized, placebo-controlled cross-over trial will evaluate a high salt diet, compared to a normal salt diet over a period of 3 months. Participants will complete 3 in lab eval...
-
-**Timeline:** Start: 2024-05-07 | Primary Completion: 2028-06-30 | Est. Completion: 2028-12-31
-**Enrollment:** 50 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05924646
-
-**Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Compression Garments in the Community With POTS**  
@@ -9470,7 +9573,30 @@ Compression Garments are a commonly prescribed treatment in Postural Orthostatic
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**CAlgary SAlt for POTS**  
+**NCT05924646** | **RECRUITING** | **NA** | Last Updated: 2026-05-07
+
+**Conditions:** Unspecified / Overlap
+
+**Therapeutic Agents Being Tested:**
+- Microcystalline Cellulose Capsules
+
+**Sponsor:** University of Calgary (OTHER)
+
+**Key Focus / Interventions:**  
+Many patients with postural orthostatic tachycardia syndrome (POTS) have decreased plasma volume. Current POTS guidelines recommend \~10 g of salt and 2-3 L of fluid per day. Despite this recommendation, there is no long term data evaluating the use of salt in POTS. This randomized, placebo-controlled cross-over trial will evaluate a high salt diet, compared to a normal salt diet over a period of 3 months. Participants will complete 3 in lab eval...
+
+**Timeline:** Start: 2024-05-07 | Primary Completion: 2028-06-30 | Est. Completion: 2028-12-31
+**Enrollment:** 50 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05924646
+
+**Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Low Dose Naltrexone Use in Patients With POTS**  
@@ -9494,7 +9620,7 @@ Many patients with Postural Orthostatic Tachycardia Syndrome (POTS) experience d
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Anti-inflammatory | Phase 4 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Paediatric Syncope in the Emergency Department**  
@@ -9517,7 +9643,7 @@ The investigators will assess the efficacy of clinically recommended counterpres
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Postural Sway and Counterpressure Maneuvers for Pediatric Syncope**  
@@ -9541,7 +9667,7 @@ The investigators are interested in whether discrete counterpressure maneuvers, 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Periaqueductal Gray-vagus Nerve Interface Malfunction Explain the Natural History With Its Numerous Co-morbidities?**  
@@ -9564,7 +9690,7 @@ This study is being conducted to see how people with Postural tachycardia syndro
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Definition of Autonomic Nervous System Involvement in Patients With Multiple Sclerosis**  
@@ -9593,7 +9719,30 @@ The main questions it aims to answer are:
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Double-blind, Randomized, Placebo-controlled Study Evaluating Efficacy and Safety of IgPro20 in Post-COVID-19 POTS**  
+**NCT06524739** | **TERMINATED** | **PHASE3** | Last Updated: 2026-04-13
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Igpro20
+
+**Sponsor:** CSL Behring (INDUSTRY)
+
+**Key Focus / Interventions:**  
+This is a prospective, phase 3, multicenter, double-blind, randomized placebo-controlled study to investigate the efficacy, safety, and pharmacokinetics (PK) of repeat doses of IgPro20 in participants with post SARS-CoV-2 infection 2019 postural orthostatic tachycardia syndrome (post-Coronavirus Disease 2019 \[COVID-19\] POTS \[post-COVID-POTS\]).
+
+**Timeline:** Start: 2024-08-28 | Primary Completion: 2025-06-20 | Est. Completion: 2025-07-11
+**Enrollment:** 16 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT06524739
+
+**Relevance Tags:** Neurological / Autonomic | Phase 3 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
+
+**Extraction Date:** 2026-12-14
 
 ---
 **NORTHERA (DROXIDOPA) for Dysautonomia in Adult Survivors of Menkes Disease and Occipital Horn Syndrome**  
@@ -9616,7 +9765,7 @@ The purpose of this study is to evaluate whether Northera (Droxidopa) is safe an
 
 **Relevance Tags:** Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Dexmedetomidine Sublingual Film for the Ambulatory Treatment of Hyperadrenergic Autonomic Crisis in Patients With Familial Dysautonomia**  
@@ -9641,30 +9790,7 @@ Funding Source- FDA OOPD
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Double-blind, Randomized, Placebo-controlled Study Evaluating Efficacy and Safety of IgPro20 in Post-COVID-19 POTS**  
-**NCT06524739** | **TERMINATED** | **PHASE3** | Last Updated: 2026-04-13
-
-**Conditions:** Long COVID / PASC
-
-**Therapeutic Agents Being Tested:**
-- Igpro20
-
-**Sponsor:** CSL Behring (INDUSTRY)
-
-**Key Focus / Interventions:**  
-This is a prospective, phase 3, multicenter, double-blind, randomized placebo-controlled study to investigate the efficacy, safety, and pharmacokinetics (PK) of repeat doses of IgPro20 in participants with post SARS-CoV-2 infection 2019 postural orthostatic tachycardia syndrome (post-Coronavirus Disease 2019 \[COVID-19\] POTS \[post-COVID-POTS\]).
-
-**Timeline:** Start: 2024-08-28 | Primary Completion: 2025-06-20 | Est. Completion: 2025-07-11
-**Enrollment:** 16 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT06524739
-
-**Relevance Tags:** Neurological / Autonomic | Phase 3 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Using Mirabegron to Increase BP in Patients With POTS**  
@@ -9688,7 +9814,7 @@ This is a pilot dose-finding study to test the hypothesis that mirabegron increa
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Programming Aquatic Therapy for POTS**  
@@ -9715,7 +9841,7 @@ Does aquatic occupational therapy reduce orthostatic tachycardia and POTS sympto
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Better Understanding of Fatigue After STroke**  
@@ -9740,7 +9866,7 @@ Stroke is worldwide the second most common cause of death following heart attack
 
 **Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Autonomic Determinants of POTS - Pilot1**  
@@ -9763,7 +9889,7 @@ Postural tachycardia syndrome (POTS) is a relatively common condition affecting 
 
 **Relevance Tags:** Neurological / Autonomic | EARLY_Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Transdermal Vagal Stimulation for POTS**  
@@ -9788,7 +9914,7 @@ These patient are disabled and can't be in upright position for a longer time. T
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Autonomic Determinants of POTS - Pilot 2**  
@@ -9813,7 +9939,7 @@ The purpose of this study is to determine the importance of sympathetic activati
 
 **Relevance Tags:** Neurological / Autonomic | EARLY_Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Dysautonomia in Children With Type 1 Diabetes**  
@@ -9836,7 +9962,7 @@ Some physiological factors, such as physical activity, or pathological factors, 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Study of Pyridostigmine in Postural Tachycardia Syndrome**  
@@ -9859,7 +9985,7 @@ This is a 3-day study comparing pyridostigmine versus placebo in the treatment o
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Pilot Study of Dexmedetomidine Sublingual Film for the Ambulatory Treatment of Hyperadrenergic Autonomic Crisis in Patients With Familial Dysautonomia**  
@@ -9882,7 +10008,7 @@ This is a pilot open-label study to evaluate the feasibility of conducting a cli
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Personalized Brain Stimulation to Treat Chronic Concussive Symptoms**  
@@ -9906,31 +10032,7 @@ The goal of this study is to investigate a new treatment for chronic symptoms af
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Auricular Vagal Nerve Stimulation for Hypermobile Ehlers-Danlos Syndrome**  
-**NCT05212129** | **RECRUITING** | **NA** | Last Updated: 2026-02-13
-
-**Conditions:** Unspecified / Overlap
-
-**Therapeutic Agents Being Tested:**
-- Percutaneous Vagal Nerve Stimulation (Pvns) Device
-- Acoustic Vagal Nerve Stimulation (Avns) Treatment
-
-**Sponsor:** Medical College of Wisconsin (OTHER)
-
-**Key Focus / Interventions:**  
-Hypermobile Ehlers-Danlos Syndrome (hEDS) is a connective tissue disorder characterized by hyperextensible skin, joint hypermobility and additional connective tissue manifestations. For unclear reasons, hEDS is associated with many gastrointestinal (GI) and autonomic nervous system (ANS) complaints such as postural orthostatic tachycardia syndrome (POTS). This study will address the clinical relationship between hEDS/Hypermobile Spectrum Disorder...
-
-**Timeline:** Start: 2021-04-05 | Primary Completion: 2026-12-31 | Est. Completion: 2026-12-31
-**Enrollment:** 90 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT05212129
-
-**Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Autonomic Reactivity and Personalized Neurostimulation**  
@@ -9954,7 +10056,31 @@ Disorders of gut-brain interaction (DGBI) affect up to 25% of U.S. children. Pat
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Auricular Vagal Nerve Stimulation for Hypermobile Ehlers-Danlos Syndrome**  
+**NCT05212129** | **RECRUITING** | **NA** | Last Updated: 2026-02-13
+
+**Conditions:** Unspecified / Overlap
+
+**Therapeutic Agents Being Tested:**
+- Percutaneous Vagal Nerve Stimulation (Pvns) Device
+- Acoustic Vagal Nerve Stimulation (Avns) Treatment
+
+**Sponsor:** Medical College of Wisconsin (OTHER)
+
+**Key Focus / Interventions:**  
+Hypermobile Ehlers-Danlos Syndrome (hEDS) is a connective tissue disorder characterized by hyperextensible skin, joint hypermobility and additional connective tissue manifestations. For unclear reasons, hEDS is associated with many gastrointestinal (GI) and autonomic nervous system (ANS) complaints such as postural orthostatic tachycardia syndrome (POTS). This study will address the clinical relationship between hEDS/Hypermobile Spectrum Disorder...
+
+**Timeline:** Start: 2021-04-05 | Primary Completion: 2026-12-31 | Est. Completion: 2026-12-31
+**Enrollment:** 90 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT05212129
+
+**Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Modafinil and Cognitive Function in POTS**  
@@ -9980,7 +10106,7 @@ The purpose of this study is to better understand the cognitive dysfunction asso
 
 **Relevance Tags:** Neurological / Autonomic | EARLY_Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Aldosterone & Sodium Regulation in Postural Tachycardia Syndrome - Screening**  
@@ -10006,7 +10132,7 @@ The purpose of the study is to determine whether patients meet criteria for Post
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Screening for Alterations in the Autonomic Nervous System**  
@@ -10029,7 +10155,7 @@ Dysautonomia is an alteration of the autonomic nervous system that manifests its
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other Gov
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Breathing Device in Postural Orthostatic Tachycardia Syndrome (POTS)**  
@@ -10052,7 +10178,7 @@ The investigators will test whether breathing through an inspiratory resistance 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Non-invasive Vagal Neurostimulation (nVNS) in Adolescents With Postural Orthostatic Tachycardia Syndrome (POTS)**  
@@ -10076,7 +10202,7 @@ The purpose of this study is to determine if nVNS will decrease autonomic sympto
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Renin-Aldosterone Axis in Postural Tachycardia Syndrome**  
@@ -10099,7 +10225,7 @@ The purpose of this study is to determine the role of the renin-angiotensin-aldo
 
 **Relevance Tags:** Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Low Sodium Oxybate (LXB) on Autonomic Symptom Burden in Idiopathic Hypersomnia Patients With Postural Tachycardia Syndrome**  
@@ -10122,7 +10248,7 @@ The investigators hope to learn if low sodium oxybate (LXB) is an effective trea
 
 **Relevance Tags:** Neurological / Autonomic | Phase 4 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **POTS-FLOW: Interplay Between Gut Hormones and Autonomic Postprandial Blood Flow Regulation in Patients With POTS**  
@@ -10147,7 +10273,30 @@ This study will describe the interplay between the gut hormones GIP and CCK and 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Northera Improves Postural Tachycardia Syndrome (POTS) and Postural Vasovagal Syncope (VVS)**  
+**NCT02558972** | **TERMINATED** | **PHASE2** | Last Updated: 2025-05-23
+
+**Conditions:** Unspecified / Overlap
+
+**Therapeutic Agents Being Tested:**
+- Northera
+
+**Sponsor:** New York Medical College (OTHER)
+
+**Key Focus / Interventions:**  
+Vasovagal syncope (VVS, simple faint) is the most common cause of transient loss of consciousness and represents the acute episodic form of orthostatic intolerance (OI). Postural tachycardia syndrome (POTS) is the common chronic form of OI. Both are defined by debilitating symptoms and signs while upright relieved by recumbency. Northera should therefore improve both sympathetic splanchnic arterial vasoconstriction and sympathetic splanchnic veno...
+
+**Timeline:** Start: 2015-09 | Primary Completion: 2022-12 | Est. Completion: 2022-12
+**Enrollment:** 30 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT02558972
+
+**Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Mechanisms of Vasovagal Syncope**  
@@ -10171,30 +10320,7 @@ Vasovagal Syncope (simple postural faint) is the most common cause of acute loss
 
 **Relevance Tags:** Neurological / Autonomic | EARLY_Phase 1 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Northera Improves Postural Tachycardia Syndrome (POTS) and Postural Vasovagal Syncope (VVS)**  
-**NCT02558972** | **TERMINATED** | **PHASE2** | Last Updated: 2025-05-23
-
-**Conditions:** Unspecified / Overlap
-
-**Therapeutic Agents Being Tested:**
-- Northera
-
-**Sponsor:** New York Medical College (OTHER)
-
-**Key Focus / Interventions:**  
-Vasovagal syncope (VVS, simple faint) is the most common cause of transient loss of consciousness and represents the acute episodic form of orthostatic intolerance (OI). Postural tachycardia syndrome (POTS) is the common chronic form of OI. Both are defined by debilitating symptoms and signs while upright relieved by recumbency. Northera should therefore improve both sympathetic splanchnic arterial vasoconstriction and sympathetic splanchnic veno...
-
-**Timeline:** Start: 2015-09 | Primary Completion: 2022-12 | Est. Completion: 2022-12
-**Enrollment:** 30 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT02558972
-
-**Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Counterpressure Maneuvers in Postural Orthostatic Tachycardia Syndrome**  
@@ -10218,7 +10344,7 @@ The present study evaluates whether performing a 14-days counter pressure maneuv
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Evaluation of Urinary Dysfunction in CANVAS Patients**  
@@ -10243,7 +10369,7 @@ As much as one third of patients living with CANVAS experience symptoms of urina
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Muscular and Cutaneous Dysfunction in POTS**  
@@ -10266,7 +10392,7 @@ POTS patients seem to experience orthostasis-dependent muscle weakness and pain 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Shared Medical Appointment Intervention for Quality of Life Improvement in POTS**  
@@ -10289,7 +10415,7 @@ Postural orthostatic tachycardia syndrome (POTS) is a clinical syndrome encompas
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Effect of Neural Therapy on Heart Rate Recovery, Cardiac Parameters and Pain in Fibromyalgia**  
@@ -10313,7 +10439,7 @@ Background: Autonomic dysfunction has been observed in patients with fibromyalgi
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **POTS Stroke Volume**  
@@ -10336,7 +10462,7 @@ the investigators propose studies of a tiny, wearable, wireless, beat-to-beat bl
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Stellate Ganglion Block on ME/CFS**  
@@ -10363,7 +10489,7 @@ Participants will receive a total of six blocks over three weeks (one block on e
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Novel Noninvasive Thermoregulatory Device for Postural Tachycardia Syndrome**  
@@ -10386,7 +10512,7 @@ The investigators hope to learn the feasibility and preliminary efficacy of the 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Study to Systematically Assess the Efficacy and Safety of Intravenous Albumin Infusions in Severe POTS**  
@@ -10409,7 +10535,7 @@ POTS is a relatively common condition that affects millions of patients around t
 
 **Relevance Tags:** Neurological / Autonomic | Phase 3 | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **IVIG (Gamunex-C) Treatment Study for POTS Subjects**  
@@ -10433,7 +10559,7 @@ The purpose of this trial is to evaluate the symptomatic benefits of immunomodul
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Phenotyping Mitochondrial and Immune Dysfunction in POTS With Targeted Clinical Intervention.**  
@@ -10456,7 +10582,7 @@ The mechanisms underlying POTS are not well understood. Though heterogeneous in 
 
 **Relevance Tags:** Metabolic | Immunomodulatory | Mitochondrial | Neurological / Autonomic | Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of Osteopathic Technique on Autonomic Nervous System Activity**  
@@ -10481,7 +10607,7 @@ Cranial osteopathic manipulation technique for brain and cranial nerve function,
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Telerehabilitation for Dysautonomia in Parkinson's Disease**  
@@ -10504,7 +10630,7 @@ People diagnosed with Parkinson's Disease (PD) exhibit a combination of motor an
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Crossover Study of Propranolol vs Ivabradine in POTS**  
@@ -10528,7 +10654,7 @@ People diagnosed with Parkinson's Disease (PD) exhibit a combination of motor an
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Single-center Pathophysiological Study of the Role of Inflammation, Changes in the Intestinal Epithelial Barrier and the Intestinal Microbiota in Parkinson's Disease**  
@@ -10552,7 +10678,7 @@ Converging evidence from the literature suggests that digestive inflammation may
 
 **Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Vagus Nerve Stimulation in Treatment of Postural Orthostatic Tachycardia Syndrome**  
@@ -10577,7 +10703,7 @@ The investigator has shown that patients with POTS have higher cardiovascular an
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Increasing Seat Belt Wearing and Decreasing Handheld Phone Use While Driving**  
@@ -10605,7 +10731,7 @@ The study team is proposing to conduct a randomized controlled trial to determin
 
 **Relevance Tags:** Neurological / Autonomic | NA | Very Large (1000+ participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Chemoreflex and Baroreflex Alterations Causing Postural Tachycardia Syndrome With Orthostatic Hyperpnea and Hypocapnia**  
@@ -10630,7 +10756,7 @@ Postural tachycardia syndrome (POTS) is the most common chronic cause of postura
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Concentration and Attentional Deficits in POTS and Other Autonomic Neuropathies**  
@@ -10653,7 +10779,7 @@ People with POTS, autoimmune autonomic neuropathy (AAN), pure autonomic failure 
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Iron Sucrose in Patients With Iron Deficiency and POTS**  
@@ -10677,7 +10803,7 @@ This study aims to investigate whether the treatment of non-anemic iron deficien
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Brainstem and Prematurity**  
@@ -10704,7 +10830,7 @@ Although significant advances in neonatal care have increased survival rates of 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Myalgic Encephalomyelitis Chronic Fatigue at the National Institutes of Health**  
@@ -10737,7 +10863,7 @@ Adults ages 18-60 years who have finished at least 7th grade education...
 
 **Relevance Tags:** Metabolic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Nih
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Anomalies of Nocturnal Gaz Exchanges in Patients With Down Syndrome**  
@@ -10760,7 +10886,7 @@ Recently, retrospective studies have shown that Down Syndrome children have a hi
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Vitamin D Deficiency and Dysautonomia**  
@@ -10783,7 +10909,7 @@ In previous work the investigator identified a group of children between the age
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Breathing Exercises With And Without Aerobic Training In Patients With Postural Orthostatic Tachycardia Syndrome**  
@@ -10807,7 +10933,7 @@ Postural orthostatic tachycardia syndrome (POTS) is a chronic, multifactorial sy
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Exercise Response to Pharmacologic Cholinergic Stimulation in Myalgic Encephalomyelitis / Chronic Fatigue Syndrome**  
@@ -10830,7 +10956,7 @@ Myalgic encephalomyelitis/Chronic fatigue syndrome (ME/CFS), otherwise known as 
 
 **Relevance Tags:** Immunomodulatory | Repurposed | Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **HEART Rate Variability Biofeedback in LOng COVID-19 (HEARTLOC)**  
@@ -10853,7 +10979,7 @@ Long COVID is a common but highly debilitating illness which develops after infe
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Electrophysiological Findings in Fibromyalgia Patients**  
@@ -10876,7 +11002,7 @@ Fibromyalgia Syndrome (FMS); It is a chronic condition characterized by widespre
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Cardiovagal Baroreflex Deficits Impair Neurovascular Coupling and Cognition in POTS**  
@@ -10900,7 +11026,7 @@ Postural tachycardia syndrome (POTS), is the chronic form of orthostatic intoler
 
 **Relevance Tags:** Neurological / Autonomic | EARLY_Phase 1 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Coenzyme Q10 Plus NADH Supplementation in Chronic Fatigue Syndrome/Myalgic Encephalomyelitis**  
@@ -10924,7 +11050,7 @@ The main aim of the study is to examine the effect of oral CoQ10 plus NADH (Reco
 
 **Relevance Tags:** Mitochondrial | Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Phlebotomy and Polycystic Ovary Syndrome**  
@@ -10952,7 +11078,7 @@ Open label, controlled, parallel, pros...
 
 **Relevance Tags:** Metabolic | Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Melatonin and Zinc Administration on Cardinal Symptoms in Myalgic Encephalomyelitis/Chronic Fatigue Syndrome**  
@@ -10976,7 +11102,7 @@ The aim of the study is to investigate the effects of oral melatonin and zinc su
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Alterations of Attention in POTS Depending on Body Position and Hydration**  
@@ -10999,7 +11125,7 @@ The Postural Tachycardia-Syndrome (POTS) is a form of autonomic dysregulation, t
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Long-term Effects of Transcutaneous Vagal Nerve Stimulation on Postural Orthostatic Tachycardia Syndrome (POTS)**  
@@ -11025,7 +11151,7 @@ The aims of the present research study are to test whether a daily transcutaneou
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Using Telehealth to Improve Outcomes in Veterans at Risk for Suicide**  
@@ -11049,7 +11175,7 @@ Overview. The investigators will randomize 120 Veterans in this 3-site trial ove
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Fed
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Adrenocorticotropic Hormone Stimulation in Postural Orthostatic Tachycardia Syndrome (POTS)**  
@@ -11072,7 +11198,7 @@ This study is to determine different chemical levels in the blood during a low s
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Remote Self-training Program for Patients With Postural Orthostatic Tachycardia Syndrome**  
@@ -11095,7 +11221,7 @@ The purpose of this research is to evaluate if a hybrid semi-supervised remote e
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Dietary Salt in Postural Tachycardia Syndrome**  
@@ -11121,7 +11247,7 @@ Patients with POTS may not adequately expand their plasma volume in response to 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Carbidopa for the Treatment of Excessive Blood Pressure Variability**  
@@ -11145,7 +11271,7 @@ The overall study objectives are to determine whether carbidopa (Lodosyn®) is s
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Dietary Sodium's Effect on Urinary Sodium and Dopamine Excretion in Patients With Postural Tachycardia Syndrome**  
@@ -11170,7 +11296,7 @@ Patients with Postural Tachycardia Syndrome (POTS) may not adequately expand the
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Peripheral Dopamine in Postural Tachycardia Syndrome**  
@@ -11193,7 +11319,7 @@ The purpose of the proposed research is to determine how changes in kidney dopam
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Dietary Sodium Intake on Vascular Endothelium**  
@@ -11218,7 +11344,7 @@ The investigators will test the hypothesis that markers of vascular endothelial 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Physical Activity as a Complementary Treatment in POTS**  
@@ -11241,7 +11367,7 @@ Postural orthostatic tachycardia syndrome (POTS) is a disorder of unknown origin
 
 **Relevance Tags:** Neurological / Autonomic | NA | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Hemodynamic Effects of Compression in POTS**  
@@ -11266,7 +11392,7 @@ One commonly prescribed treatment for POTS is compression garments. Compression 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Ivabradine on Patients With Postural Orthostatic Tachycardia Syndrome**  
@@ -11289,7 +11415,7 @@ Postural orthostatic tachycardia syndrome (POTS) occurs in approximately 500,000
 
 **Relevance Tags:** Neurological / Autonomic | Phase 3 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Local Vasoconstriction in Postural Tachycardia Syndrome**  
@@ -11314,7 +11440,7 @@ The investigators study will determine how often blood flow regulation abnormali
 
 **Relevance Tags:** Neurological / Autonomic | EARLY_Phase 1 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Reducing Orthostatic Intolerance With Oral Rehydration in Myalgic Encephalomyelitis/Chronic Fatigue Syndrome Patients**  
@@ -11338,7 +11464,7 @@ We and others have shown that many younger patients with Myalgic Encephalomyelit
 
 **Relevance Tags:** Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study of Abnormalities of the Nervous System in the Occurrence of Intradialytic Arterial Hypotension**  
@@ -11361,7 +11487,7 @@ Intradialytic hypotension is a common complication of hemodialysis sessions in p
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Temporary Celiac Ganglion Block as a Test Before Celiac Ganglion Resection for Dysautonomia-Related Bowel Dysmotility**  
@@ -11385,7 +11511,7 @@ Dysautonomia is malfunction of the autonomic nervous system. It usually results 
 
 **Relevance Tags:** Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Anti-Cholinergic Receptors Antibodies, Autonomic Profile and Dysautonomia Symptoms in PAF, ALS and POTS (DISAUT-AB)**  
@@ -11408,7 +11534,7 @@ Anti alfa-3 and alfa-7 ganglionic cholinergic receptors (anti-AChRs) antibodies 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Standing Cognition and Co-morbidities of POTS Evaluation**  
@@ -11432,7 +11558,7 @@ The purpose of this study is to evaluate cognition in patients with postural tac
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Verapamil as Therapy for Children and Young Adults With Dravet Syndrome**  
@@ -11455,7 +11581,7 @@ This study will assess how well the drug verapamil can improve control of seizur
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Nutritional Supplement Phosphatidylserine in Patients With Familial Dysautonomia**  
@@ -11480,7 +11606,7 @@ Phosphatidylserine is an FDA approved food supplement that was shown recently to
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Mast Cell Treatment in Post-tick Bite Illness (PTBI)**  
@@ -11505,7 +11631,7 @@ This is a Phase II double-blinded study to assess the safety, tolerability, and 
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study Evaluating the Effect of UCB8600 on Mast Cell Activation in the Human Gut**  
@@ -11532,7 +11658,7 @@ Recently, we were able to demonstrate that mast cells play an active role in IBS
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Inhaled Cromolyn Sodium in Patients With Locally Advanced Lung Cancer**  
@@ -11559,7 +11685,7 @@ Cromolyn sodium is an FDA-approved mast cell stabilizer with an established safe
 
 **Relevance Tags:** Immunomodulatory | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Safety and Efficacy of FSD201 for the Treatment of Chronic Pain Associated With Idiopathic MCAS (MCAD)**  
@@ -11582,7 +11708,7 @@ This study will determine if FSD201 reduces the average daily 24-hour recall pai
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Measuring Nerve Activity in Small Human Intestinal Biopsies in IBS (Irritable Bowel Syndrome)**  
@@ -11612,7 +11738,7 @@ On the basis of these observations, the general aim of the study is to move a si
 
 **Relevance Tags:** Metabolic | NA | Very Large (1000+ participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Improved Diagnostics in Food Allergy Study**  
@@ -11636,7 +11762,7 @@ The investigators will conduct low-dose intranasal allergen challenges on childr
 
 **Relevance Tags:** Immunomodulatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Clinical Impact of the Basophil Activation Test to Diagnose Food Allergy**  
@@ -11660,7 +11786,7 @@ The BAT Impact study is a prospective multicentre study in the UK using a biomar
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Masitinib for the Treatment of Severe Mast Cell Activation Syndrome**  
@@ -11685,7 +11811,7 @@ To evaluate the efficacy and safety of two dosing schemes of oral masitinib vers
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Ocular and Palpebral Manifestations of Mastocytosis (MOOMA)**  
@@ -11712,7 +11838,7 @@ To date, there are only a few cases reporting ocular and orbital mani...
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Confocal Laser Endomicroscopy, IBS and Stress**  
@@ -11739,7 +11865,7 @@ Thereafter, either 10 ml...
 
 **Relevance Tags:** General | NA | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Hydroxychloroquine in Isolated Cutaneous Mastocytosis Patients or Indolent Systemic Mastocytosis With Associated Skin Involvement Patients**  
@@ -11767,7 +11893,7 @@ There is no standard treatment and no treatment has a marketing authorization fo
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Tranexamic Acid and Spontaneous Chronic Urticaria**  
@@ -11791,7 +11917,7 @@ Spontaneous chronic urticaria (UCS) is a disease that affects 1% of the general 
 
 **Relevance Tags:** General | Phase 4 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Intravesical Injection of Dextrose to Improve Lower Urinary Tract Symptoms Caused by Chronic Cystitis**  
@@ -11814,7 +11940,7 @@ The pathogenesis of bladder pain syndrome/interstitial cystitis (BPS/IC) is curr
 
 **Relevance Tags:** Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Designated Education Session on Patellofemoral Pain**  
@@ -11839,7 +11965,7 @@ Outcome Measures: The primary outcome measure is the Knee Osteoarth...
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Efficacy and Safety Study of Omalizumab (Xolair®) to Treat Chronic Urticaria**  
@@ -11862,7 +11988,7 @@ Chronic urticaria can be defined as the occurrence of widespread daily or almost
 
 **Relevance Tags:** Immunomodulatory | Repurposed | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Mesalazine for the Treatment of Diarrhoea-predominant Irritable Bowel Syndrome (IBS-D)**  
@@ -11887,7 +12013,30 @@ The investigators will therefore evaluate symptoms (primarily bowel frequency) a
 
 **Relevance Tags:** General | Phase 4 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Complementary Treatment of PG2 to Improve Clinical Benefit Response and Quality of Life in Fatigue**  
+**NCT00518869** | **TERMINATED** | **PHASE2** | Last Updated: 2026-12-14
+
+**Conditions:** ME/CFS
+
+**Therapeutic Agents Being Tested:**
+- Pg2
+
+**Sponsor:** PhytoHealth Corporation (INDUSTRY)
+
+**Key Focus / Interventions:**  
+The objective of this study is to evaluate the efficacy and safety of PG2 as a complementary treatment to conventional chemotherapy among NSCLC patients. In reference to previous studies, "Clinical Benefit Response" and "Incidence of Grade III plus VI Neutropenia" will be used as the primary endpoints in this study. Clinical Benefit Response is a metric measurement including change in cancer or cancer treatment related "fatigue" which is related ...
+
+**Timeline:** Start: 2007-09 | Primary Completion: 2008-06 | Est. Completion: 2009-12
+**Enrollment:** 15 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT00518869
+
+**Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Research for Pathophysiology of Cancer Related Fatigue (CRF) and Chronic Fatigue (CFS/ME)**  
@@ -11910,7 +12059,7 @@ Research for Pathophysiology of Cancer Related Fatigue (CRF) and Chronic Fatigue
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **PASCA-MM Study. Impact of the PASCA (PArcours de Santé au Cours du CAncer) Program on Complications Associated With Multiple Myeloma and/or Its Treatments in the Context of a First Hematopoietic Stem Cell Autograft, in Adults Aged 18 to 70.**  
@@ -11943,7 +12092,7 @@ For both the 7 complications of interest (primary objective)...
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **e-COGRAT: A Blended eHealth Intervention for Fatigue Following Acquired Brain Injury**  
@@ -11966,7 +12115,7 @@ Fatigue is a common, persistent consequence of acquired brain injury (ABI). Rese
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study of the Efficacy and Safety for Rituximab in Myalgia Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS)**  
@@ -11989,7 +12138,7 @@ The efficacy and safety of rituximab on ME/CFS symptoms after administration to 
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Fighting Fatigue in Multiple Sclerosis: TMS vs. tDCS Efficacy.**  
@@ -12013,7 +12162,7 @@ Multiple Sclerosis (MS) is a chronic neurological disease impacting 2.8 million 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Subgrouping Patients With Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS): Linking the Powerhouses of Cells to the Autonomic Nervous System**  
@@ -12039,7 +12188,7 @@ The goal of this study is to investigate whether mitochondrial dysfunction is pr
 
 **Relevance Tags:** Metabolic | Mitochondrial | Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Complex Intervention for Chronically Fatigued Lymphoma Survivors**  
@@ -12062,7 +12211,7 @@ The present study is a randomized controlled trial (RCT) with an overall objecti
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Effect of Acupressure on Fatigue in Individuals With Chronic Fatigue Syndrome**  
@@ -12085,7 +12234,7 @@ Chronic fatigue syndrome is a common problem in society. The treatment of this p
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **ME/CFS Brain Fog: Cognitive Rehabilitation Trial**  
@@ -12115,30 +12264,7 @@ The purpose of this study is to compare two approaches to cognitive rehabilitati
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Low-Dose Naltrexone For ME/CFS: Dose-Finding**  
-**NCT07285473** | **NOT_YET_RECRUITING** | **PHASE2** | Last Updated: 2026-10-08
-
-**Conditions:** ME/CFS
-
-**Therapeutic Agents Being Tested:**
-- Low-Dose Naltrexone (LDN)
-
-**Sponsor:** University of Alabama at Birmingham (OTHER)
-
-**Key Focus / Interventions:**  
-This exploratory clinical trial tests low-dose naltrexone (LDN) for the treatment of Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS). A remote trial approach is used, with eligibility open to the state of Alabama.
-
-**Timeline:** Start: 2026-11-01 | Primary Completion: 2028-04-01 | Est. Completion: 2028-04-01
-**Enrollment:** 75 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT07285473
-
-**Relevance Tags:** Immunomodulatory | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Photobiomodulation in Chronic Fatigue Syndrome**  
@@ -12165,7 +12291,30 @@ Does photobiomodulation therapy significantly reduce fatigue levels as measured 
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Low-Dose Naltrexone For ME/CFS: Dose-Finding**  
+**NCT07285473** | **NOT_YET_RECRUITING** | **PHASE2** | Last Updated: 2026-10-08
+
+**Conditions:** ME/CFS
+
+**Therapeutic Agents Being Tested:**
+- Low-Dose Naltrexone (LDN)
+
+**Sponsor:** University of Alabama at Birmingham (OTHER)
+
+**Key Focus / Interventions:**  
+This exploratory clinical trial tests low-dose naltrexone (LDN) for the treatment of Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS). A remote trial approach is used, with eligibility open to the state of Alabama.
+
+**Timeline:** Start: 2026-11-01 | Primary Completion: 2028-04-01 | Est. Completion: 2028-04-01
+**Enrollment:** 75 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT07285473
+
+**Relevance Tags:** Immunomodulatory | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **RCT of Efficacy and Safety of CP003 on CFS/ME or Post COVID-19 Fatigue**  
@@ -12192,7 +12341,7 @@ The investigators will compare people taking the Lingzhi supplement to tho...
 
 **Relevance Tags:** Immunomodulatory | Anti-inflammatory | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Functional Neuroimaging to Detect the Neural Signatures of the Unpleasantness of Pain and Effort**  
@@ -12218,7 +12367,7 @@ The way the brain processes rewards and punishments may play a role in some diso
 
 **Relevance Tags:** General | EARLY_Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Nih
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study to Evaluate the Efficacy of 2LEBV® and 2LXFS® on Asthenia in Patients With an Epstein-Barr Virus Infection**  
@@ -12241,7 +12390,7 @@ Worldwide, 95% of adults are infected with Epstein-Barr Virus (EBV). These infec
 
 **Relevance Tags:** Immunomodulatory | Phase 4 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Hyperbaric Oxygen Therapy for Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS)**  
@@ -12264,7 +12413,7 @@ This study evaluates the effects of hyperbaric oxygen therapy (HBOT) in patients
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other Gov
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Controlled Trial of Hydrogen Water as a Treatment for Myalgic Encephalomyelitis/Chronic Fatigue Syndrome**  
@@ -12287,7 +12436,7 @@ This is a 16-week controlled treatment trial of an over-the -counter supplement,
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Assessment of N-Acetylcysteine as Therapy for Myalgic Encephalomyelitis/Chronic Fatigue Syndrome**  
@@ -12310,7 +12459,7 @@ Chronic fatigue syndrome/myalgic encephalomyelitis (ME/CFS) is an unexplained mu
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Is Post-exertional Symptom Exacerbation Specific to Patients With Myalgic Encephalomyelitis / Chronic Fatigue Syndrome? A Study Comparing Patients With Myalgic Encephalomyelitis / Chronic Fatigue Syndrome and Patients With Cardiac Diseases Who Underwent an Exercise Test.**  
@@ -12334,30 +12483,7 @@ Myalgic Encephalomyelitis / Chronic Fatigue Syndrome (ME/CFS) is a disease chara
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Tracking Peripheral Immune Cell Infiltration of the Brain in Central Inflammatory Disorders Using [Zr-89]Oxinate-4-labeled Leukocytes.**  
-**NCT03807973** | **SUSPENDED** | **PHASE1** | Last Updated: 2026-06-02
-
-**Conditions:** ME/CFS
-
-**Therapeutic Agents Being Tested:**
-- [Zr-89]Oxine-Labeled Leukocytes Pet/Mri
-
-**Sponsor:** University of Alabama at Birmingham (OTHER)
-
-**Key Focus / Interventions:**  
-This study will use brain Positron Emission Tomography/ Magnetic Resonance Imaging (PET/MRI) and an investigational radioactive drug called \[Zr-89\]oxine to track the location of white blood cells (also called leukocytes) in the body. PET/MRI will be used to visualize labeled white blood cells and determine if they enter the central nervous system in conditions associated with brain inflammation (also called neuroinflammation). By better underst...
-
-**Timeline:** Start: 2021-10-05 | Primary Completion: 2028-10 | Est. Completion: 2028-10
-**Enrollment:** 120 (ESTIMATED) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT03807973
-
-**Relevance Tags:** Immunomodulatory | Anti-inflammatory | Phase 1 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Assessment of Neuroinflammation in Central Inflammatory Disorders Using [F-18]DPA-714.**  
@@ -12380,7 +12506,30 @@ The primary objective of this study is to measure the concentration and the regi
 
 **Relevance Tags:** Metabolic | Mitochondrial | Anti-inflammatory | Phase 1 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Tracking Peripheral Immune Cell Infiltration of the Brain in Central Inflammatory Disorders Using [Zr-89]Oxinate-4-labeled Leukocytes.**  
+**NCT03807973** | **SUSPENDED** | **PHASE1** | Last Updated: 2026-06-02
+
+**Conditions:** ME/CFS
+
+**Therapeutic Agents Being Tested:**
+- [Zr-89]Oxine-Labeled Leukocytes Pet/Mri
+
+**Sponsor:** University of Alabama at Birmingham (OTHER)
+
+**Key Focus / Interventions:**  
+This study will use brain Positron Emission Tomography/ Magnetic Resonance Imaging (PET/MRI) and an investigational radioactive drug called \[Zr-89\]oxine to track the location of white blood cells (also called leukocytes) in the body. PET/MRI will be used to visualize labeled white blood cells and determine if they enter the central nervous system in conditions associated with brain inflammation (also called neuroinflammation). By better underst...
+
+**Timeline:** Start: 2021-10-05 | Primary Completion: 2028-10 | Est. Completion: 2028-10
+**Enrollment:** 120 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT03807973
+
+**Relevance Tags:** Immunomodulatory | Anti-inflammatory | Phase 1 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **Functional and Affective Effects of a Brief tDCS Intervention in Fibromyalgia and Chronic Fatigue Syndrome**  
@@ -12404,7 +12553,7 @@ Functional and Affective Effects of a brief tDCS Intervention in Fibromyalgia an
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effectiveness and Safety of a Tele-Rehabilitation Program on Fatigue and Related Variables in Chronic Fatigue Syndrome and Post COVID Syndrome**  
@@ -12428,7 +12577,7 @@ This is a randomized, single-blind clinical trial that aims to evaluate the effe
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Vestibulodynia: Understanding Pathophysiology and Determining Appropriate Treatments**  
@@ -12451,7 +12600,7 @@ Vestibulodynia (VBD) is a complex chronic vulvar pain condition that impairs the
 
 **Relevance Tags:** General | Phase 2 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Physical Exercise and Neuromodulation on Pain, Sleep and Fatigue in Patients With Fibromyalgia**  
@@ -12478,7 +12627,7 @@ Par...
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Network
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of a Rehabilitation Programme Focused on Energy Management in People With Myalgic Encephalomyelitis / Chronic Fatigue Syndrome**  
@@ -12501,7 +12650,7 @@ The study focuses on rehabilitation nursing care for adults diagnosed with Myalg
 
 **Relevance Tags:** Metabolic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Effect of Acupuncture Therapy on Cognitive Function in Post-COVID-19 Myalgic Encephalomyelitis/Chronic Fatigue Syndrome**  
@@ -12526,7 +12675,7 @@ Myalgic encephalomyelitis/chronic fatigue syndrome (ME/CFS) is a common sequela 
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **OutreAch MediCal Care for HousEbound Patients With Post-COVID-19 Syndrome or ME/CFS of Any Cause (ACCESS)**  
@@ -12549,7 +12698,7 @@ The significance of the Post-COVID Syndrome (PCS) has been widely acknowledged. 
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effects of Yiqi Fuyuan Paste Formula in Chronic Fatigue Syndrome: A Randomized Double-Blind Controlled Clinical Trial.**  
@@ -12572,7 +12721,7 @@ The goal of this clinical trial is to learn if "Yiqi Fuyuan Paste Formula" (a tr
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Cardiovascular Analysis of PEM**  
@@ -12595,7 +12744,7 @@ The purpose of this study is to examine cardiopulmonary function in Chronic Fati
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **FMRI Study on DC/TMD Patients**  
@@ -12618,7 +12767,7 @@ Temporomandibular disorders (TMD) are among the most common causes of chronic pa
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A 3-day Course for CFS/ME**  
@@ -12644,7 +12793,7 @@ In recent years, a doubling of the number of patients with a CFS/ME diagnoses ha
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Compound Ciwujia Granules Treat Chronic Fatigue Syndrome**  
@@ -12667,7 +12816,7 @@ To observe the improvement of Chalder scale score in patients with chronic fatig
 
 **Relevance Tags:** General | Phase 4 | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Application of Direct Current Transcranial stImulation, Remotely superVised in Chronic fATiguE**  
@@ -12690,7 +12839,7 @@ It is a one-arm open-label interventional study with transcranial direct current
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Retraining of the Amygdala and Insula for the Treatment of Persistent Covid**  
@@ -12714,7 +12863,7 @@ Prolonged COVID, also known as post-COVID or Sar-CoV-2 infection with post-acute
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Efficacy and Safety of Lisdexamfetamine Dimesylate in Adults With Chronic Fatigue Syndrome**  
@@ -12739,7 +12888,7 @@ Treatment of these patients in our clinic has revealed that when their underlyin
 
 **Relevance Tags:** Neurological / Autonomic | Phase 4 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Hydrogen Water Intervention With Heart Rate Variability as an Outcome Biomarker in ME/CFS**  
@@ -12764,30 +12913,7 @@ Does the OTC supplement, hydrogen water, work to ...
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Complementary Treatment of PG2 to Improve Clinical Benefit Response and Quality of Life in Fatigue**  
-**NCT00518869** | **TERMINATED** | **PHASE2** | Last Updated: 2025-06-04
-
-**Conditions:** ME/CFS
-
-**Therapeutic Agents Being Tested:**
-- Pg2
-
-**Sponsor:** PhytoHealth Corporation (INDUSTRY)
-
-**Key Focus / Interventions:**  
-The objective of this study is to evaluate the efficacy and safety of PG2 as a complementary treatment to conventional chemotherapy among NSCLC patients. In reference to previous studies, "Clinical Benefit Response" and "Incidence of Grade III plus VI Neutropenia" will be used as the primary endpoints in this study. Clinical Benefit Response is a metric measurement including change in cancer or cancer treatment related "fatigue" which is related ...
-
-**Timeline:** Start: 2007-09 | Primary Completion: 2008-06 | Est. Completion: 2009-12
-**Enrollment:** 13 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT00518869
-
-**Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Creatine Supplementation in Chronic Fatigue Syndrome**  
@@ -12810,7 +12936,7 @@ This study evaluates the effectiveness of medium-term supplementation with creat
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Proof-of-Concept Trial on the Effect of Ketamine on Fatigue**  
@@ -12844,7 +12970,7 @@ Adults be...
 
 **Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Nih
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Trial of Solriamfetol in the Treatment of Myalgic Encephalomyelitis/Chronic Fatigue Syndrome**  
@@ -12867,7 +12993,7 @@ This study is an 8-week single center, randomized, double-blind, placebo-control
 
 **Relevance Tags:** General | Phase 4 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Breathing Therapy for Patients in General Practice**  
@@ -12890,7 +13016,7 @@ Medically unexplained physical symptoms (MUPS) capture conditions characterized 
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Chronic Fatigue Etiology and Recovery in Covid-19 Patients: the Role of Fatigability**  
@@ -12920,7 +13046,7 @@ The aim of the pres...
 
 **Relevance Tags:** Persistence / Antiviral | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **IC PaIN Trial: Interstitial Cystitis Pain Improvement With Naltrexone**  
@@ -12945,7 +13071,7 @@ Several treatments exist for IC/PBS; some are not effective, o...
 
 **Relevance Tags:** Immunomodulatory | Phase 4 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Use of Directed Probiotics in ME/CFS: Myalgic Encephalomyelitis/Chronic Fatigue Syndrome**  
@@ -12971,7 +13097,7 @@ This clinical study aims to evaluate the use of i3.1 probiotic in participants w
 
 **Relevance Tags:** Anti-inflammatory | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Strength Training Protocol in Fibromyalgia Women**  
@@ -12995,7 +13121,7 @@ Physical exercise is an effective tool for the prevention of various chronic dis
 
 **Relevance Tags:** Immunomodulatory | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **RESTORE ME -- RCT of Oxaloacetate on Improving Fatigue in ME/CFS**  
@@ -13020,7 +13146,7 @@ This randomized, double blinded, placebo controlled trial will seek to further e
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effectiveness and Health Benefits of a Nutritional, Chronobiological and Physical Exercise Intervention in Fibromyalgia and Chronic Fatigue Syndrome (SYNCHRONIZE +)**  
@@ -13043,7 +13169,7 @@ Chronic pain, fatigue and insomnia are classical symptoms of Fibromyalgia and Ch
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effectiveness of Acceptance Commitment Therapy or Micro Breaks in Patients with Chronic Fatigue Syndrome/ Myalgic Encephalomyelitis**  
@@ -13071,7 +13197,7 @@ Diagnosis requires that the patient have the following three symptoms:
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Qigong Exercise on Fatigue and Postural Imbalance in Lower Limb Burn Injury**  
@@ -13094,7 +13220,7 @@ Diagnosis requires that the patient have the following three symptoms:
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Bright Light Therapy in ME/CFS Patients**  
@@ -13117,7 +13243,7 @@ In this study patients with Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Psychoneuromentalism Disorder: A Medical Condition That Affects People With Psychological Impairments From Health Issues**  
@@ -13149,7 +13275,7 @@ Psychoneuromentalism Disorder is a new condition resulting from behavioral impai
 
 **Relevance Tags:** General | EARLY_Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Feasibility Study: Assessing Photobiomodulation in Myalgic Encephalomyelitis**  
@@ -13174,7 +13300,7 @@ The primary site of red light absorption in cells is the mitochondria. Mitochond
 
 **Relevance Tags:** Metabolic | Mitochondrial | Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Health Psychological Group Rehabilitation for Patients With Chronic Fatigue Syndrome (ME/CFS)**  
@@ -13199,7 +13325,7 @@ The purpose of this research (doctoral study) is to produce a health psychologic
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **B-cell Depletion Using the Monoclonal Anti-CD20 Antibody Rituximab in Very Severe Chronic Fatigue Syndrome**  
@@ -13224,7 +13350,7 @@ The hypothesis is that at least a subset of chronic fatigue syndrome (CFS) patie
 
 **Relevance Tags:** Immunomodulatory | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Comeback Study**  
@@ -13248,7 +13374,7 @@ This is a single-center stratified (on gender and donor), block randomized, plac
 
 **Relevance Tags:** Metabolic | Immunomodulatory | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Hydrogen Water Dosing Study for ME/CFS**  
@@ -13271,7 +13397,7 @@ The aim of this 16-week pilot randomized trial is to explore the potential benef
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Evaluation of an Integrative Medicine Outpatient Clinical Setting for Post-COVID-19 Patients**  
@@ -13295,7 +13421,7 @@ The study aims to identify whether a multimodal integrative naturopathy outpatie
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Epigenetics of Post-exertional Malaise in Patients With ME/CFS**  
@@ -13321,7 +13447,7 @@ The investigators designed a randomised controlled trial and will enrol 70 patie
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Randomized, Double-blind, Placebo-controlled Trial of the Efficacy and Safety of Tianeptine in the Treatment of Covid Fog Symptoms in Patients After COVID-19.**  
@@ -13346,7 +13472,7 @@ Prevalence of CF may be eve...
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Analysis of Post-exertional Malaise Using a Two-day CPET in People With ME/CFS**  
@@ -13369,7 +13495,7 @@ This study aims to collect and identify key outcome measures or disease paramete
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Chronic Fatigue Etiology in Intensive Care Unit Survivors: the Role of Neuromuscular Function**  
@@ -13397,7 +13523,7 @@ The aim of the present project is to determine whether deteriorated n...
 
 **Relevance Tags:** Persistence / Antiviral | NA | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Clinical Trial to Assess the Improvement of Fatigue, Sleep Problems, Anxiety / Depression, Neurovegetatives Alterations and Quality of Life After the Administration of ImmunoVita® in Chronic Fatigue Syndrome Patients**  
@@ -13420,7 +13546,7 @@ Chronic Fatigue Syndrome, also known as Myalgic Encephalomyelitis (CFS / MS) is 
 
 **Relevance Tags:** Metabolic | Immunomodulatory | Mitochondrial | Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **'Activity Pacing' in PLWH With Fatigue Symptoms.**  
@@ -13443,7 +13569,7 @@ Physical activity helps to improve health and prevent chronic diseases. However,
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Web-based Rehabilitation for Persistent Physical Symptoms.**  
@@ -13468,7 +13594,7 @@ This study aims to assess the effectiveness o...
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Sodium Oxybate in Patients With Chronic Fatigue Syndrome.**  
@@ -13491,7 +13617,7 @@ Chronic fatigue syndrome (CFS) is a disabling, unexplained disorder characterize
 
 **Relevance Tags:** General | Phase 4 | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Long COVID-19 Syndrome in Primary Care: A Novel Protocol of Exercise Intervention "CON-VIDA Clinical Trial"**  
@@ -13514,7 +13640,7 @@ This is a randomized controlled trial of the efficacy of an individualized, prog
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Rehabilitation Therapy for Post COVID 19 Chronic Fatigue Syndrome**  
@@ -13537,7 +13663,7 @@ The aim of this study is to investigate the effect of intensive combined rehabil
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Immune Effects of Low-dose Naltrexone in ME/CFS**  
@@ -13560,7 +13686,7 @@ The main objective of this study is to test if naltrexone, when taken in low dos
 
 **Relevance Tags:** Immunomodulatory | Anti-inflammatory | NA | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Biofeedback and Hydrogen Water as Treatments for Chronic Fatigue Syndrome**  
@@ -13585,7 +13711,7 @@ The aim of this 10-week pilot study is to explore the potential benefit of two r
 
 **Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Valganciclovir (Valcyte) for Chronic Fatigue Syndrome Patients Who Have Elevated Antibody Titers Against Human Herpes Virus 6 (HHV-6)and Epstein-Barr Virus (EBV)**  
@@ -13610,7 +13736,7 @@ In addition, to characterize a quantifiable biological marker in these patients 
 
 **Relevance Tags:** Neurological / Autonomic | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Evaluation of the Effects of Treatment With Bioarginin C in Adult Subjects Belonging to the Post-Covid Day Hospital**  
@@ -13635,7 +13761,7 @@ On the duration and resolution of this syndrome, now recognized as a highly debi
 
 **Relevance Tags:** Neurological / Autonomic | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Intestinal Microbiota and Chronic Fatigue Syndrome**  
@@ -13660,7 +13786,7 @@ Up to 40 patients with chronic fatigue syndrome are randomized to receive either
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Reconditioning Exercise for COVID-19 Patients Experiencing Residual sYmptoms**  
@@ -13683,7 +13809,7 @@ Individuals who had COVID-19 and are thought to have recovered from the disease 
 
 **Relevance Tags:** General | NA | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Mental Training for CFS Following EBV Infection in Adolescents**  
@@ -13706,7 +13832,7 @@ The general aim of this study is to investigate the effect of an individually ta
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effectiveness of VIRTUAL SFCAMINA STUDY**  
@@ -13730,7 +13856,7 @@ The main objective of this study is to analyse the effectiveness of the VIRTUAL 
 
 **Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of CoQ10 Plus Selenium Supplementation on Clinical Outcomes and Biochemical Markers in ME/CFS (CoSeME Study)**  
@@ -13753,7 +13879,7 @@ In recent years, it has been suggested that nutritional deficiencies may be of c
 
 **Relevance Tags:** Metabolic | Immunomodulatory | Mitochondrial | Neurological / Autonomic | Anti-inflammatory | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Probiotics in Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS)**  
@@ -13777,7 +13903,7 @@ Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS) is a neurological di
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Treatment of Fibromyalgia With Recovery Factors**  
@@ -13800,7 +13926,7 @@ Treatment of Fibromyalgia and CFS with Recovery Factors
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **SingStrong: Strong Lungs Through Song - Long COVID-19 Study**  
@@ -13823,7 +13949,7 @@ Evidence is emerging that many individuals who recover from Covid-19 are experie
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Hydrogen Water Treatment for Chronic Fatigue Syndrome**  
@@ -13846,32 +13972,7 @@ The proposed placebo-controlled pilot study will examine hydrogen water as a tre
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
-
----
-**Drug Intervention in Chronic Fatigue Syndrome**  
-**NCT00848692** | **COMPLETED** | **PHASE2** | Last Updated: 2021-05-11
-
-**Conditions:** ME/CFS
-
-**Therapeutic Agents Being Tested:**
-- Rituximab
-
-**Sponsor:** Haukeland University Hospital (OTHER)
-
-**Key Focus / Interventions:**  
-Based on pilot patient observations,the investigators anticipate that chronic fatigue syndrome (CFS) patients may benefit from B-cell depletion therapy.
-
-The hypothesis is that at least a subset of CFS patients have an activated immune system involving B-lymphocytes, and that B-cell depletion may alleviate symptoms.
-
-**Timeline:** Start: 2008-06 | Primary Completion: 2010-06 | Est. Completion: 2010-06
-**Enrollment:** 30 (ACTUAL) | **Primary Purpose:** N/A
-
-**Link:** https://clinicaltrials.gov/study/NCT00848692
-
-**Relevance Tags:** Immunomodulatory | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
-
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Cyclophosphamide in Myalgic Encephalopathy/ Chronic Fatigue Syndrome (ME/CFS)**  
@@ -13898,7 +13999,32 @@ The h...
 
 **Relevance Tags:** Immunomodulatory | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**Drug Intervention in Chronic Fatigue Syndrome**  
+**NCT00848692** | **COMPLETED** | **PHASE2** | Last Updated: 2021-05-11
+
+**Conditions:** ME/CFS
+
+**Therapeutic Agents Being Tested:**
+- Rituximab
+
+**Sponsor:** Haukeland University Hospital (OTHER)
+
+**Key Focus / Interventions:**  
+Based on pilot patient observations,the investigators anticipate that chronic fatigue syndrome (CFS) patients may benefit from B-cell depletion therapy.
+
+The hypothesis is that at least a subset of CFS patients have an activated immune system involving B-lymphocytes, and that B-cell depletion may alleviate symptoms.
+
+**Timeline:** Start: 2008-06 | Primary Completion: 2010-06 | Est. Completion: 2010-06
+**Enrollment:** 30 (ACTUAL) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT00848692
+
+**Relevance Tags:** Immunomodulatory | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
+
+**Extraction Date:** 2026-12-14
 
 ---
 **B-lymphocyte Depletion Using Rituximab in Chronic Fatigue Syndrome/ Myalgic Encephalopathy (CFS/ME). A Randomized Phase-III Study.**  
@@ -13921,7 +14047,7 @@ The hypothesis is that a subgroup of patients with Chronic Fatigue Syndrome/ Mya
 
 **Relevance Tags:** Immunomodulatory | Phase 3 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Yan Nian Jiu Zhuan Fa Improve Chronic Fatigue Syndromes**  
@@ -13944,7 +14070,7 @@ This study is to disclose the mechanism of characteristic Tao yin exercises regu
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **SWS And Daytime Functioning in Chronic FatiguE Syndrome (SAFFE)**  
@@ -13969,7 +14095,7 @@ The investigators will study 12 patients diagnosed with CFS using international 
 
 **Relevance Tags:** General | Phase 4 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Treatment of CFS and Fibromyalgia With HRG 80 Red Ginseng**  
@@ -13992,7 +14118,7 @@ Will a unique form of ginseng be clinically helpful in those with chronic fatigu
 
 **Relevance Tags:** General | EARLY_Phase 1 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Treatment of CFS & Fibromyalgia With Recovery Factors**  
@@ -14015,7 +14141,7 @@ The study will explore if Recovery Factors improve symptoms in fibromyalgia and 
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Molecular Response to Custom Manual Physiotherapy Treatment of Fibromyalgia & Chronic Fatigue Syndrome (CFS)**  
@@ -14040,7 +14166,7 @@ The main goal of this study is to assess the molecular changes associating to me
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Rehabilitation of Adolescents Living With Chronic Fatigue**  
@@ -14064,7 +14190,7 @@ Previous studies have shown that health-related quality of life (HRQoL) in adole
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Survey and Cognitive Behavior Therapy for Chronic Fatigue Syndrome/Myalgic Encephalomyelitis**  
@@ -14087,7 +14213,7 @@ The purpose of this study is to analyze income variables in Chronic Fatigue Synd
 
 **Relevance Tags:** Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Clinical Trial to Investigate CT38 in the Treatment of Myalgic Encephalomyelitis / Chronic Fatigue Syndrome**  
@@ -14110,7 +14236,7 @@ This study seeks to investigate the safety, tolerability and efficacy of CT38, a
 
 **Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Double Blind Randomised Placebo-controlled Trial to Assess the Role of Iron Repletion in Glucose Homeostasis.**  
@@ -14133,7 +14259,7 @@ In this study the investigators aim at addressing potential relationships betwee
 
 **Relevance Tags:** Metabolic | Anti-inflammatory | Phase 4 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Acupuncture for the Sleep Disorder of Chronic Fatigue Syndrome**  
@@ -14156,7 +14282,7 @@ The investigators will conduct acupuncture for participants with chronic fatigue
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Efficacy and Safety of Fermented Velvet Antler Extract on Fatigue Recovery After Exercise**  
@@ -14179,7 +14305,7 @@ The investigators performed a 12-week, randomized, double-blind, placebo-control
 
 **Relevance Tags:** Metabolic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Exertional Exhaustion in Chronic Fatigue Syndrome**  
@@ -14202,7 +14328,7 @@ Post-exertional malaise was modeled by having Chronic Fatigue Syndrome (CFS) and
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Patient-Partner Stress Management Effects on Chronic Fatigue Syndrome Symptoms and Neuroimmune Process**  
@@ -14226,7 +14352,7 @@ The purpose of this study is to test the effects of a videotelephone-delivered p
 
 **Relevance Tags:** Immunomodulatory | Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Feasibility, Acceptability and Clinical Utility of a New Remote-mobile Technology Intervention (ASARM) for CFS/ME in a Paediatric Population**  
@@ -14249,7 +14375,7 @@ This study aims to improve on the delivery of treatment for people with Chronic 
 
 **Relevance Tags:** Metabolic | Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other Gov
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Oral Melatonin Plus Zinc Supplementation in Chronic Fatigue Syndrome/Myalgic Encephalomyelitis (CFS/ME)**  
@@ -14272,7 +14398,7 @@ The purpose of this study is to evaluate the effects of oral melatonin plus zinc
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Study to Investigate the Safety, Tolerability, Pharmacokinetics and Efficacy of BC 007 in Healthy Subjects**  
@@ -14298,7 +14424,7 @@ The first part of the study (part A) is designed to evaluate the safety and tole
 
 **Relevance Tags:** General | Phase 1 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **ACT for ME/CFS - an Open Case Trial**  
@@ -14321,7 +14447,7 @@ The goal of this research project is to evaluate if our well-researched behavior
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Noradrenergic and Stress-Related Etiologies of Chronic Fatigue Syndrome**  
@@ -14344,7 +14470,7 @@ The objective of this study is to measure sympathetic nervous system function an
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **New MRT Imaging Biomarkers and Treatment With Kinetic Oscillatory Stimulation (KOS) in Nasal Cavity for Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS)**  
@@ -14368,7 +14494,7 @@ Placebo controlled trial study of efficacy of Kinetic Oscillation Stimulation (K
 
 **Relevance Tags:** Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Acupressure for Pain Management and Fatigue Relief in Gulf War Veterans**  
@@ -14392,7 +14518,7 @@ This study will provide symptomatic veterans with acupressure treatment and dete
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Efficacy of Amygdala Retraining With Mindfulness (ART+MF) vs Compassion Therapy (CT) for the Treatment of Patients With Fibromyalgia**  
@@ -14419,7 +14545,7 @@ Other therapy that has been assessed in many psychiatric and medical di...
 
 **Relevance Tags:** Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Use of Sildenafil (Viagra) to Alter Fatigue, Functional Status and Impaired Cerebral Blood Flow in Patients With CFS**  
@@ -14442,7 +14568,7 @@ Use of Viagra to Alter Symptoms in Patients with Chronic Fatigue Syndrome (CFS)
 
 **Relevance Tags:** General | Phase 4 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Neural Tensioner Exercise on Conditioned Pain Modulation**  
@@ -14467,7 +14593,7 @@ Objectives: The purpose of this study is to measure t...
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Giardia Induced Fatigue and Functional Gastrointestinal Diseases**  
@@ -14494,7 +14620,7 @@ A giardiasis outbreak in Bergen has given us the opportunity to approach two bas
 
 **Relevance Tags:** Neurological / Autonomic | Phase 4 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Guanidinoacetic Acid Loading for Chronic Fatigue Syndrome**  
@@ -14517,7 +14643,7 @@ Chronic fatigue syndrome (CFS) is a debilitating condition of unknown etiology. 
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Autonomic Nervous System and Chronic Fatigue Syndrome**  
@@ -14543,7 +14669,7 @@ The investigators propose to test the hypothesis that the sympathetic nervous sy
 
 **Relevance Tags:** Neurological / Autonomic | Phase 1 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Thunder-Fire Moxibustion Therapy for Chronic Fatigue Syndrome on Shenque Acupoint: a Randomized Controlled Trial**  
@@ -14567,7 +14693,7 @@ Chronic fatigue syndrome is a group of syndrome and is prevalent in adult. Thund
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **High-tech Acupuncture for Treatment of Chronic Fatigue Syndrome**  
@@ -14592,7 +14718,7 @@ Chronic fatigue syndrome is a group of syndrome and is prevalent in adult. Thund
 
 **Relevance Tags:** General | Phase 2 | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Clinical Study About Improvement of Chronic Fatigue After Taking Red Ginseng**  
@@ -14615,7 +14741,7 @@ The purpose of this study is to verify the efficacy of taking red ginseng for ch
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Effect of Ginko and Cistanche Against Fatigue Symptoms**  
@@ -14639,7 +14765,7 @@ To evaluate the efficacy of Nutrilite® ginkgo biloba cistanche tablets in relie
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Cytokine Inhibition in Chronic Fatigue Syndrome Patients**  
@@ -14662,7 +14788,7 @@ Rationale: Chronic fatigue syndrome (CFS) is a medically unexplained syndrome fo
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Use of Xyrem to Improve Sleep in Chronic Fatigue Syndrome**  
@@ -14685,7 +14811,7 @@ Chronic fatigue syndrome is a disabling illness for which there is no specific t
 
 **Relevance Tags:** Neurological / Autonomic | Phase 4 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Biopsychological Intervention in Chronic Fatigue Syndrome - a Pilot Study**  
@@ -14710,7 +14836,7 @@ The aim of this pilot study is to explore a) patients' experiences and b) possib
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Pacing Activity Self-management for Patients With Chronic Fatigue Syndrome**  
@@ -14734,7 +14860,7 @@ Given the lack of evidence in support of pacing self-management for patients wit
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Tumor Necrosis Factor-alpha Inhibition Using Etanercept in Chronic Fatigue Syndrome**  
@@ -14757,7 +14883,7 @@ The hypothesis is that a subset of patients with chronic fatigue syndrome/ myalg
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Rehabilitation Program for Adolescents With Chronic Fatigue Syndrome**  
@@ -14780,7 +14906,7 @@ The aim of the programme is to develop a treatment model for adolescents with Ch
 
 **Relevance Tags:** Neurological / Autonomic | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Double Blind Trial of Duloxetine in Chronic Fatigue Syndrome**  
@@ -14803,7 +14929,7 @@ The purpose of this study is to determine the safety and efficacy of duloxetine 
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Exercise and Behavioral Therapy Trial (EBT).**  
@@ -14827,7 +14953,7 @@ This trial is a study of Gulf War era veterans who have unexplained chronic medi
 
 **Relevance Tags:** Neurological / Autonomic | Phase 3 | Very Large (1000+ participants) | Sponsor Type: Fed
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Chronic Fatigue Syndrome: A Presumptive Mitochondrial Disorder**  
@@ -14850,7 +14976,7 @@ The pathogenesis of chronic fatigue syndrome (CFS) is poorly understood and no e
 
 **Relevance Tags:** Metabolic | Mitochondrial | Phase 2 | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Clinical Trial to Measure the Maximun HR After ReConnect ® Supplementation vs. Placebo in CFS.**  
@@ -14873,7 +14999,7 @@ The main objective is evaluate to safety and efficacy of oral Reconnect ® (food
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Computer-Based Intervention for Medically Unexplained Physical Symptoms**  
@@ -14897,7 +15023,7 @@ In this study 60 people with medically unexplained physical symptoms (MUPS) will
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Sleep Disordered Breathing in Gulf War Illness and the Effect of Nasal CPAP Treatment**  
@@ -14922,7 +15048,7 @@ The purpose of this study is to determine any sleep disordered breathing in vete
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Fed
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Traditional African Healing Ceremony in a U.S. Population**  
@@ -14945,7 +15071,7 @@ Pre-agricultural societies almost universally used healing ceremonies that invol
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Synergy Trial: Methylphenidate Plus a CFS-Specific Nutrient Formula as a Treatment for Chronic Fatigue Syndrome**  
@@ -14968,7 +15094,7 @@ The Synergy Trial will evaluate the safety and efficacy of a currently available
 
 **Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Neuroscience Education on Osteoarthritis**  
@@ -14992,7 +15118,7 @@ Osteoarthritis (OA) is a frequent chronic musculoskeletal pathology that usually
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **B-cell Depletion Using the Monoclonal Anti-CD20 Antibody Rituximab in Chronic Fatigue Syndrome**  
@@ -15017,7 +15143,7 @@ The hypothesis is that at least a subset of CFS patients have an activated immun
 
 **Relevance Tags:** Immunomodulatory | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Study To Assess The Clinical Benefit Of Droxidopa In Subjects With Chronic Fatigue Syndrome**  
@@ -15040,7 +15166,7 @@ A subset of patients suffering from chronic fatigue syndrome exhibit symptoms of
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Investigator Initiated Clinical Study to Explore the Efficacy and Safety of Human Placenta Hydrolysate in the Chronic Fatigue Patients**  
@@ -15063,7 +15189,7 @@ GCJBP Laennec Injection contains a variety of cytokines derived from human place
 
 **Relevance Tags:** General | Phase 3 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Clinical Trial to Evaluate the Effectiveness of Acupuncture as a Treatment in Patients Diagnosed With CFS.**  
@@ -15092,7 +15218,7 @@ The investigators suggest the use of a clinical study protocol (PEC)...
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Efficacy of Web-based Cognitive Behavioural Treatment for Adolescents With Chronic Fatigue Syndrome**  
@@ -15115,7 +15241,7 @@ The aim of this study is to determine the efficacy of FITNET (web-based cognitiv
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Study of the Safety and Efficacy of Ampligen in Chronic Fatigue Syndrome**  
@@ -15138,7 +15264,7 @@ multi-center, double-blind, randomized, placebo-controlled study of the safety a
 
 **Relevance Tags:** General | Phase 3 | Large (200-999 participants) | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Behavioral Insomnia Therapy With Chronic Fatigue Syndrome**  
@@ -15161,7 +15287,7 @@ The purpose of this study is to determine how best to manage the sleep problems 
 
 **Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Treatment of Chronic Fatigue Syndrome (CFS) With Iodinated Activated Charcoal (IodoCarb®)**  
@@ -15186,7 +15312,7 @@ This study will examine if the mercury binding substance IodoCarb(r) can improve
 
 **Relevance Tags:** General | Phase 1 | Small (<50 participants) | Enrollment: Estimated | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Norwegian Study of Chronic Fatigue Syndrome in Adolescents: Pathophysiology and Intervention Trial**  
@@ -15213,7 +15339,7 @@ The purpose of this study IS to
 
 **Relevance Tags:** Neurological / Autonomic | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **The Immune and Clinical Impacts of Vitamin D in Patients With Chronic Musculo-skeletal Pain**  
@@ -15236,7 +15362,7 @@ Vitamin D3 is produced in the skin following exposure to UVB light from the sun 
 
 **Relevance Tags:** Immunomodulatory | Phase 4 | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Fatigue Self-Management in Primary Care**  
@@ -15260,7 +15386,7 @@ This study will evaluate, in a primary care setting, the effectiveness of a brie
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Humoral and Cellular Immune Responses After Influenza Vaccination in Patients With Postcancer Fatigue and in Patients With Chronic Fatigue Syndrome**  
@@ -15283,7 +15409,7 @@ Postcancer fatigue (PCF) is a frequently occurring, severe and invalidating prob
 
 **Relevance Tags:** Immunomodulatory | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Acupressure for Post-Treatment Cancer Fatigue**  
@@ -15308,7 +15434,7 @@ The investigators perfo...
 
 **Relevance Tags:** General | Phase 2 | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **An Explorative Study on Physiological and Neurophysiological Determinants of Fatigue in Cancer Survivors**  
@@ -15332,7 +15458,7 @@ Postcancer fatigue is a severe and invalidating problem, impairing quality of li
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **A Pilot Study of Amygdala Retraining Program in Patients With Chronic Fatigue Syndrome, Chronic Fatigue and Fibromyalgia**  
@@ -15357,7 +15483,7 @@ CFS, CF and FM are incapacitating disorders characterized by profound fatigue, m
 
 **Relevance Tags:** Neurological / Autonomic | NA | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Pilot Study for the NorCAPITAL Trial**  
@@ -15382,7 +15508,7 @@ A possible ben...
 
 **Relevance Tags:** General | NA | Small (<50 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Pain Inhibition in Patients With Rheumatoid Arthritis and Central Sensitivity Syndromes**  
@@ -15406,7 +15532,7 @@ Both patients with peripheral structural pathologies, like rheumatoid arthritis 
 
 **Relevance Tags:** General | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Treatment of Chronic Fatigue Syndrome and Fibromyalgia With D-ribose- a Multicenter Study**  
@@ -15429,7 +15555,7 @@ To determine whether adding Ribose 5 grams 3 x day would improve quality of life
 
 **Relevance Tags:** Metabolic | Neurological / Autonomic | NA | Large (200-999 participants) | Enrollment: Actual | Sponsor Type: Other
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
 **Hyporeactivity and Gulf War Illness**  
@@ -15454,34 +15580,57 @@ This research project is a follow-up to the prior VA-funded study that found tha
 
 **Relevance Tags:** Neurological / Autonomic | NA | Sponsor Type: Fed
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
 
 ---
-**Internet-based Multidisciplinary Rehabilitation for Longterm COVID-19 Syndrome**  
-**NCT04961333** | **UNKNOWN** | **NA** | Last Updated: 2021-07-14
+**Efficacy of Adaptogens in Patients With Long COVID-19**  
+**NCT04795557** | **COMPLETED** | **PHASE2** | Last Updated: 2021-12-28
 
 **Conditions:** Long COVID / PASC
 
 **Therapeutic Agents Being Tested:**
-- Multidisciplinary Rehabilitation
+- Adapt-232 Oral Solution
 
-**Sponsor:** Danderyd Hospital (OTHER)
+**Sponsor:** Swedish Herbal Institute AB (INDUSTRY)
 
 **Key Focus / Interventions:**  
-Internet-based multidisciplinary interventions will be offered to participants suffering from longterm COVID-19 syndrome. Data will be collected by internet platform at Karolinska Institutet (BASS) before, after rehabilitation and at follow-up after 6 months. Both self-scored questionnaires and physical tests performed at home will be collected to understand the symptomatology, functioning and activity level. Rehabilitation during 8 weeks period ...
+The aim of this clinical trial of a fixed combination of standardized extracts from Rhodiola rosea roots, Schisandra chinensis berry and Eleutherococcus senticosus root (ADAPT-232) in COVID-19 patients is to demonstrate possible efficacy of adjuvant treatment with ADAPT-232 in decreasing the duration of the convalescence, alleviation of fatigue, headache, attention deficit, difficult and rapid respiration, depression, anxiety and other symptoms o...
 
-**Timeline:** Start: 2021-04-23 | Primary Completion: 2021-12-31 | Est. Completion: 2022-12-31
-**Enrollment:** 200 (ESTIMATED) | **Primary Purpose:** N/A
+**Timeline:** Start: 2021-04-19 | Primary Completion: 2021-11-11 | Est. Completion: 2021-12-26
+**Enrollment:** 100 (ACTUAL) | **Primary Purpose:** N/A
 
-**Link:** https://clinicaltrials.gov/study/NCT04961333
+**Link:** https://clinicaltrials.gov/study/NCT04795557
 
-**Relevance Tags:** General | NA | Large (200-999 participants) | Enrollment: Estimated | Sponsor Type: Other
+**Relevance Tags:** General | Phase 2 | Medium (50-199 participants) | Enrollment: Actual | Sponsor Type: Industry
 
-**Extraction Date:** 2026-12-13
+**Extraction Date:** 2026-12-14
+
+---
+**(CBDRA60) to Prevent or Reduce Symptoms of COVID-19 and Prevention of Post-Acute Sequelae of SARS-CoV-2 Infection PASC**  
+**NCT04777981** | **UNKNOWN** | **NA** | Last Updated: 2022-02-22
+
+**Conditions:** Long COVID / PASC
+
+**Therapeutic Agents Being Tested:**
+- Cbdra60 Supplement
+
+**Sponsor:** Anewsha Therapeutics Inc. (INDUSTRY)
+
+**Key Focus / Interventions:**  
+Coronavirus disease (COVID-19), caused by the novel severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), presents a major threat to human health. SARS-CoV-2 is highly infectious and is associated with extensive morbidity and mortality. Our study shares important features with other clinical trials using supplements or other widely available medications (e.g., Ascorbic Acid, Zinc, Vitamin D, Vitamin C). Our study shares two important elem...
+
+**Timeline:** Start: 2022-07-01 | Primary Completion: 2022-12-05 | Est. Completion: 2022-12-28
+**Enrollment:** 60 (ESTIMATED) | **Primary Purpose:** N/A
+
+**Link:** https://clinicaltrials.gov/study/NCT04777981
+
+**Relevance Tags:** Immunomodulatory | Persistence / Antiviral | Anti-inflammatory | NA | Medium (50-199 participants) | Enrollment: Estimated | Sponsor Type: Industry
+
+**Extraction Date:** 2026-12-14
 
 ---
 
 ---
 
-*Report generated on 2026-12-13 using ClinicalTrials.gov v2 API.*  
+*Report generated on 2026-12-14 using ClinicalTrials.gov v2 API.*  
 *Next scheduled run: weekly (GitHub Actions recommended)*
