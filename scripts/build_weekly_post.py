@@ -10,7 +10,7 @@
 
 What it does
 ------------
-1. Collect: studies in data/<condition>.json published in the 14 days ending yesterday that no earlier
+1. Collect: studies in data/<condition>.json published in the 14 days ending last Sunday that no earlier
    issue has already screened (the first issue takes 7 days). A PMID found in several feeds is
    screened once. Trial updates come from build_digest.collect_trials for the last 7 days.
 2. Screen: one Claude call per study, title + abstract only, and one per trial update (title,
@@ -540,13 +540,19 @@ def main(argv=None) -> int:
         return 2
 
     today = bd.parse_date(args.today) if args.today else dt.datetime.now(dt.timezone.utc).date()
-    end = today - dt.timedelta(days=1)
+    # The issue is the last complete Monday-to-Sunday week. GitHub can start a scheduled run many
+    # hours late; counting back to Sunday keeps a Monday run that fires on Tuesday on the same issue.
+    end = today - dt.timedelta(days=today.isoweekday())
     iso = end.isocalendar()
     issue_id = f"{iso[0]}-W{iso[1]:02d}"
     state = load_state()
     prior = state["published"].get(issue_id, {})
     if args.publish != "none" and prior.get("sent"):
         print(f"{issue_id} was already published ({prior.get('post_url')}); nothing to do")
+        return 0
+    newer = sorted(iid for iid, v in state["published"].items() if v.get("sent") and iid > issue_id)
+    if args.publish != "none" and newer:
+        print(f"{issue_id} is older than {newer[-1]}, which was already published; nothing to do")
         return 0
     if args.publish == "draft" and prior.get("draft_id"):
         print(f"{issue_id} already has a draft ({prior.get('draft_url')}); nothing to do")
