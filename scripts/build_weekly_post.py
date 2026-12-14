@@ -13,7 +13,9 @@ What it does
 1. Collect: studies in data/<condition>.json published in the 14 days ending yesterday that no earlier
    issue has already screened (the first issue takes 7 days). A PMID found in several feeds is
    screened once. Trial updates come from build_digest.collect_trials for the last 7 days.
-2. Screen: one Claude call per study, title + abstract only. The PubMed feeds match on keywords, so
+2. Screen: one Claude call per study, title + abstract only, and one per trial update (title,
+   registered conditions, interventions and the registry's brief summary). A trial that fails
+   screening or cannot be screened is left out of the post. The PubMed feeds match on keywords, so
    they pick up papers that only mention a condition. The model decides whether the paper is actually
    about one of the tracked conditions, which ones, what kind of study it is, and writes one sentence
    on what it reports. Nothing outside the abstract is allowed into that sentence.
@@ -111,6 +113,33 @@ SCHEMA = {
     "additionalProperties": False,
 }
 
+TRIAL_SYSTEM = """You screen clinical trial registry updates for a weekly research digest on post-viral and \
+complex chronic illness, read by patients, clinicians and researchers. A keyword search has already matched \
+each trial to the tracker; keyword matches are often wrong. Your job is to decide, from the registry record \
+shown alone, whether the trial is really about one of the tracked conditions.
+
+Tracked conditions:
+{conditions}
+
+A trial is relevant when it enrols people who have one of these conditions, or the condition is what the \
+trial sets out to study, treat, diagnose or prevent. A trial is not relevant when the condition is only \
+mentioned in passing, is an exclusion criterion or background, or the trial is about a different condition \
+that shares a keyword or a symptom (for example orthostatic hypotension in Parkinson's disease is not POTS). \
+When the record is too thin to tell, mark it not relevant and say so."""
+
+TRIAL_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "relevant": {"type": "boolean"},
+        "conditions": {"type": "array", "items": {"type": "string", "enum": list(CONDITIONS)},
+                       "description": "Tracked conditions the trial is about; empty when not relevant."},
+        "reason": {"type": "string", "description": "One short sentence: why it is or is not relevant."},
+        "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+    },
+    "required": ["relevant", "conditions", "reason", "confidence"],
+    "additionalProperties": False,
+}
+
 
 def fix_text(s: Optional[str]) -> str:
     """Undo UTF-8 that was decoded as Latin-1/cp1252 somewhere upstream (e.g. 'JosÃ©')."""
@@ -166,11 +195,13 @@ class Screener:
         self.anthropic = anthropic
         self.client = anthropic.Anthropic()
         self.use_fallbacks = True
-        self.system = SYSTEM.format(conditions="\n".join(f"- {k}: {name}. {scope}." for k, (name, scope) in CONDITIONS.items()))
+        conditions = "\n".join(f"- {k}: {name}. {scope}." for k, (name, scope) in CONDITIONS.items())
+        self.system = SYSTEM.format(conditions=conditions)
+        self.trial_system = TRIAL_SYSTEM.format(conditions=conditions)
 
-    def _call(self, content: str):
-        kwargs = dict(model=MODEL, max_tokens=4000, system=self.system,
-                      output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
+    def _call(self, system: str, schema: Dict[str, Any], content: str):
+        kwargs = dict(model=MODEL, max_tokens=4000, system=system,
+                      output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
                       messages=[{"role": "user", "content": content}])
         if self.use_fallbacks:
             # If a safety classifier declines a biomedical abstract, the API re-runs it on its
@@ -182,12 +213,10 @@ class Screener:
                 self.use_fallbacks = False
         return self.client.messages.create(**kwargs)
 
-    def screen(self, study: Dict[str, Any]) -> Dict[str, Any]:
-        content = (f"Matched feed(s): {', '.join(study['feeds'])}\nTitle: {study['title']}\nJournal: {study['journal']}\n"
-                   f"Abstract: {study['abstract'] or '(no abstract available)'}")
+    def _ask(self, system: str, schema: Dict[str, Any], content: str) -> Dict[str, Any]:
         a = self.anthropic
         try:
-            resp = self._call(content)
+            resp = self._call(system, schema, content)
         except a.RateLimitError as exc:
             return {"error": f"rate limited after retries: {exc}"}
         except a.APIStatusError as exc:
@@ -195,7 +224,7 @@ class Screener:
         except a.APIConnectionError as exc:
             return {"error": f"connection error: {exc}"}
         if resp.stop_reason == "refusal":
-            return {"error": "model declined to screen this abstract"}
+            return {"error": "model declined to screen this record"}
         if resp.stop_reason == "max_tokens":
             return {"error": "response cut off at max_tokens"}
         text = next((b.text for b in resp.content if b.type == "text"), "")
@@ -207,10 +236,25 @@ class Screener:
         if out.get("relevant") and not out["conditions"]:
             out["relevant"] = False
             out["reason"] = (out.get("reason", "") + " (no tracked condition named)").strip()
-        if not study["abstract"]:
-            out["summary"] = ""   # nothing to summarise from: never describe a paper from its title alone
         out["model"] = resp.model
         return out
+
+    def screen(self, study: Dict[str, Any]) -> Dict[str, Any]:
+        content = (f"Matched feed(s): {', '.join(study['feeds'])}\nTitle: {study['title']}\nJournal: {study['journal']}\n"
+                   f"Abstract: {study['abstract'] or '(no abstract available)'}")
+        out = self._ask(self.system, SCHEMA, content)
+        if "error" not in out and not study["abstract"]:
+            out["summary"] = ""   # nothing to summarise from: never describe a paper from its title alone
+        return out
+
+    def screen_trial(self, trial: Dict[str, Any], record: Dict[str, Any]) -> Dict[str, Any]:
+        """record is the full registry row; trial is the trimmed row that goes into the post."""
+        listed = "; ".join(fix_text(c) for c in bd.as_list(record.get("conditions_raw"))) or "(none listed)"
+        agents = "; ".join(fix_text(a) for a in trial.get("agents", [])) or "(none listed)"
+        content = (f"Title: {fix_text(trial.get('title'))}\nConditions registered by the sponsor: {listed}\n"
+                   f"Interventions: {agents}\nSponsor: {fix_text(trial.get('sponsor'))}\n"
+                   f"Brief summary: {fix_text(record.get('brief_summary')) or '(no summary available)'}")
+        return self._ask(self.trial_system, TRIAL_SCHEMA, content)
 
 
 # ── render ───────────────────────────────────────────────────────────────────
@@ -262,9 +306,10 @@ def build_blocks(issue: Dict[str, Any]) -> List[Dict[str, Any]]:
     B.append({"h2": "How this list is made"})
     B.append({"p": [T("Papers come from the daily PubMed feeds of the "), T("OSMF Research Tracker", f"{SITE}/"),
                     T(". Each title and abstract is then read by an AI model (Claude), which decides whether the paper is really "
-                      "about the condition and writes the one-line description from the abstract alone. Nobody at OSMF edits "
+                      "about the condition and writes the one-line description from the abstract alone. Trial updates come from "
+                      "ClinicalTrials.gov and are checked the same way, from the registry record. Nobody at OSMF edits "
                       "these lines before they are sent, so check the paper itself before relying on one. The full list for "
-                      "this issue, including every paper set aside and the reason, is "),
+                      "this issue, including every paper and trial set aside and the reason, is "),
                     T("published here", f"{SITE}/weekly-post/{issue['id']}.json"), T(".")]})
     B.append({"p": [T("Research information, not medical advice. Discuss treatment decisions with a qualified clinician.", em=True)]})
     return B
@@ -424,6 +469,20 @@ def main(argv=None) -> int:
         print(f"  [{i}/{len(studies)}] {s['pmid']} " + (f"ERROR {v['error']}" if "error" in v else
               f"{'keep' if v['relevant'] else 'drop'} {','.join(v['conditions'])} :: {v['reason'][:90]}"))
 
+    records = {bd.clean(t.get("nct_id")): t for t in bd.load_trials().get("trials", [])}
+    for i, t in enumerate(trials, 1):
+        if screener is None:
+            t["screen"] = {"relevant": True, "conditions": t["conditions"], "reason": "not screened (--no-llm)", "confidence": "low"}
+        else:
+            t["screen"] = screener.screen_trial(t, records.get(t["nct_id"], {}))
+        v = t["screen"]
+        print(f"  [trial {i}/{len(trials)}] {t['nct_id']} " + (f"ERROR {v['error']}" if "error" in v else
+              f"{'keep' if v['relevant'] else 'drop'} {','.join(v['conditions'])} :: {v['reason'][:90]}"))
+    # A trial that could not be screened is left out rather than published unchecked.
+    trials_failed = [t for t in trials if "error" in t["screen"]]
+    trials_out = [t for t in trials if "error" not in t["screen"] and not t["screen"].get("relevant")]
+    trials = [t for t in trials if t["screen"].get("relevant")]
+
     failed = [s for s in studies if "error" in s["screen"]]
     kept = [s for s in studies if s["screen"].get("relevant")]
     order = list(CONDITIONS)
@@ -433,7 +492,8 @@ def main(argv=None) -> int:
              "window_start": start.isoformat(), "window_end": end.isoformat(), "screened_count": len(studies),
              "kept_count": len(kept), "failed_count": len(failed), "kept": kept,
              "set_aside": [s for s in studies if "error" not in s["screen"] and not s["screen"].get("relevant")],
-             "not_screened": failed, "trials": trials}
+             "not_screened": failed, "trials": trials, "trials_set_aside": trials_out,
+             "trials_not_screened": trials_failed}
     title = f"Post-viral research this week: {len(kept)} new {'study' if len(kept) == 1 else 'studies'}"
     subtitle = (f"Long COVID, ME/CFS, PACVS, POTS, MCAS, Lyme and Gulf War Illness: "
                 f"{span(start if first else end - dt.timedelta(days=6), end)}")
@@ -444,7 +504,8 @@ def main(argv=None) -> int:
         slim[group] = [{k: v for k, v in s.items() if k != "abstract"} for s in issue[group]]
     (OUT / f"{issue_id}.json").write_text(json.dumps(slim, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     (OUT / f"{issue_id}.md").write_text(to_markdown(title, subtitle, blocks), encoding="utf-8", newline="\n")
-    print(f"wrote weekly-post/{issue_id}.md and .json: {len(kept)} kept, {len(issue['set_aside'])} set aside, {len(failed)} not screened")
+    print(f"wrote weekly-post/{issue_id}.md and .json: {len(kept)} kept, {len(issue['set_aside'])} set aside, {len(failed)} not screened; "
+          f"trials: {len(trials)} kept, {len(trials_out)} set aside, {len(trials_failed)} not screened")
 
     if args.no_llm or args.limit:
         return 0
