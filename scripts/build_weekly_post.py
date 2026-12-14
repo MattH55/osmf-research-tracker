@@ -21,6 +21,10 @@ What it does
    on what it reports. Nothing outside the abstract is allowed into that sentence.
 3. Write: weekly-post/<id>.md (the post), <id>.json (every decision, including what was screened out
    and why) and state.json (which issues were published, which PMIDs were screened).
+   Also weekly-post/<id>-x-thread.md: a thread for X, ready to paste. Claude picks the highlights
+   and may only reword the one-sentence descriptions from step 2; the script adds the links, the
+   opening and closing posts, and drops any post that is too long or cites a paper not in the issue.
+   The script does not post to X.
 4. Publish (optional): Substack has no official API. This uses the same web endpoints the Substack
    editor uses, authenticated with a login cookie. It is unofficial and can break; when it does the
    script exits non-zero and the .md file is still there to paste.
@@ -140,6 +144,53 @@ TRIAL_SCHEMA = {
     "additionalProperties": False,
 }
 
+THREAD_SYSTEM = """You write the highlight posts of a weekly thread on X (Twitter) for a research digest on \
+post-viral and complex chronic illness, read by patients, clinicians and researchers. You are given this \
+week's studies, each with a one-sentence description that was written from its abstract, and this week's \
+clinical trial registry updates.
+
+Pick the five to eight studies most worth a reader's attention and write one post for each. Prefer studies in \
+people with larger samples or stronger designs, and cover more than one condition when the list allows it. \
+Skip studies whose description is empty.
+
+Rules for each post:
+- At most 240 characters, plain text, no hashtags, no emoji, no links (the link is added for you).
+- Every fact and number must come from that study's description. Add nothing from your own knowledge.
+- Keep the strength of the claim: observational findings are "associated with", not "causes". Say so when a \
+study is small, exploratory, a review, a case report or in animals.
+- Do not judge whether a treatment works and do not give advice.
+- Do not start posts with the same words; vary the openings.
+
+Then write one post of at most 260 characters on the trial updates: how many records were updated and two to \
+four of them by plain name with their status, using only the list given. Return an empty string when there \
+are no trial updates."""
+
+THREAD_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "posts": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"pmid": {"type": "string"}, "text": {"type": "string"}},
+            "required": ["pmid", "text"], "additionalProperties": False}},
+        "trials_post": {"type": "string"},
+    },
+    "required": ["posts", "trials_post"],
+    "additionalProperties": False,
+}
+X_LIMIT, X_LINK = 280, 23   # X counts every link as 23 characters
+
+
+def x_len(text: str) -> int:
+    """Length the way X counts it: links are 23, most emoji and CJK characters are 2."""
+    n = 0
+    for word in text.replace("\n", " \n ").split(" "):
+        if word.startswith(("http://", "https://")):
+            n += X_LINK
+        else:
+            n += sum(2 if ord(c) > 0x10FF else 1 for c in word)
+        n += 1
+    return n - 1
+
 
 def fix_text(s: Optional[str]) -> str:
     """Undo UTF-8 that was decoded as Latin-1/cp1252 somewhere upstream (e.g. 'JosÃ©')."""
@@ -198,10 +249,11 @@ class Screener:
         conditions = "\n".join(f"- {k}: {name}. {scope}." for k, (name, scope) in CONDITIONS.items())
         self.system = SYSTEM.format(conditions=conditions)
         self.trial_system = TRIAL_SYSTEM.format(conditions=conditions)
+        self.thread_system = THREAD_SYSTEM
 
-    def _call(self, system: str, schema: Dict[str, Any], content: str):
-        kwargs = dict(model=MODEL, max_tokens=4000, system=system,
-                      output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
+    def _call(self, system: str, schema: Dict[str, Any], content: str, effort: str = "low"):
+        kwargs = dict(model=MODEL, max_tokens=4000 if effort == "low" else 8000, system=system,
+                      output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
                       messages=[{"role": "user", "content": content}])
         if self.use_fallbacks:
             # If a safety classifier declines a biomedical abstract, the API re-runs it on its
@@ -213,10 +265,10 @@ class Screener:
                 self.use_fallbacks = False
         return self.client.messages.create(**kwargs)
 
-    def _ask(self, system: str, schema: Dict[str, Any], content: str) -> Dict[str, Any]:
+    def _ask(self, system: str, schema: Dict[str, Any], content: str, effort: str = "low") -> Dict[str, Any]:
         a = self.anthropic
         try:
-            resp = self._call(system, schema, content)
+            resp = self._call(system, schema, content, effort)
         except a.RateLimitError as exc:
             return {"error": f"rate limited after retries: {exc}"}
         except a.APIStatusError as exc:
@@ -232,6 +284,8 @@ class Screener:
             out = json.loads(text)
         except ValueError:
             return {"error": "response was not valid JSON"}
+        if "relevant" not in out:   # not a screening verdict (the thread call)
+            return out
         out["conditions"] = [c for c in out.get("conditions", []) if c in CONDITIONS]
         if out.get("relevant") and not out["conditions"]:
             out["relevant"] = False
@@ -255,6 +309,55 @@ class Screener:
                    f"Interventions: {agents}\nSponsor: {fix_text(trial.get('sponsor'))}\n"
                    f"Brief summary: {fix_text(record.get('brief_summary')) or '(no summary available)'}")
         return self._ask(self.trial_system, TRIAL_SCHEMA, content)
+
+    def thread(self, kept: List[Dict[str, Any]], trials: List[Dict[str, Any]]) -> Dict[str, Any]:
+        rows = [{"pmid": s["pmid"], "condition": CONDITIONS[s["screen"]["conditions"][0]][0], "title": s["title"],
+                 "study_type": s["screen"]["study_type"], "description": s["screen"]["summary"]}
+                for s in kept if s["screen"].get("summary")]
+        tr = [{"title": fix_text(t.get("title")), "status": str(t.get("status") or "").replace("_", " ").lower(),
+               "sponsor": fix_text(t.get("sponsor"))} for t in trials]
+        content = ("Studies this week:\n" + json.dumps(rows, ensure_ascii=False, indent=1) +
+                   f"\n\nTrial registry updates this week ({len(tr)}):\n" + json.dumps(tr, ensure_ascii=False, indent=1))
+        return self._ask(self.thread_system, THREAD_SCHEMA, content, effort="medium")
+
+
+def build_thread(issue: Dict[str, Any], draft: Dict[str, Any], post_url: str) -> List[str]:
+    """Final posts: fixed opening and closing, model-written highlights that pass the checks."""
+    by_pmid = {s["pmid"]: s for s in issue["kept"]}
+    n, total = issue["kept_count"], issue["screened_count"]
+    names = []
+    for key, (name, _) in CONDITIONS.items():
+        if any(s["screen"]["conditions"][0] == key for s in issue["kept"]):
+            names.append(name.replace("POTS and dysautonomia", "POTS").replace("Lyme / PTLDS", "Lyme")
+                         .replace("Other post-infectious syndromes", "other post-infectious illness"))
+    listed = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    when = span(bd.parse_date(issue["window_end"]) - dt.timedelta(days=6), bd.parse_date(issue["window_end"]))
+    posts = [f"{n} new {'study' if n == 1 else 'studies'} on {listed} this week ({when}).\n\n"
+             f"Our tracker's PubMed feeds found {total} papers. {total - n - issue['failed_count']} were set aside because "
+             "the condition was only mentioned in passing.\n\nWhat stood out:"]
+    seen = set()
+    for row in draft.get("posts", []):
+        pmid, text = bd.clean(row.get("pmid")), " ".join(str(row.get("text") or "").split())
+        if pmid not in by_pmid or pmid in seen or not text or "http" in text or "#" in text:
+            continue
+        post = f"{text}\n{by_pmid[pmid]['url']}"
+        if x_len(post) <= X_LIMIT:
+            seen.add(pmid)
+            posts.append(post)
+    trials_post = " ".join(str(draft.get("trials_post") or "").split())
+    if issue["trials"] and trials_post and "http" not in trials_post and x_len(trials_post) <= X_LIMIT:
+        posts.append(trials_post)
+    posts.append(f"All {n} {'study' if n == 1 else 'studies'}, by condition, with one-line summaries:\n{post_url}\n\n"
+                 "Summaries are written by AI from abstracts alone, so check the paper before relying on one. "
+                 "Research information, not medical advice.")
+    return posts if len(seen) >= 3 else []   # too few highlights survived: no thread this week
+
+
+def thread_markdown(issue_id: str, posts: List[str]) -> str:
+    out = [f"# X thread for {issue_id}", "", "Paste one block per post. The script does not post to X.", ""]
+    for i, post in enumerate(posts, 1):
+        out += [f"**{i}/{len(posts)}** ({x_len(post)} of {X_LIMIT} characters)", "", "```", post, "```", ""]
+    return "\n".join(out)
 
 
 # ── render ───────────────────────────────────────────────────────────────────
@@ -498,6 +601,12 @@ def main(argv=None) -> int:
     subtitle = (f"Long COVID, ME/CFS, PACVS, POTS, MCAS, Lyme and Gulf War Illness: "
                 f"{span(start if first else end - dt.timedelta(days=6), end)}")
     blocks = build_blocks(issue)
+    thread_draft: Dict[str, Any] = {}
+    if screener is not None and kept and not args.limit:
+        thread_draft = screener.thread(kept, trials)
+        if "error" in thread_draft:   # the thread is an extra: never hold up the post for it
+            print(f"X thread not written: {thread_draft['error']}", file=sys.stderr)
+            thread_draft = {}
     OUT.mkdir(exist_ok=True)
     slim = dict(issue)
     for group in ("kept", "set_aside", "not_screened"):
@@ -533,6 +642,14 @@ def main(argv=None) -> int:
                 print(f"Substack publishing failed: {exc}\nThe post is in weekly-post/{issue_id}.md", file=sys.stderr)
                 rc = 1
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8", newline="\n")
+    thread_file = OUT / f"{issue_id}-x-thread.md"
+    post_url = state["published"].get(issue_id, {}).get("post_url") or f"https://{PUBLICATION}"
+    posts = build_thread(issue, thread_draft, post_url) if thread_draft else []
+    if posts:
+        thread_file.write_text(thread_markdown(issue_id, posts), encoding="utf-8", newline="\n")
+        print(f"wrote weekly-post/{thread_file.name}: {len(posts)} posts")
+    elif thread_draft:
+        print("X thread not written: fewer than 3 highlight posts passed the checks", file=sys.stderr)
     return rc
 
 
