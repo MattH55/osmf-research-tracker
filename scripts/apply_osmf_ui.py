@@ -83,12 +83,18 @@ HEAD_START, HEAD_END = "<!-- OSMF_UI_HEAD_START -->", "<!-- OSMF_UI_HEAD_END -->
 HDR_START, HDR_END = "<!-- OSMF_UI_HEADER_START -->", "<!-- OSMF_UI_HEADER_END -->"
 FTR_START, FTR_END = "<!-- OSMF_UI_FOOTER_START -->", "<!-- OSMF_UI_FOOTER_END -->"
 
+# The shared OSMF chat box ("Ask OSMF"): one script, served by the answering service, the same
+# line on every OSMF site with its own data-site. It adds nothing to a page until it is opened.
+# To switch it off without touching the pages, see the osmf-site-chat repository (DISABLED_SITES).
+CHAT_LINE = '<script src="https://chat.opensourcemed.info/chat.js" data-site="tracker" defer></script>'
+
 HEAD_BLOCK = f"""{HEAD_START}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,50;1,9..144,400..600,50&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/css/osmf-ui.css?v=20261212">
 <link rel="stylesheet" href="/css/osmf-footer.css?v=20261212">
 <script defer src="/js/osmf-search.js?v=20261123"></script>
+{CHAT_LINE}
 {HEAD_END}"""
 
 HEAD_BLOCK_LITE = f"""{HEAD_START}
@@ -96,6 +102,7 @@ HEAD_BLOCK_LITE = f"""{HEAD_START}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/css/osmf-header.css?v=20261123b">
 <script defer src="/js/osmf-search.js?v=20261123"></script>
+{CHAT_LINE}
 {HEAD_END}"""
 
 
