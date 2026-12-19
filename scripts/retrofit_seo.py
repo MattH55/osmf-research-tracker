@@ -49,7 +49,7 @@ OSMF_NETWORK_HTML = '''<!-- OSMF Network Component -->
         <span>The OSMF hub — advancing open-source biomedical research infrastructure, tools, and evidence synthesis.</span>
       </div>
       <div class="osmf-network-site">
-        <a href="https://spikeprotein.site" target="_blank" rel="noopener"><strong>SpikeProtein.site</strong></a>
+        <a href="https://vaccinedatanavigator.org/antigens/spike/" target="_blank" rel="noopener"><strong>Spike protein hub</strong></a>
         <span>Database and research resource on SARS-CoV-2 spike protein biology, persistence, and clinical implications.</span>
       </div>
       <div class="osmf-network-site">
@@ -75,7 +75,7 @@ SHARED_FOOTER_HTML = '''<footer class="osmf-network-footer">
     <div class="footer-links">
       <a href="https://opensourcemed.info">Open Source Medicine Foundation</a>
       <a href="https://research.opensourcemed.info/">Research Platform</a>
-      <a href="https://spikeprotein.site">SpikeProtein.site</a>
+      <a href="https://vaccinedatanavigator.org/antigens/spike/">Spike protein hub</a>
       <a href="https://vaccinedatanavigator.org">Vaccine Data Navigator</a>
       <a href="https://vitalscan4pacvs.org">VitalScan4PACVS</a>
       <a href="https://pacvssummit.org">PACVS Research Summit</a>
