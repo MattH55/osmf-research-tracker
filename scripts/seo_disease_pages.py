@@ -129,6 +129,11 @@ def load_note_map() -> dict[str, tuple[str, str]] | None:
         if m and t:
             question = html.unescape(t.group(1)).split(" | ")[0].strip()
             out.setdefault(m.group(1), (f"{MAIN_SITE}/research-notes/{note.name}", question))
+    # A note built from a duplicate page (its candidate cards live there) also answers the canonical twin.
+    for dup, canon in CANONICAL_TWINS.items():
+        d, c = dup.removesuffix(".html"), canon.removesuffix(".html")
+        if d in out and c not in out:
+            out[c] = out[d]
     return out
 
 
