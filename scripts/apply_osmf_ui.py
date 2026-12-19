@@ -25,6 +25,12 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "network"))
+import osmf_network  # noqa: E402  "Related across OSMF" map, shared with the other OSMF sites
+
+NETWORK = osmf_network.load_network()
+RELATED = osmf_network.load_related()
+OPENPV_SLUGS: set[str] = set()      # filled in main(); empty means no drug links
 PUBLIC_DIRS = ("biomarkers", "compare", "trials", "pairs", "digest", "reports", "tools", "embed",
                "chronic-disease-interventions", "disease-intelligence", "ntd", "pais-cohorts", "agents", "feeds",
                "nondrug", "evidence-gaps", "supplement-safety", "briefs", "access")
@@ -91,7 +97,7 @@ CHAT_LINE = '<script src="https://chat.opensourcemed.info/chat.js" data-site="tr
 HEAD_BLOCK = f"""{HEAD_START}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,50;1,9..144,400..600,50&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/css/osmf-ui.css?v=20261212">
+<link rel="stylesheet" href="/css/osmf-ui.css?v=20261219">
 <link rel="stylesheet" href="/css/osmf-footer.css?v=20261212">
 <script defer src="/js/osmf-search.js?v=20261123"></script>
 {CHAT_LINE}
@@ -180,6 +186,7 @@ FOOTER = f"""{FTR_START}
         <li><a href="https://open-pv.org/">OpenPV</a></li>
         <li><a href="https://exposomenavigator.org/">Exposome Navigator</a></li>
         <li><a href="https://research.opensourcemed.info/" aria-current="true">Research Tracker</a></li>
+        <li><a href="https://physiologicalfitnesslandscape.com/">Physiological Fitness Landscape</a></li>
         <li><span class="osmf-footer__soon">Persistome <small>in development</small></span></li>
         <li><a href="https://pacvsresearchsummit.com/">PACVS Research Summit</a></li>
       </ul>
@@ -354,6 +361,13 @@ def process(page: Path, check: bool) -> bool:
         insert_at = m.start() if m else len(head)
         markup = head[:insert_at] + "\n" + FOOTER + head[insert_at:] + "</body>" + tail
 
+    # 5. "Related across OSMF" box from network/related-links.csv (+ OpenPV drug join on agent pages)
+    url = osmf_network.page_url_for(ROOT, page, osmf_network.TRACKER)
+    name = osmf_network.h1_text(markup) if rel.startswith("agents/") else None
+    box = osmf_network.related_html(osmf_network.related_for(url, RELATED, OPENPV_SLUGS, name), NETWORK)
+    anchor = FTR_START if FTR_START in markup else ("</main>" if "</main>" in markup else "</body>")
+    markup = osmf_network.replace_or_insert(markup, osmf_network.RELATED_START, osmf_network.RELATED_END, box, anchor)
+
     if markup != original:
         if not check:
             page.write_text(markup, encoding="utf-8")
@@ -367,6 +381,8 @@ def main() -> int:
     ap.add_argument("--only", nargs="*")
     args = ap.parse_args()
     write_header_css()
+    global OPENPV_SLUGS
+    OPENPV_SLUGS = osmf_network.openpv_slugs(fetch=not args.check)
     pages = public_pages()
     if args.only:
         wanted = set(args.only)
