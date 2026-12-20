@@ -8,7 +8,7 @@ Flags, per page:
   comparator_arm        usual care, waiting list or a placebo filler
   test_or_measurement   a test, sample or measurement done in a trial
   near_duplicate        slug, name or content-word similarity above 0.85
-  zero_linked_studies   no linked trials and no study references
+  zero_linked_studies   no published study reference (trials alone do not count)
   no_data_record        the page has no entry in data/therapeutic_agents.json
 
 Writes data/agent-audit.csv: slug, issue, suggested_action (keep / merge into X /
@@ -209,8 +209,11 @@ def audit() -> list[dict]:
             row(p, issue, "noindex", detail)
         if p["rec"] is None:
             row(p, "no_data_record", "noindex", "slug is in data/vocab/agent-slugs.json but the agent is no longer in data/therapeutic_agents.json, so the page is not regenerated" if p["name"] != p["slug"] else "no entry in data/vocab/agent-slugs.json or data/therapeutic_agents.json")
-        elif p["trials"] == 0 and p["studies"] == 0:
-            row(p, "zero_linked_studies", "noindex", "no linked trials and no study references")
+        if p["studies"] == 0:
+            # Owner decision 2026-12-20: a page linking only to registered trials,
+            # with no published study reference, counts as having no linked studies.
+            row(p, "zero_linked_studies", "noindex",
+                f"no published study references in data; {p['trials']} linked trial(s)")
 
     clusters, notes = duplicate_clusters(pages)
     for members in clusters.values():
@@ -292,10 +295,15 @@ def apply_approved() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--apply", action="store_true", help="apply the approved rows in data/agent-audit.csv")
+    ap.add_argument("--approve-issue", metavar="ISSUE", action="append", default=[],
+                    help="mark every row of ISSUE approved (record an owner's decision on a whole category)")
     args = ap.parse_args()
     if args.apply:
         return apply_approved()
     rows = merge_previous(audit())
+    for r in rows:
+        if r["issue"] in args.approve_issue and not r["approved"]:
+            r["approved"] = "yes"
     with OUT.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
@@ -307,8 +315,6 @@ def main() -> int:
     print(f"Audited {len(list(AGENTS_DIR.glob('*/index.html')))} agent pages; {len(rows)} row(s) for {slugs} page(s) in {OUT.relative_to(ROOT)}")
     for k in sorted(counts):
         print(f"  {k}: {counts[k]}")
-    trial_only = sum(1 for p in load_pages() if p["trials"] and not p["studies"])
-    print(f"  (not flagged: {trial_only} page(s) link trials but no study references)")
     return 0
 
 
