@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import html
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -29,6 +30,28 @@ PUBLIC_DIRS = (
 )
 EXCLUDED_DIRS = {"hospital-ranking", "med-freedom-map", "data", "config", "files"}
 EXCLUDED_NAMES = {"agents-local.html", "clinical_trials-local.html"}
+
+# The sitemap is built from every HTML page in the repo, not from PUBLIC_DIRS, so a new
+# section can't be left out again (agents/ was, until 2026-12-19). Only folders that are
+# not site pages are skipped: code, pipeline templates, build inputs and unpublished tools.
+# hospital-ranking/ is removed before the Pages deploy (see deploy-pages.yml).
+# Add a folder here only if its pages are not meant to be found in search; the check
+# script (scripts/check_sitemap.py) reads this same list.
+NON_SITE_DIRS = EXCLUDED_DIRS | {
+    ".git", ".github", "node_modules", "__pycache__", "scripts", "tests",
+    "biomarker_pipeline", "disease_pipeline", "genetics_pipeline", "ntd-pipeline",
+}
+
+
+def all_site_pages() -> list[Path]:
+    """Every HTML page the site serves, for the sitemap (metadata patching keeps to PUBLIC_DIRS)."""
+    pages = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in NON_SITE_DIRS and not d.startswith(".")]
+        for name in filenames:
+            if name.endswith(".html") and name not in EXCLUDED_NAMES:
+                pages.append(Path(dirpath) / name)
+    return sorted(pages)
 
 
 def public_pages() -> list[Path]:
@@ -270,7 +293,12 @@ def patch_page(page: Path, check: bool) -> tuple[bool, bool]:
 # down the rest of the host. Pages stay published and crawlable via links; they
 # are only left out of sitemap.xml. Release them in batches by adding path
 # prefixes (e.g. "pairs/long-covid/") to config/sitemap-release.txt.
-SITEMAP_HELD_PREFIXES = ("pairs/",)
+SITEMAP_HELD_PREFIXES = (
+    "pairs/",
+    # Held 2026-12-19 pending the owner's decision (found when the sitemap began crawling every folder):
+    "maps/", "states/", "corrections/",  # ~750 templated Medical Freedom Maps pages
+    "pacvs-vitalscan/",  # an older VitalScan-branded copy of root tracker pages (duplicate content)
+)
 SITEMAP_ALWAYS_INCLUDE = {"pairs/index.html"}
 SITEMAP_RELEASE_FILE = ROOT / "config" / "sitemap-release.txt"
 
@@ -386,6 +414,8 @@ def build_sitemap(pages: list[Path], redirects: set[Path], check: bool) -> bool:
             markup = page.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
             continue
+        if is_redirect(markup):
+            continue
         if is_noindex(markup):
             noindex_count += 1
             continue
@@ -412,39 +442,70 @@ def build_sitemap(pages: list[Path], redirects: set[Path], check: bool) -> bool:
         rel = page.relative_to(ROOT).as_posix()
         if rel == "index.html":
             return 1.0
-        if rel.endswith("index.html"):
-            return 0.9
-        if not any(rel.startswith(d + "/") for d in PUBLIC_DIRS):
+        if rel.endswith("/index.html") and rel.count("/") == 1:
+            return 0.9  # section index pages (agents/<slug>/index.html etc. are detail pages)
+        if "/" not in rel:
             return 0.8  # top-level condition pages
         return 0.6  # generated detail pages
 
     def changefreq_for(page: Path) -> str:
         rel = page.relative_to(ROOT).as_posix()
-        if any(rel.endswith(x) for x in [".html", "index.html"]) and not any(
-            rel.startswith(d + "/") for d in PUBLIC_DIRS
-        ):
-            return "daily"
-        return "weekly"
+        return "daily" if "/" not in rel else "weekly"
 
-    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    # One child sitemap per top-level section (sitemap-agents.xml, sitemap-biomarkers.xml, ...);
+    # pages in the site root go in sitemap-pages.xml and small sections share sitemap-other.xml.
+    # sitemap.xml is the index that robots.txt and Search Console point at.
+    groups: dict[str, list[Path]] = {}
     for page in urls:
-        lines.extend([
-            "  <url>",
-            f"    <loc>{html.escape(locs[page], quote=False)}</loc>",
-            f"    <lastmod>{new_ledger[page.relative_to(ROOT).as_posix()]['lastmod']}</lastmod>",
-            f"    <changefreq>{changefreq_for(page)}</changefreq>",
-            f"    <priority>{priority_for(page):.1f}</priority>",
-            "  </url>",
-        ])
-    lines.append("</urlset>")
-    output = "\n".join(lines) + "\n"
-    target = ROOT / "sitemap.xml"
-    changed = not target.exists() or target.read_text(encoding="utf-8") != output
+        groups.setdefault(sitemap_section(page), []).append(page)
+    for name in [n for n, members in groups.items() if len(members) < SMALL_SECTION and n != "pages"]:
+        groups.setdefault("other", []).extend(groups.pop(name))
+
+    outputs: dict[str, str] = {}
+    index_lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+                   '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for name in sorted(groups):
+        members = sorted(groups[name], key=lambda p: locs[p])
+        lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        for page in members:
+            lines.extend([
+                "  <url>",
+                f"    <loc>{html.escape(locs[page], quote=False)}</loc>",
+                f"    <lastmod>{new_ledger[page.relative_to(ROOT).as_posix()]['lastmod']}</lastmod>",
+                f"    <changefreq>{changefreq_for(page)}</changefreq>",
+                f"    <priority>{priority_for(page):.1f}</priority>",
+                "  </url>",
+            ])
+        lines.append("</urlset>")
+        filename = f"sitemap-{name}.xml"
+        outputs[filename] = "\n".join(lines) + "\n"
+        newest = max(new_ledger[p.relative_to(ROOT).as_posix()]["lastmod"] for p in members)
+        index_lines.extend(["  <sitemap>", f"    <loc>{ORIGIN}/{filename}</loc>", f"    <lastmod>{newest}</lastmod>", "  </sitemap>"])
+    index_lines.append("</sitemapindex>")
+    outputs["sitemap.xml"] = "\n".join(index_lines) + "\n"
+    print(f"  sitemap: {len(urls)} URL(s) in {len(groups)} child sitemap(s): "
+          + ", ".join(f"{n} {len(groups[n])}" for n in sorted(groups)))
+
+    stale = [p for p in ROOT.glob("sitemap-*.xml") if p.name not in outputs]
+    changed = bool(stale) or any(
+        not (ROOT / name).exists() or (ROOT / name).read_text(encoding="utf-8") != text for name, text in outputs.items())
     if not check:
-        if changed:
-            target.write_text(output, encoding="utf-8")
+        for name, text in outputs.items():
+            target = ROOT / name
+            if not target.exists() or target.read_text(encoding="utf-8") != text:
+                target.write_text(text, encoding="utf-8")
+        for path in stale:
+            path.unlink()
         save_lastmod_ledger(new_ledger)
     return changed
+
+
+SMALL_SECTION = 25  # sections with fewer URLs than this share sitemap-other.xml
+
+
+def sitemap_section(page: Path) -> str:
+    rel = page.relative_to(ROOT).as_posix()
+    return rel.split("/", 1)[0] if "/" in rel else "pages"
 
 
 def main() -> int:
@@ -460,7 +521,7 @@ def main() -> int:
             redirects.add(page)
         if needs_update:
             changed.append(page.relative_to(ROOT).as_posix())
-    sitemap_changed = build_sitemap(pages, redirects, args.check)
+    sitemap_changed = build_sitemap(all_site_pages(), redirects, args.check)
     print(f"SEO checked: {len(pages)} public pages; {len(changed)} metadata updates; sitemap {'updated' if sitemap_changed else 'current'}.")
     if args.check and (changed or sitemap_changed):
         for item in changed:
