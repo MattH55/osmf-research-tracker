@@ -90,8 +90,9 @@ PAIRS = [("bpc-157", "tb-500"), ("cjc-1295", "ipamorelin"), ("sermorelin", "tesa
          ("ipamorelin", "tesamorelin"), ("selank", "semax"), ("afamelanotide", "melanotan-ii"), ("cjc-1295", "sermorelin"),
          ("cjc-1295", "tesamorelin"), ("aod-9604", "tesamorelin"), ("aod-9604", "retatrutide")]
 PAIR_NAMES: dict[str, str] = {}  # slug -> display name, filled in render_all()
-# Words generated copy (titles, metas, headings, FAQs, comparison text) must not contain. Record prose that
-# contains one is cut at the sentence before it (clean_prefix), never reworded.
+# Words generated copy (titles, metas, headings, FAQs, comparison text) must not contain. A record field that
+# contains one is left out of that copy whole (whole()), with a pointer to the page section that shows it;
+# it is never shortened, so a dropped caveat cannot make an answer read more favourably than the record.
 BANNED_COPY = re.compile(r"\b(?:dos(?:e|es|ed|age|ing)|protocols?|reconstitut\w*|vendors?|buy\w*|for sale|stack\w*)\b", re.I)
 # Meta descriptions: places a too-long first sentence may be cut (before a trailing modifier), and words
 # that, if they fall in the dropped part, forbid the cut because the shortened sentence would overstate.
@@ -111,14 +112,10 @@ def fit_title(*stems: str) -> str:
     return min(stems, key=len)
 
 
-def clean_prefix(text: str) -> str:
-    """Leading sentences of record prose up to (not including) the first that holds a banned word."""
-    out = []
-    for sent in re.split(r"(?<=[.;!?])\s+", (text or "").strip()):
-        if BANNED_COPY.search(sent):
-            break
-        out.append(sent)
-    return " ".join(out).strip()
+def whole(text: str) -> str:
+    """The record field as written, or "" when it holds a banned word."""
+    text = (text or "").strip()
+    return "" if BANNED_COPY.search(text) else text
 
 
 def sentence(text: str) -> str:
@@ -240,7 +237,7 @@ def compound_meta(rec: dict) -> str:
     """{Name}: {first sentence of what_it_is}. Best evidence tier. US status. Safety grade. Record fields only, <=160."""
     name = search_name(rec)
     tail = f" Best evidence tier {best_tier(rec)}. US status: {us_labels(rec)}. Safety grade {rec['safety']['grade']}."
-    first = clean_prefix(re.split(r"(?<=[.!?])\s+", rec["what_it_is"].strip())[0])
+    first = whole(re.split(r"(?<=[.!?])\s+", rec["what_it_is"].strip())[0])
     if first and first.split()[0] in ("A", "An", "The"):
         first = first[0].lower() + first[1:]
     cands = []
@@ -263,12 +260,15 @@ def compound_meta(rec: dict) -> str:
     return f"{name}:{tail}"
 
 
+REG_POINTER = "The full regulatory detail, with its quoted source, is in the Regulatory status section of this page."
+
+
 def faq_items(rec: dict) -> list[tuple[str, str]]:
     """Question/answer pairs assembled only from record fields; a question whose source is empty is skipped."""
     nm = search_name(rec)
     n = rec["names"]
     qa: list[tuple[str, str]] = []
-    what = clean_prefix(rec["what_it_is"])
+    what = whole(rec["what_it_is"])
     if what:
         qa.append((f"What is {nm}?", what))
     disp = display_name(rec).lower()
@@ -285,11 +285,13 @@ def faq_items(rec: dict) -> list[tuple[str, str]]:
     if parts:
         qa.append((f"What other names does {nm} have?", " ".join(parts)))
     by_j = reg_by_j(rec)
+    held: set[str] = set()
     us = []
     for r in by_j.get("US", []):
         s = f"US status: {REG_STATUS[r['status']]}."
-        d = clean_prefix(r["detail"])
+        d = whole(r["detail"])
         if d: s += " " + sentence(d)
+        else: held.add("reg")
         q = r.get("quote") or ""
         if q and not BANNED_COPY.search(q):
             s += f" Quoted from the source: “{q.strip()}”"
@@ -297,25 +299,34 @@ def faq_items(rec: dict) -> list[tuple[str, str]]:
         s += f" Source: {src.strip()}, retrieved {r['retrieved']}."
         us.append(s)
     if us:
+        if "reg" in held:
+            us.append(REG_POINTER)
         qa.append((f"Is {nm} approved by the FDA?", " ".join(us)))
+    held.discard("reg")
     out = []
     for j in [j for j in JURIS if j != "US"]:
         rs = by_j.get(j, [])
         if not rs:
             out.append(f"{JURIS[j]}: Not verified.")
         for r in rs:
-            d = clean_prefix(r["detail"])
+            d = whole(r["detail"])
+            if not d: held.add("reg")
             out.append(f"{JURIS[j]}: {REG_STATUS[r['status']]}." + (" " + sentence(d) if d else ""))
+    if "reg" in held:
+        out.append(REG_POINTER)
     qa.append((f"What is the regulatory status of {nm} outside the US?", " ".join(out)))
     ev = []
     for e in sorted(rec["evidence"], key=lambda e: TIERS.index(e["tier"])):
         if BANNED_COPY.search(e["indication"]):
             continue
         s = f"{sentence(e['indication'])} Tier {e['tier']} ({TIER_LABEL[e['tier']]})."
-        summ = clean_prefix(e["summary"])
+        summ = whole(e["summary"])
         if summ: s += " " + sentence(summ)
+        else: held.add("ev")
         ev.append(s)
     if ev:
+        if "ev" in held:
+            ev.append("The full summary for each use is in the What the human evidence shows section of this page.")
         qa.append((f"What does the human evidence show for {nm}?", " ".join(ev)))
     sf = rec["safety"]
     s = f"Safety grade {sf['grade']}: {SAFETY[sf['grade']]}."
@@ -327,8 +338,8 @@ def faq_items(rec: dict) -> list[tuple[str, str]]:
         if BANNED_COPY.search(sg["signal"]):
             skipped = True
             continue
-        evd = clean_prefix(sg.get("evidence") or "")
-        if sg.get("evidence") and evd != (sg.get("evidence") or "").strip():
+        evd = whole(sg.get("evidence") or "")
+        if sg.get("evidence") and not evd:
             skipped = True
         sigs.append(sentence(sg["signal"]) + (" " + sentence(evd) if evd else ""))
     if sigs:
@@ -341,8 +352,9 @@ def faq_items(rec: dict) -> list[tuple[str, str]]:
     sp = rec.get("sport")
     if sp:
         s = f"WADA status: {WADA[sp['wada_status']]}" + (f", class {sp['wada_class']}" if sp.get("wada_class") else "") + "."
-        d = clean_prefix(sp.get("detail") or "")
+        d = whole(sp.get("detail") or "")
         if d: s += " " + sentence(d)
+        elif sp.get("detail"): s += " " + REG_POINTER
         qa.append((f"Is {nm} prohibited in sport?", s))
     unk = [sentence(u) for u in rec["unknowns"] if not BANNED_COPY.search(u)]
     if unk:
@@ -712,8 +724,8 @@ def regulatory_page(recs: list[dict]) -> str:
     url = SITE + "regulatory-status.html"
     return page(title=fit_title("Peptide regulatory status: FDA and 6 other jurisdictions"),
                 desc=(f"Approval and compounding status of {N} peptides in the US, EU, UK, Canada, Australia, Japan and China, "
-                      "each verified entry linked to its primary source."),
-                path="regulatory-status.html", body=body, active="idx",
+                      "as recorded from dated primary regulator sources."),
+                path="regulatory-status.html", body=body, active="idx", reviewed=min(str(r["last_reviewed"]) for r in recs),
                 jsonld=[dataset_ld(url), crumbs(("Regulatory status by jurisdiction", url))])
 
 
@@ -770,7 +782,7 @@ def compare_page(a: dict, b: dict) -> str:
     A, B = display_name(a), display_name(b)
     ca, cb = compare_cells(a), compare_cells(b)
     rows = "".join(f'<tr><th scope="row">{k}</th><td>{ca[k]}</td><td>{cb[k]}</td></tr>' for k in ca)
-    whats = "".join(f'<h2>What the {esc(display_name(r))} record says it is</h2><p>{esc(clean_prefix(r["what_it_is"]))}</p>'
+    whats = "".join(f'<h2>What the {esc(display_name(r))} record says it is</h2><p>{esc(whole(r["what_it_is"]))}</p>'
                     f'<p><a href="../compounds/{r["slug"]}.html">Full {esc(display_name(r))} record</a>: regulatory quotes, evidence by use, citations.</p>'
                     for r in (a, b))
     body = f"""<p class="kicker"><a href="../index.html">&larr; All compounds</a> &middot; <a href="index.html">All comparisons</a></p>
@@ -795,7 +807,8 @@ def compare_page(a: dict, b: dict) -> str:
               {"@type": "ListItem", "position": i, "item": {"@type": "Drug", "name": display_name(r), "url": SITE + f"compounds/{r['slug']}.html",
                "alternateName": [x for x in all_names(r) if x.lower() != display_name(r).lower()] or None}}
               for i, r in enumerate((a, b), 1)]}]
-    return page(title=compare_titles(A, B), desc=desc, path=path, body=body, active="idx", jsonld=ld)
+    return page(title=compare_titles(A, B), desc=desc, path=path, body=body, active="idx", jsonld=ld,
+                reviewed=min(str(a["last_reviewed"]), str(b["last_reviewed"])))
 
 
 def compare_index(pairs: list[tuple[dict, dict]]) -> str:
@@ -817,7 +830,7 @@ def compare_index(pairs: list[tuple[dict, dict]]) -> str:
               {"@type": "ListItem", "position": i, "name": f"{display_name(a)} vs {display_name(b)}",
                "url": SITE + f"compare/{pair_slug(a['slug'], b['slug'])}.html"} for i, (a, b) in enumerate(pairs, 1)]}]
     return page(title=fit_title("Peptide comparisons: side-by-side PeptideOS records"), desc=desc, path="compare/index.html",
-                body=body, active="idx", jsonld=ld)
+                body=body, active="idx", jsonld=ld, reviewed=min(str(r["last_reviewed"]) for pr in pairs for r in pr))
 
 
 # ── static pages ─────────────────────────────────────────────────────────
