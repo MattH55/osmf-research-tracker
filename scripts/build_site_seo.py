@@ -295,8 +295,11 @@ def patch_page(page: Path, check: bool) -> tuple[bool, bool]:
 # prefixes (e.g. "pairs/long-covid/") to config/sitemap-release.txt.
 SITEMAP_HELD_PREFIXES = (
     "pairs/",
-    # Held 2026-12-19 pending the owner's decision (found when the sitemap began crawling every folder):
-    "maps/", "states/", "corrections/",  # ~750 templated Medical Freedom Maps pages
+    # maps/ released 2026-12-21 (owner's SEO spec, P0-2): every map page now has an absolute
+    # self-canonical, so it is listed in directory form (/maps/<layer>/<state>/). /maps/compare/
+    # and where-compact-effective-date/ are noindex and drop out on their own.
+    # states/ copies canonicalise to /maps/states/<slug>/ and stay out; corrections/ awaits the owner.
+    "states/", "corrections/",
     "pacvs-vitalscan/",  # an older VitalScan-branded copy of root tracker pages (duplicate content)
 )
 SITEMAP_ALWAYS_INCLUDE = {"pairs/index.html"}

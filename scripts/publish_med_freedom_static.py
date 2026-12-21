@@ -9,12 +9,19 @@ Outputs:
   maps/, states/, compare/, corrections/  (copied from med-freedom-map/frontend)
 
 Usage (from repo root):
-  python scripts/publish_med_freedom_static.py
+  python scripts/publish_med_freedom_static.py              # everything
+  python scripts/publish_med_freedom_static.py --maps-only  # just the maps copy
+
+The copy merges and never deletes: a page the generator stops writing stays
+published until it is removed by hand. Rerun scripts/build_site_seo.py after a
+maps publish so the sitemap follows.
 """
 from __future__ import annotations
 
+import argparse
 import html
 import json
+import re
 import shutil
 import sqlite3
 import sys
@@ -474,49 +481,41 @@ def copy_maps_to_site_root() -> None:
             print(f"Skip missing {src}")
 
 
-def patch_map_canonicals() -> None:
-    """Add research.opensourcemed.info brand link on maps hub if missing."""
-    hub = ROOT / "maps" / "index.html"
-    if not hub.exists():
-        return
-    text = hub.read_text(encoding="utf-8")
-    if 'rel="canonical"' not in text:
-        text = text.replace(
-            '<meta name="robots" content="index,follow">',
-            '<meta name="robots" content="index,follow">\n'
-            '<link rel="canonical" href="https://research.opensourcemed.info/maps/">\n'
-            '<meta property="og:url" content="https://research.opensourcemed.info/maps/">\n'
-            '<meta property="og:title" content="Medical Freedom Maps — Healthcare Access Laws by State">',
-            1,
-        )
-    # Point home breadcrumb to research tracker
-    text = text.replace(
-        '<div class="bc"><a href="/">Home</a> &raquo; Maps</div>',
-        '<div class="bc"><a href="/">Research Tracker</a> &raquo; '
-        '<a href="/maps/">Medical Freedom Maps</a> &raquo; Layers</div>',
-    )
-    # Related tools strip
-    if "medical-freedom-map.html" not in text:
-        text = text.replace(
-            '<section class="hero"><h2>Healthcare Access Laws by State</h2>',
-            '<section class="hero"><h2>Healthcare Access Laws by State</h2>'
-            '<p style="margin-top:.75rem;font-size:.9rem">'
-            '<a href="/medical-freedom-map.html">Procedure Access Map</a> · '
-            '<a href="/disease-intelligence/right-to-try.html">Right-to-Try Disease Compendium</a> · '
-            '<a href="/disease-intelligence/gene-therapy-mapper.html">Gene Therapy Mapper</a></p>',
-            1,
-        )
-    hub.write_text(text, encoding="utf-8")
-    print(f"Patched {hub}")
+STATES_CANONICAL_RE = re.compile(r'<link rel="canonical" href="([^"]+)">')
+
+
+def check_states_canonicals() -> None:
+    """/states/<slug>/ is a copy of /maps/states/<slug>/ (GitHub Pages cannot redirect).
+
+    The generator gives every state hub the absolute canonical
+    https://research.opensourcemed.info/maps/states/<slug>/, so the /states/ copies
+    point search engines at /maps/states/ and stay out of the sitemap. Fail loudly
+    if a copy ever lacks that canonical. (The related-tools strip and breadcrumb this
+    step used to patch into /maps/index.html are now written by the generator.)"""
+    bad = []
+    for page in sorted((ROOT / "states").glob("*/index.html")):
+        want = f"https://research.opensourcemed.info/maps/states/{page.parent.name}/"
+        found = STATES_CANONICAL_RE.findall(page.read_text(encoding="utf-8"))
+        if found != [want]:
+            bad.append(f"{page.relative_to(ROOT).as_posix()}: {found}")
+    if bad:
+        raise SystemExit("states/ pages without the /maps/states/ canonical:\n  " + "\n  ".join(bad))
+    print(f"Checked /states/: every copy canonicalises to /maps/states/<slug>/")
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--maps-only", action="store_true",
+                    help="only copy the generated maps to /maps/, /states/ and /corrections/ "
+                         "(skips the JSON exports and the gene therapy mapper page)")
+    args = ap.parse_args()
     print("Publishing Medical Freedom static site assets…")
-    export_access_json()
-    gt = export_gene_therapies()
-    build_gene_therapy_html(gt)
+    if not args.maps_only:
+        export_access_json()
+        gt = export_gene_therapies()
+        build_gene_therapy_html(gt)
     copy_maps_to_site_root()
-    patch_map_canonicals()
+    check_states_canonicals()
     print("Done.")
 
 
