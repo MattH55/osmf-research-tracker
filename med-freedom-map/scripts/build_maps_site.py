@@ -128,7 +128,8 @@ DIM_PHRASES = {
     "imaging_regulated": {"phrase": "Regulate Imaging Services Under CON", "value_labels": {"true": "regulate imaging", "false": "do not regulate imaging"}},
     "asc_regulated": {"phrase": "Regulate Ambulatory Surgery Centers Under CON", "value_labels": {"true": "regulate ASCs", "false": "do not regulate ASCs"}},
     "rtt_enacted": {"phrase": "Have Enacted State Right to Try Laws", "value_labels": {"true": "have state RTT laws", "false": "do not have state RTT laws"}},
-    "rtt_year": {"phrase": "Enacted Right to Try Laws Before Federal Law"},
+    # 0 is the cells' convention for "no state RTT law" (every 0 has rtt_enacted false); never show it as a year
+    "rtt_year": {"phrase": "Year State Right to Try Law Was Enacted", "value_labels": {"0": "No year recorded"}},
     "individualized_rtt": {"phrase": "Have Individualized Investigational Treatment Laws", "value_labels": {"true": "individualized treatment law", "false": "no individualized treatment law"}},
     "manufacturer_liability_shield": {"phrase": "Provide Manufacturer Liability Protection Under RTT", "value_labels": {"true": "provide liability shield", "false": "do not provide liability shield"}},
     "insurer_coverage_required": {"phrase": "Require Insurer Coverage of Investigational Treatments", "value_labels": {"true": "require coverage", "false": "do not require coverage"}},
@@ -1364,7 +1365,8 @@ def build_methodology_page():
     ls = {k.split(":")[1]: v for k, v in ac.items() if k.startswith("legal_status:")}
     title = "How the Medical Freedom Maps are verified"
     desc = "Every value on the Medical Freedom Maps was checked against a specific source with a quoted passage. Values no source supports are shown as Not verified."
-    html = html_head(title, desc, canonical="/maps/methodology.html")
+    bc = [{"name": "Home", "url": "/"}, {"name": "Maps", "url": "/maps/"}, {"name": title}]
+    html = html_head(title, desc, canonical="/maps/methodology.html", breadcrumbs=bc)
     html += site_header()
     html += '<main class="wrap" style="max-width:860px">'
     html += f'<h1>{title}</h1>'
@@ -1426,7 +1428,8 @@ def build_corrections_page():
     title = "Corrections Log | Medical Freedom Maps"
     desc = "Public log of corrections submitted and resolved for Medical Freedom Maps."
 
-    html = html_head(title, desc, canonical="/corrections/")
+    bc = [{"name": "Home", "url": "/"}, {"name": "Maps", "url": "/maps/"}, {"name": "Corrections log"}]
+    html = html_head(title, desc, canonical="/corrections/", breadcrumbs=bc)
     html += HTML_HEAD_CLOSE
     html += site_header(compare=False)
     html += '<section class="hero"><h1>Corrections Log</h1><p>Every correction submitted and resolved. Transparent corrections history is a credibility asset.</p></section>'
