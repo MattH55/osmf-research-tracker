@@ -77,7 +77,9 @@ SCHEMA_STATUS = {
     "ENROLLING_BY_INVITATION": "EnrollingByInvitation",
     "ACTIVE_NOT_RECRUITING": "ActiveNotRecruiting", "COMPLETED": "Completed",
     "TERMINATED": "Terminated", "WITHDRAWN": "Withdrawn",
-    "SUSPENDED": "Suspended", "UNKNOWN": "ResultsNotAvailable",
+    # schema.org has no "unknown" study status; ResultsNotAvailable describes
+    # results, not recruitment, so say what the registry says in plain text.
+    "SUSPENDED": "Suspended", "UNKNOWN": "Unknown status",
 }
 
 PHASE_LABEL = {
@@ -101,20 +103,56 @@ CONDITIONS = {
         "name": "Long COVID",
         "long_name": "Long COVID / post-acute sequelae of SARS-CoV-2 (PASC)",
         "hub": "/long-covid.html",
+        # PAIS cohort page for the same condition (linked only if the file exists)
+        "cohorts": ("/pais-cohorts/disease/sars-cov-2.html", "Cohorts studying Long COVID"),
     },
     "me-cfs": {
         "key": "ME/CFS",
         "name": "ME/CFS",
+        "h1_name": "ME/CFS (chronic fatigue syndrome)",
         "long_name": "myalgic encephalomyelitis / chronic fatigue syndrome (ME/CFS)",
         "hub": "/me-cfs.html",
+        "cohorts": ("/pais-cohorts/disease/unknown-trigger.html", "Cohorts studying ME/CFS"),
     },
     "post-viral-overlap": {
         "key": "Unspecified / Overlap",
         "name": "post-viral overlap",
         "long_name": "overlapping or unspecified post-viral conditions (post-COVID fatigue, dysautonomia, POTS, post-viral syndromes not labelled as Long COVID or ME/CFS)",
         "hub": "/post-viral-illness.html",
+        # POTS wording in the title/H1 is used only when open trials in this
+        # group actually list POTS in their registered conditions (see
+        # overlap_headings()).
+        "pots_wording": True,
     },
 }
+
+# Registered-condition terms that justify naming POTS / dysautonomia in headings.
+POTS_RE = re.compile(r"\bPOTS\b|postural (?:orthostatic )?tachycardia", re.I)
+DYSAUTONOMIA_RE = re.compile(r"dysautonomia", re.I)
+
+
+def cohort_link(slug):
+    """(href, anchor) for the PAIS cohort page matching a condition group, or
+    None when the group has no matching page or the page does not exist."""
+    cfg = CONDITIONS.get(slug) or {}
+    target = cfg.get("cohorts")
+    if not target or not (ROOT / target[0].lstrip("/")).exists():
+        return None
+    return target
+
+
+def overlap_headings(open_trials, my):
+    """Title and H1 for the overlap recruiting page. POTS / dysautonomia are
+    named only if open trials in the group register those conditions."""
+    raw = [c for t in open_trials for c in t["conditions_raw"]]
+    has_pots = any(POTS_RE.search(c) for c in raw)
+    has_dys = any(DYSAUTONOMIA_RE.search(c) for c in raw)
+    if not has_pots:
+        return None
+    title = f"Recruiting POTS and post-viral overlap clinical trials ({my})"
+    lead = "POTS, dysautonomia" if has_dys else "POTS"
+    h1 = f'Recruiting clinical trials for <span>{lead} and other post-viral conditions</span>'
+    return title, h1
 
 # Agent strings that are comparators / placebo arms / trial-design artifacts,
 # not therapeutic agents.  They are excluded from by-agent pages only.
@@ -610,14 +648,14 @@ Underlying dataset (JSON, CC BY 4.0): <code><a href="{DATASET_URL}">{DATASET_URL
 
 
 def updated_html(last_run):
-    return f'<p class="updated-line">Last updated {esc(long_date(last_run))} from ClinicalTrials.gov. Trial statuses are refreshed automatically; check the registry record for the latest status and contact details.</p>'
+    return f'<p class="updated-line">Last updated {esc(long_date(last_run))} from ClinicalTrials.gov. Trial titles, statuses and summaries come from each study\'s ClinicalTrials.gov record (summaries are trimmed, not rewritten). Statuses are refreshed automatically; check the registry record for the latest status and contact details.</p>'
 
 
 COMMON_FAQ = [
     ("How do I join a clinical trial?",
      'Open the trial\'s ClinicalTrials.gov record (the "View on ClinicalTrials.gov" button), read the <em>Eligibility Criteria</em> and <em>Contacts and Locations</em> sections, and contact the study team listed there. Trials only enrol at the sites shown in the record, so check whether a site is near you or whether the study is remote/decentralised. Your own clinician can help you judge whether a trial is a sensible option and may need to provide medical records.'),
     ("What do the trial phases mean?",
-     '<strong>Early Phase 1 / Phase 1</strong> studies test safety and dosing in a small group. <strong>Phase 2</strong> studies look for a signal of benefit in a larger group and keep checking safety. <strong>Phase 3</strong> studies are large confirmatory trials designed to show whether a treatment works well enough for approval. <strong>Phase 4</strong> studies follow approved treatments after they reach the market. <strong>"Phase not applicable"</strong> is used by the registry for behavioural, device, rehabilitation and other non-drug interventions.'),
+     '<strong>Early Phase 1 / Phase 1</strong> studies test safety and dosing in a small group. <strong>Phase 2</strong> studies look for a signal of benefit in a larger group and keep checking safety. <strong>Phase 3</strong> studies are large confirmatory trials that compare a treatment with placebo or standard care, usually to support a regulatory approval decision. <strong>Phase 4</strong> studies follow approved treatments after they reach the market. <strong>"Phase not applicable"</strong> is used by the registry for behavioural, device, rehabilitation and other non-drug interventions.'),
     ("What is the difference between recruiting, not yet recruiting and enrolling by invitation?",
      '<strong>Recruiting</strong> means the study is actively enrolling participants. <strong>Not yet recruiting</strong> means the study is registered but has not opened enrolment; you can often register interest with the contact listed. <strong>Enrolling by invitation</strong> means participants are selected from a pre-defined group (for example an existing cohort) and the public generally cannot volunteer.'),
     ("Does the Open Source Medicine Foundation run these trials?",
@@ -658,8 +696,15 @@ def build_recruiting_page(slug, cfg, trials, last_run, agent_links):
     n_drug = sum(v for k, v in phases.items() if k != "NA")
     agent_counter = Counter(a for t in open_trials for a in t["agents"] if not NOISE_AGENT_RE.search(a))
     top_agents = [a for a, _ in agent_counter.most_common(8)]
-    description = (f"{len(open_trials)} {name} clinical trials currently recruiting, not yet recruiting or enrolling by invitation on ClinicalTrials.gov, "
-                   f"grouped by status and phase with sponsor, intervention and plain-language summaries. Updated {my}.")
+    description = (f"{len(open_trials)} {name} clinical trials open to enrolment on ClinicalTrials.gov, "
+                   f"grouped by status and phase with sponsor and summaries. Updated {my}.")
+    h1 = f'Recruiting {esc(cfg.get("h1_name", name))} <span>clinical trials</span>'
+    if cfg.get("pots_wording"):
+        headings = overlap_headings(open_trials, my)
+        if headings:
+            title, h1 = headings
+    cl = cohort_link(slug)
+    cohort_related = f' · <a href="{esc(cl[0])}">{esc(cl[1])}</a>' if cl else ""
 
     intro = f"""<div class="trials-intro">
 <p>This page lists every interventional study for {esc(cfg['long_name'])} that ClinicalTrials.gov currently shows as <strong>recruiting</strong>, <strong>not yet recruiting</strong> or <strong>enrolling by invitation</strong>. It is rebuilt automatically from the registry so it stays current without manual curation.</p>
@@ -686,7 +731,7 @@ def build_recruiting_page(slug, cfg, trials, last_run, agent_links):
     body = f"""
 <section class="page-hero trials-hero">
   <div class="hero-eyebrow">Open clinical trials · {esc(name)}</div>
-  <h1>Recruiting {esc(name)} <span>clinical trials</span></h1>
+  <h1>{h1}</h1>
   <p>Updated {esc(my)} · {len(open_trials)} trials open to enrolment on ClinicalTrials.gov</p>
 </section>
 <main class="main-section">
@@ -702,7 +747,7 @@ def build_recruiting_page(slug, cfg, trials, last_run, agent_links):
     {faq_html(faq)}
     {substack_html()}
     {cite_html(url, title, last_run)}
-    <p class="updated-line">Related: <a href="{esc(cfg['hub'])}">{esc(name)} research hub</a> · <a href="/trials/by-agent/index.html">trials by therapeutic agent</a> · <a href="/trials/all-{slug}.html">all {esc(name)} trials</a> · <a href="/clinical_trials.html">interactive trial finder</a>.</p>
+    <p class="updated-line">Related: <a href="{esc(cfg['hub'])}">{esc(name)} research hub</a> · <a href="/trials/by-agent/index.html">trials by therapeutic agent</a> · <a href="/trials/all-{slug}.html">all {esc(name)} trials</a> · <a href="/clinical_trials.html">interactive trial finder</a>{cohort_related}.</p>
   </div>
 </main>
 """
@@ -730,6 +775,8 @@ def build_all_page(slug, cfg, trials, last_run, agent_links):
 <p>Trials are grouped by status. Completed, terminated and withdrawn studies are included because they are often the most informative: a terminated trial may indicate futility, safety concerns or simply funding problems, so always read the record. Only trials <a href="/trials/{slug}-recruiting.html">currently open to enrolment</a> are shown on the recruiting page.</p>
 </div>"""
     counts = counts_html([(status_label(st).lower(), sc[st]) for st in STATUS_ORDER if sc.get(st)])
+    cl = cohort_link(slug)
+    cohort_related = f' · <a href="{esc(cl[0])}">{esc(cl[1])}</a>' if cl else ""
     note = """<div class="trials-note"><strong>Status badges:</strong> green = recruiting, blue = not yet recruiting, purple = enrolling by invitation, orange = active but closed to enrolment, grey = completed, red = terminated / withdrawn / suspended. "Unknown status" means the sponsor has not updated the record for more than two years past its expected completion date.</div>"""
     toc = '<div class="trials-toc">' + " ".join(
         f'<a href="#status-{st.lower()}">{esc(status_label(st))} ({sc[st]})</a>' for st in STATUS_ORDER if sc.get(st)
@@ -757,7 +804,7 @@ def build_all_page(slug, cfg, trials, last_run, agent_links):
     {faq_html(faq)}
     {substack_html()}
     {cite_html(url, title, last_run)}
-    <p class="updated-line">Related: <a href="/trials/{slug}-recruiting.html">recruiting {esc(name)} trials</a> · <a href="{esc(cfg['hub'])}">{esc(name)} research hub</a> · <a href="/clinical_trials.html">interactive trial finder</a>.</p>
+    <p class="updated-line">Related: <a href="/trials/{slug}-recruiting.html">recruiting {esc(name)} trials</a> · <a href="{esc(cfg['hub'])}">{esc(name)} research hub</a> · <a href="/clinical_trials.html">interactive trial finder</a>{cohort_related}.</p>
   </div>
 </main>
 """
@@ -867,8 +914,11 @@ def build_hub(stats, agent_rows, last_run, trials):
     my = month_year(last_run)
     n = len(trials)
     n_open = sum(1 for t in trials if t["status"] in OPEN_STATUSES)
-    title = f"Long COVID, ME/CFS and post-viral clinical trials ({n} trials, updated {my})"
-    description = f"Static index of {n} interventional trials for Long COVID / PASC, ME/CFS and overlapping post-viral conditions from ClinicalTrials.gov: {n_open} currently open to enrolment, plus complete lists and per-agent pages."
+    title = f"Recruiting Clinical Trials for Long COVID, ME/CFS and Post-Viral Illness ({my})"
+    description = (f"{n_open} clinical trials open to enrolment for Long COVID, ME/CFS and overlapping post-viral conditions, "
+                   f"from {n} interventional trials on ClinicalTrials.gov. Updated {my}.")
+    cohorts_hub = ' · <a href="/pais-cohorts.html">post-acute infection syndrome cohort database</a>' if (ROOT / "pais-cohorts.html").exists() else ""
+    cohort_links = "".join(f' · <a href="{esc(cl[0])}">{esc(cl[1])}</a>' for cl in (cohort_link(s) for s in CONDITIONS) if cl)
     cards = []
     for slug, cfg in CONDITIONS.items():
         s = stats[slug]
@@ -883,7 +933,7 @@ def build_hub(stats, agent_rows, last_run, trials):
     body = f"""
 <section class="page-hero trials-hero">
   <div class="hero-eyebrow">Clinical trials index</div>
-  <h1>Post-viral <span>clinical trials</span></h1>
+  <h1>Recruiting clinical trials for <span>Long COVID, ME/CFS and post-viral illness</span></h1>
   <p>Long COVID, ME/CFS and overlapping post-viral conditions · {n} trials · updated {esc(my)}</p>
 </section>
 <main class="main-section">
@@ -897,12 +947,20 @@ def build_hub(stats, agent_rows, last_run, trials):
     {faq_html(faq)}
     {substack_html()}
     {cite_html(url, title, last_run)}
+    <p class="updated-line">Related: <a href="/clinical_trials.html">interactive trial finder</a> · <a href="/trials/by-agent/index.html">trials by therapeutic agent</a>{cohorts_hub}{cohort_links}.</p>
   </div>
 </main>
 """
+    sections = []
+    for slug, cfg in CONDITIONS.items():
+        sections.append((f"Recruiting {cfg['name']} trials", f"{SITE}/trials/{slug}-recruiting.html"))
+        sections.append((f"All {cfg['name']} trials", f"{SITE}/trials/all-{slug}.html"))
+    sections.append(("Trials by therapeutic agent", f"{SITE}/trials/by-agent/index.html"))
     graph = [
         collection_ld(url, title, description, last_run),
         breadcrumb_ld(crumbs),
+        {"@type": "ItemList", "name": "Clinical trial lists", "numberOfItems": len(sections),
+         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": nm, "url": u} for i, (nm, u) in enumerate(sections)]},
         faq_ld(faq),
         dataset_ld(last_run),
     ]
