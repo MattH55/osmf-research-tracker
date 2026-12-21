@@ -818,6 +818,18 @@ def build_all_page(slug, cfg, trials, last_run, agent_links):
     return page(title, description, url, body, graph), len(mine)
 
 
+def agent_cohort_links(conds):
+    """' · <a>Cohorts studying X</a>' for each condition group the agent's
+    trials are mapped to that has a PAIS cohort page (most trials first)."""
+    key_to_slug = {cfg["key"]: s for s, cfg in CONDITIONS.items()}
+    out = []
+    for c, _ in conds.most_common():
+        cl = cohort_link(key_to_slug.get(c))
+        if cl and cl not in out:
+            out.append(cl)
+    return "".join(f' · <a href="{esc(h)}">{esc(a)}</a>' for h, a in out)
+
+
 def build_agent_page(agent, aslug, trials, last_run, agent_links):
     url = f"{SITE}/trials/by-agent/{aslug}.html"
     my = month_year(last_run)
@@ -830,7 +842,7 @@ def build_agent_page(agent, aslug, trials, last_run, agent_links):
     cond_text = ", ".join(f"{c} ({n})" for c, n in conds.most_common())
     description = f"{len(mine)} ClinicalTrials.gov trials testing {agent} in {cond_text}: {n_open} open to enrolment, {n_done} completed. Status, phase, sponsor and summaries, updated {my}."
     profile = AGENT_PAGES_DIR / aslug / "index.html"
-    profile_link = f' Read the <a href="/agents/{aslug}/">OSMF evidence profile for {esc(agent)}</a> for literature, mechanism and dosing context.' if profile.exists() else ""
+    profile_link = f' Read the <a href="/agents/{aslug}/">OSMF evidence profile for {esc(agent)}</a> for literature and mechanism context.' if profile.exists() else ""
     intro = f"""<div class="trials-intro">
 <p>All interventional trials in our ClinicalTrials.gov extract that list <strong>{esc(agent)}</strong> as an intervention, across {esc(cond_text)}. {n_open} {'is' if n_open == 1 else 'are'} currently open to enrolment and {n_done} {'has' if n_done == 1 else 'have'} completed.{profile_link}</p>
 <p>Intervention names are normalised from the registry's own arm labels, so the same compound can appear under a brand name, a generic name or a combination; check the <a href="/trials/by-agent/index.html">full agent index</a> for related entries.</p>
@@ -856,7 +868,7 @@ def build_agent_page(agent, aslug, trials, last_run, agent_links):
     {faq_html(faq)}
     {substack_html()}
     {cite_html(url, title, last_run)}
-    <p class="updated-line">Related: <a href="/trials/by-agent/index.html">all agents</a> · <a href="/trials/long-covid-recruiting.html">recruiting Long COVID trials</a> · <a href="/trials/me-cfs-recruiting.html">recruiting ME/CFS trials</a> · <a href="/clinical_trials.html{finder_hash}">open in trial finder</a>.</p>
+    <p class="updated-line">Related: <a href="/trials/by-agent/index.html">all agents</a> · <a href="/trials/long-covid-recruiting.html">recruiting Long COVID trials</a> · <a href="/trials/me-cfs-recruiting.html">recruiting ME/CFS trials</a> · <a href="/clinical_trials.html{finder_hash}">open in trial finder</a>{agent_cohort_links(conds)}.</p>
   </div>
 </main>
 """
