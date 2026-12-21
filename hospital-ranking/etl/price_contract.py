@@ -565,7 +565,8 @@ class StrictHospitalMatcher:
           2. a full-name match after abbreviation folding -> "<rule>+exact-name";
           3. identical distinctive name tokens -> "<rule>+identical-name";
           4. the cms-hpt.txt being served from the recorded website of exactly one of them
-             (site_ccns: CCNs whose discovered site shares the cms-hpt.txt host) -> "<rule>+own-website".
+             (site_ccns: CCNs whose discovered site shares the cms-hpt.txt host), and only if
+             that hospital's name accounts for every token of the location name -> "<rule>+own-website".
         A file whose license_state names another state in which the same name designates a
         hospital is never attached (Nemours Orlando's file vs Nemours Delaware). A license_state
         naming a state with no such hospital is a slip in the file and is not held against it.
@@ -610,7 +611,11 @@ class StrictHospitalMatcher:
         same = [v for v in accepters.values() if name_tokens(v[0].get("name", "")) == toks]
         if len(same) == 1:
             return same[0][0], same[0][1] + "+identical-name"
-        own = [v for k, v in accepters.items() if k in site_ccns]
+        # The website only settles a name that is merely too generic: the chosen hospital must
+        # account for every name token, so "Atrium Health Navicent Baldwin" served from the
+        # Macon hospital's site is not given to Macon (Baldwin is the Milledgeville hospital).
+        own = [v for k, v in accepters.items()
+               if k in site_ccns and toks <= name_tokens(v[0].get("name", ""))]
         if len(own) == 1:
             return own[0][0], own[0][1] + "+own-website"
         return None, "ambiguous_hospital_match"

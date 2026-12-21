@@ -103,6 +103,22 @@ class CmsHptTests(unittest.TestCase):
         self.assertTrue(ok)
         self.assertTrue(how.endswith("+own-website"), how)
 
+    def test_own_website_never_overrides_a_name_token_the_hospital_lacks(self):
+        # Regression (extracts-415 rebuild): Baldwin's file is listed on the Macon hospital's site;
+        # both names are subsets of "Atrium Health Navicent Baldwin", and the website must not
+        # hand Milledgeville's prices to Macon.
+        from price_contract import StrictHospitalMatcher
+
+        macon = {**HOSPITAL, "id": "hosp-cms-110107", "cmsProviderId": "110107", "state": "GA",
+                 "name": "ATRIUM HEALTH NAVICENT THE MEDICAL CENTER", "city": "MACON", "zip": ""}
+        baldwin = {**macon, "id": "hosp-cms-110150", "cmsProviderId": "110150",
+                   "name": "NAVICENT HEALTH BALDWIN", "city": "MILLEDGEVILLE"}
+        m = StrictHospitalMatcher([macon, baldwin])
+        name = "Atrium Health Navicent Baldwin"
+        for h in (macon, baldwin):
+            ok, how, _ = ing.strict_match(m, h, name, (), None, frozenset({"110107"}))
+            self.assertFalse(ok, (h["cmsProviderId"], how))
+
     def test_license_state_rejects_only_when_it_names_another_hospital(self):
         from price_contract import StrictHospitalMatcher
 
