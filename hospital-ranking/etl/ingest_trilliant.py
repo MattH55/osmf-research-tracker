@@ -473,9 +473,14 @@ def facility_identity(src: dict, index_entry: dict | None) -> dict:
         m = re.search(r",\s*([A-Za-z .'\-]+?),?\s+[A-Z]{2}\s+\d{5}", a)
         if m:
             cities.add(m.group(1))
+    # The cms-hpt label Trilliant indexed the file under can name the system's main hospital
+    # rather than this facility (Henry Ford's system file is listed as "Henry Ford Hospital" for
+    # its Grosse Pointe location, which then matched St John by shared ZIP). It may stand in
+    # only when the file names no location of its own.
     hpt = src.get("hpt_hospital_name")
-    if hpt:
+    if hpt and not any(n for n in loc_names if str(n).strip()):
         loc_names.append(str(hpt))
+    loc_names = [str(n).strip() for n in loc_names]
     loc_names = sorted(set(n for n in loc_names if n))
     return {
         "locationNames": loc_names,
