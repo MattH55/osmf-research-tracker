@@ -22,9 +22,8 @@ import json, glob, os, sys, html, csv, io, hashlib, subprocess, re
 BUILD_VERSION = "2.0.0-seed"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# Ticket 3 integration: JSON-LD + thin-content gate
+# Ticket 3 integration: thin-content gate (the Dataset JSON-LD is built further down in this script)
 sys.path.insert(0, ROOT)
-from scripts.lib.dataset_jsonld import build_dataset_jsonld, to_jsonld_script, build_corpus_jsonld
 try:
     from scripts.lib.thin_content_gate import gate as thin_content_gate
 except ImportError:
