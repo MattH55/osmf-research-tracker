@@ -66,14 +66,10 @@ TODAY = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 NOINDEX = '<meta name="robots" content="noindex,follow">'
 DOSE_RX = AP.DOSE_RX
 
-# Pages kept out of search until the owner decides (path -> reason). Long COVID
-# treatment queries are also routed to /long-covid/treatment/ by the competitive
-# capture plan of 20 Dec 2026; one URL has to be chosen first.
-HOLD = {
-    "conditions/long-covid/treatments-studied/": (
-        "URL decision: the competitive capture plan routes long COVID treatment queries to "
-        "/long-covid/treatment/; this brief routes them here. Index one of them, not both."),
-}
+# Pages kept out of search until the owner decides (path -> reason). The long COVID
+# treatments page was held here until the owner chose this brief's URL over the
+# capture plan's /long-covid/treatment/ (2026-12-21), so no page is held now.
+HOLD: dict = {}
 
 CONDITIONS = [
     {"slug": "pots", "short": "POTS", "agent_cond": "POTS", "old": "pots.html",
