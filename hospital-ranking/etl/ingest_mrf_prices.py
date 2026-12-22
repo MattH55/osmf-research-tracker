@@ -65,6 +65,8 @@ from price_contract import (  # noqa: E402
     CodeIndex,
     Quarantine,
     StrictHospitalMatcher,
+    ccns_by_site,
+    site_key,
     aggregate_lines,
     atomic_write_text,
     blocked_reason,
@@ -446,10 +448,28 @@ class Ctx:
         self.sites = sites
 
 
-def strict_match(matcher: StrictHospitalMatcher, hospital: dict, location_name: str) -> tuple[bool, str, str | None]:
-    h, how = matcher.match([location_name], hospital.get("state") or "", {hospital.get("city") or ""},
-                           {(hospital.get("zip") or "")[:5]})
+def strict_match(matcher: StrictHospitalMatcher, hospital: dict, location_name: str,
+                 evidence: tuple[str, ...] = (), license_state: str | None = None,
+                 site_ccns: frozenset[str] = frozenset()) -> tuple[bool, str, str | None]:
+    """Does this cms-hpt.txt location-name designate this hospital?
+
+    cms-hpt.txt states no city or state, so the target hospital's own city must never be
+    used as if the source had stated it (that once attached Eureka's file to Orange and
+    Burbank). The name is resolved against the whole state instead; see
+    StrictHospitalMatcher.resolve_listed_location.
+    """
+    h, how = matcher.resolve_listed_location(location_name, hospital.get("state") or "",
+                                             evidence, license_state, site_ccns)
     return bool(h and h["cmsProviderId"] == hospital["cmsProviderId"]), how, (h or {}).get("cmsProviderId")
+
+
+def extract_evidence(raw: dict) -> tuple[tuple[str, ...], str | None]:
+    """What the MRF itself says about its facility: names, file name, license state."""
+    meta = raw.get("meta") or {}
+    stem = (raw.get("mrfUrl") or "").split("?")[0].rstrip("/").rsplit("/", 1)[-1]
+    stem = re.sub(r"\.(csv|json|zip|gz|txt)$", "", stem, flags=re.I).replace("-", " ").replace("_", " ")
+    names = tuple(str(v) for v in (meta.get("hospital_name"), meta.get("location_name"), stem) if v)
+    return names, (meta.get("license_state") or None)
 
 
 def find_cms_hpt(ctx: Ctx, ccn: str, hospital: dict) -> tuple[str, list[dict], list[str]]:
@@ -479,8 +499,10 @@ def find_cms_hpt(ctx: Ctx, ccn: str, hospital: dict) -> tuple[str, list[dict], l
             entries = parse_cms_hpt(text)
             hpt_url = origin + "/cms-hpt.txt"
             matched = []
+            site_ccns = ccns_by_site(ctx.sites).get(site_key(hpt_url), frozenset())
             for e in entries:
-                ok, how, other = strict_match(ctx.matcher, hospital, e.get("location_name") or "")
+                ok, how, other = strict_match(ctx.matcher, hospital, e.get("location_name") or "", (), None,
+                                              site_ccns)
                 if ok:
                     matched.append({**e, "hospitalMatch": how})
                 else:
@@ -641,8 +663,12 @@ def extract_rows(raw: dict, hospital: dict, codes: CodeIndex, q: Quarantine, nam
     return rows
 
 
-def assemble(extract_dir: Path, codes: CodeIndex, hospitals: list[dict]) -> tuple[list[dict], dict, Quarantine]:
+def assemble(extract_dir: Path, codes: CodeIndex, hospitals: list[dict],
+             sites: dict | None = None) -> tuple[list[dict], dict, Quarantine]:
     """Rows, meta and quarantine from the extracts alone (no network, no clock)."""
+    if sites is None:
+        sites = read_json(SITES_JSON, {}) or {}
+    site_index = ccns_by_site(sites)
     by_ccn = {h["cmsProviderId"]: h for h in hospitals}
     hospitals_by_id = {h["id"]: h for h in hospitals}
     matcher = StrictHospitalMatcher(hospitals)
@@ -652,6 +678,7 @@ def assemble(extract_dir: Path, codes: CodeIndex, hospitals: list[dict]) -> tupl
     retrieved_days: list[str] = []
     layouts: Counter = Counter()
     paths = sorted(extract_dir.glob("*.json.gz")) if extract_dir.exists() else []
+    accepted: list[tuple[Path, dict, dict]] = []
     for p in paths:
         m = EXTRACT_NAME_RE.match(p.name)
         if not m:
@@ -667,13 +694,28 @@ def assemble(extract_dir: Path, codes: CodeIndex, hospitals: list[dict]) -> tupl
         if not h:
             q.add("file:hospital_not_in_cms_list", {"file": p.name, "ccn": raw["ccn"]})
             continue
-        ok, how, other = strict_match(matcher, h, raw.get("locationName") or "")
+        ev, lic = extract_evidence(raw)
+        ok, how, other = strict_match(matcher, h, raw.get("locationName") or "", ev, lic,
+                                      site_index.get(site_key(raw.get("cmsHptUrl")), frozenset()))
         if not ok:
             q.add("file:cms_hpt_location_no_longer_matches",
                   {"file": p.name, "locationName": raw.get("locationName"), "resolvedTo": other, "why": how})
             continue
         if not str(raw.get("mrfUrl") or "").startswith("https://"):
             q.add("file:mrf_url_not_https", {"file": p.name, "mrfUrl": raw.get("mrfUrl")})
+            continue
+        raw["hospitalMatch"] = how  # the label of this rebuild's resolution, not the download-time one
+        accepted.append((p, raw, h))
+
+    # One price file prices one hospital. A file that still resolves to several CCNs (the same
+    # mrf-url listed under different location names) is attached to none of them.
+    ccns_by_url: dict[str, set[str]] = defaultdict(set)
+    for _p, raw, h in accepted:
+        ccns_by_url[raw["mrfUrl"]].add(h["cmsProviderId"])
+    for p, raw, h in accepted:
+        if len(ccns_by_url[raw["mrfUrl"]]) > 1:
+            q.add("file:mrf_url_claimed_by_several_hospitals",
+                  {"file": p.name, "mrfUrl": raw["mrfUrl"], "ccns": sorted(ccns_by_url[raw["mrfUrl"]])})
             continue
         used += 1
         layouts[raw.get("layout") or "unknown"] += 1
@@ -721,10 +763,15 @@ def assemble(extract_dir: Path, codes: CodeIndex, hospitals: list[dict]) -> tupl
         "rowsByProcedure": dict(sorted(by_proc.items())),
         "staleRows": sum(1 for r in out if r["stale"]),
         "contract": {
-            "hospitalMatching": "a cms-hpt.txt entry is used only when its location-name resolves to this CCN "
-                                "through price_contract.StrictHospitalMatcher (identical distinctive name tokens "
-                                "+ same city/ZIP, or a strict token subset with >= 2 shared tokens in the same "
-                                "city); re-checked at every rebuild",
+            "hospitalMatching": "cms-hpt.txt states no city or state, so a location-name is resolved against "
+                                "every CMS hospital in the state (price_contract.StrictHospitalMatcher."
+                                "resolve_listed_location): identical distinctive name tokens or a strict token "
+                                "subset (>= 2 shared tokens) must fit exactly one hospital; when several fit, "
+                                "only a city named in the source, an exact full-name match, identical tokens or "
+                                "the cms-hpt.txt being on exactly one of their recorded websites may single "
+                                "one out, else nothing is attached. A file whose license_state names another "
+                                "state where the same name designates a hospital is never attached, and a file resolving to more than one CCN is "
+                                "attached to none; re-checked at every rebuild",
             "codeMatching": "explicit MS-DRG:/CPT:/HCPCS: code types only; codes with suffixes/modifiers rejected",
             "scope": "one canonical scope per procedure; CPT/HCPCS lines must be billing_class facility and "
                      "setting outpatient or both; MS-DRG lines inpatient/both/unspecified and not professional",
