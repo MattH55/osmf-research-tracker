@@ -5,13 +5,33 @@ Ticket 3 helper — generate schema.org Dataset JSON-LD blocks for cohort pages.
 Real field names confirmed from data/cohorts/*.json and data/pais-cohort.schema.json.
 Do NOT use the strategy doc's assumed names — use the field mapping below.
 
+Every value comes from the cohort record, the measure reference or the repository LICENSE.
+Keys the records cannot support are left out, not inferred:
+  - spatialCoverage: the cohort schema has no location field, and a pathogen's endemic
+    range is not where a study ran.
+  - temporalCoverage: the schema records no data-collection period. Publication years
+    are not that period, and outbreak_event is free text.
+  - about: the pathogen reference has no condition name, and "Post-<pathogen> syndrome"
+    is not a recognised condition for most records (vaccines, unknown or mixed triggers).
+
+The live cohort pages carry Dataset JSON-LD written by scripts/build_pais_cohorts.py,
+not by this module; only scripts/apply_seo_gating.py calls it.
+
 Exports:
   build_dataset_jsonld(cohort_record, pmap, mmap) -> dict
   to_jsonld_script(jsonld_dict) -> HTML <script> tag string
+  build_corpus_jsonld(cohorts_count, observation_count, pathogen_names) -> dict
 """
 
 import json
 from typing import Optional, Dict, Any, List
+
+SITE = "https://research.opensourcemed.info"
+# Data licence stated in the repository LICENSE file.
+CC_BY = "https://creativecommons.org/licenses/by/4.0/"
+# The same organisation entity as OSMF_ORG in scripts/build_pais_cohorts.py.
+OSMF_ORG = {"@type": "Organization", "@id": "https://opensourcemed.info/#org",
+            "name": "Open Source Medicine Foundation", "url": "https://opensourcemed.info"}
 
 
 def build_dataset_jsonld(
@@ -23,7 +43,8 @@ def build_dataset_jsonld(
 
     Args:
         d: Cohort data dict (from data/cohorts/*.json).
-        pmap: Pathogen lookup map {id: {name, class, ...}}.
+        pmap: Pathogen lookup map {id: {name, class, ...}}. Kept for callers; no value
+            is taken from it (see the module docstring).
         mmap: Measure lookup map {_by_id: {id: measure}} for outcome labels.
 
     Returns a dict ready for json.dumps() into a <script type="application/ld+json"> block.
@@ -32,66 +53,28 @@ def build_dataset_jsonld(
     # --- Required keys ---
     cohort_id = d.get("id", "unknown")
     cohort_name = d.get("name", cohort_id)
-    description = _build_description(d)
 
     jsonld = {
         "@context": "https://schema.org",
         "@type": "Dataset",
         "name": cohort_name,
-        "description": description,
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": {
-            "@type": "Organization",
-            "name": "Open Source Medicine Foundation",
-            "url": "https://research.opensourcemed.info",
-        },
+        "description": _build_description(d),
+        "license": CC_BY,
+        "creator": dict(OSMF_ORG),
         "distribution": [
             {
                 "@type": "DataDownload",
                 "encodingFormat": "application/json",
-                "contentUrl": f"https://research.opensourcemed.info/data/cohorts/{cohort_id}.json",
+                "contentUrl": f"{SITE}/data/cohorts/{cohort_id}.json",
             },
             {
                 "@type": "DataDownload",
                 "encodingFormat": "text/csv",
-                "contentUrl": "https://research.opensourcemed.info/data/pais-cohorts.csv",
+                "contentUrl": f"{SITE}/data/pais-cohorts.csv",
             },
         ],
-        "url": f"https://research.opensourcemed.info/pais-cohorts/{cohort_id}.html",
+        "url": f"{SITE}/pais-cohorts/{cohort_id}.html",
     }
-
-    # --- Pathogen / about ---
-    pathogen_id = d.get("pathogen_id")
-    if pathogen_id and pathogen_id in pmap:
-        pathogen_name = pmap[pathogen_id].get("name", pathogen_id)
-        jsonld["about"] = {
-            "@type": "MedicalCondition",
-            "name": f"Post-{pathogen_name} syndrome",
-        }
-
-    # --- Temporal coverage (from publications[].year or outbreak_event) ---
-    years = [
-        pub.get("year")
-        for pub in d.get("publications", [])
-        if isinstance(pub, dict) and pub.get("year") is not None
-    ]
-    tc = None
-    if years:
-        min_y = min(years)
-        max_y = max(years)
-        if min_y == max_y:
-            tc = str(min_y)
-        else:
-            tc = f"{min_y}/{max_y}"
-    elif d.get("outbreak_event"):
-        tc = d["outbreak_event"]
-    if tc:
-        jsonld["temporalCoverage"] = tc
-
-    # --- Spatial coverage: check recruitment_source, notes, or pathogen endemic_regions ---
-    spatial = _infer_spatial(d, pmap, pathogen_id)
-    if spatial:
-        jsonld["spatialCoverage"] = spatial
 
     # --- Variables measured: from observations[].measure_id ---
     if mmap and d.get("observations"):
@@ -123,35 +106,28 @@ def build_dataset_jsonld(
     if keywords:
         jsonld["keywords"] = ", ".join(keywords)
 
-    # --- Size / sample ---
-    n_enrolled = d.get("n_enrolled")
-    n_analysed = d.get("n_analysed")
-    if n_enrolled or n_analysed:
-        size_str = []
-        if n_enrolled:
-            size_str.append(f"n_enrolled={n_enrolled}")
-        if n_analysed:
-            size_str.append(f"n_analysed={n_analysed}")
-        # schema.org/Dataset doesn't have size, but we can use 'includedInDataCatalog' notes
-        jsonld["description"] += f" | Sample: {', '.join(size_str)}"
-
     return jsonld
 
 
 def _build_description(d: Dict[str, Any]) -> str:
-    """Build a 150+ character unique description from cohort fields."""
-    parts = []
-    name = d.get("name", "")
-    pathogen = d.get("pathogen_id", "").replace("-", " ")
-    parts.append(f"Cohort study: {name}")
+    """Build a description from the record's own fields (150+ characters where they allow).
 
-    design = d.get("design", "").replace("_", " ")
+    The design is the record's own label: many records are case-control, cross-sectional,
+    survey or registry-linkage studies, so the description does not call them cohort studies.
+    """
+    parts = []
+    name = (d.get("name") or "").rstrip(".")
+    if name:
+        parts.append(name)
+
+    design = (d.get("design") or "").replace("_", " ")
     if design:
         parts.append(f"Design: {design}")
 
-    n = d.get("n_enrolled") or d.get("n_analysed")
-    if n:
-        parts.append(f"Participants: {n}")
+    if d.get("n_enrolled"):
+        parts.append(f"Enrolled: {d['n_enrolled']}")
+    if d.get("n_analysed"):
+        parts.append(f"Analysed: {d['n_analysed']}")
 
     pub_count = len(d.get("publications", []))
     if pub_count:
@@ -161,31 +137,14 @@ def _build_description(d: Dict[str, Any]) -> str:
     if obs_count:
         parts.append(f"Observations: {obs_count}")
 
-    # Ensure minimum 150 chars
     desc = ". ".join(parts) + "."
     if len(desc) < 150:
-        # Pad with additional context
+        # Add further record fields to reach the length target
         if d.get("recruitment_source"):
-            desc += f" Recruitment: {d['recruitment_source']}."
+            desc += f" Recruitment: {d['recruitment_source'].replace('_', ' ')}."
         if d.get("max_followup_months"):
             desc += f" Follow-up: up to {d['max_followup_months']} months."
     return desc
-
-
-def _infer_spatial(d, pmap, pathogen_id) -> Optional[str]:
-    """Try to infer spatial coverage. Returns None if nothing structured exists."""
-    # Check notes for country mentions
-    notes = d.get("notes", "")
-    recruitment = d.get("recruitment_source", "")
-
-    # The cohort schema has no explicit country field.
-    # Try pathogen endemic_regions as fallback
-    if pathogen_id and pathogen_id in pmap:
-        regions = pmap[pathogen_id].get("endemic_regions")
-        if regions and isinstance(regions, list):
-            return ", ".join(regions)
-
-    return None
 
 
 def _find_primary_citation(d: Dict[str, Any]) -> Optional[str]:
@@ -212,36 +171,35 @@ def build_corpus_jsonld(
     observation_count: int,
     pathogen_names: List[str],
 ) -> Dict[str, Any]:
-    """Build a corpus-level Dataset JSON-LD for pais-cohorts.html."""
+    """Build a corpus-level Dataset JSON-LD for pais-cohorts.html.
+
+    pathogen_names: names of the reference entries (pathogens, vaccines or other triggers)
+    that have at least one cohort, used for keywords only.
+    """
     return {
         "@context": "https://schema.org",
         "@type": "Dataset",
         "name": "OSMF PAIS Cohort Database",
         "description": (
-            f"A curated catalogue of {cohorts_count} post-acute infection syndrome cohorts "
-            f"with over {observation_count} structured observations across {len(pathogen_names)} "
-            "pathogens. Each cohort record includes design, sample size, outcomes, biospecimen "
-            "availability, and citation data. Licensed under CC BY 4.0."
+            f"A curated catalogue of {cohorts_count} cohorts studying post-acute infection "
+            f"and related syndromes, with {observation_count} structured observations. "
+            "Cohort records give design, sample size, outcomes, biospecimen availability "
+            "and citations where these are reported. Licensed under CC BY 4.0."
         ),
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": {
-            "@type": "Organization",
-            "name": "Open Source Medicine Foundation",
-            "url": "https://research.opensourcemed.info",
-        },
-        "url": "https://research.opensourcemed.info/pais-cohorts.html",
+        "license": CC_BY,
+        "creator": dict(OSMF_ORG),
+        "url": f"{SITE}/pais-cohorts.html",
         "distribution": [
             {
                 "@type": "DataDownload",
                 "encodingFormat": "application/json",
-                "contentUrl": "https://research.opensourcemed.info/data/pais-cohorts-index.json",
+                "contentUrl": f"{SITE}/data/pais-cohorts-index.json",
             },
             {
                 "@type": "DataDownload",
                 "encodingFormat": "text/csv",
-                "contentUrl": "https://research.opensourcemed.info/data/pais-cohorts.csv",
+                "contentUrl": f"{SITE}/data/pais-cohorts.csv",
             },
         ],
         "keywords": ", ".join(pathogen_names[:10]),
-        "temporalCoverage": "2024/2026",
     }
