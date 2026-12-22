@@ -16,12 +16,17 @@ conditions/index.html (Task 3 of the search-pages brief).
   (find-a-clinician/ needs the Task 5 data and is not built yet.)
 
 Everything is rendered from data, with no free text about the condition except the
-description paragraph carried over from the existing condition page (pots.html, ...):
+description paragraph carried over from the existing condition page (pots.html, ...) and,
+where the file exists, the sourced sections in data/condition-sections/<c>.json:
   data/<c>.json                                   PubMed records (the daily feed)
   clinical_trials/data/clinical_trials_current.json  registered trials
   data/therapeutic_agents.json                    agents, through scripts/build_agent_pages.py,
                                                   so study counts and evidence levels match
                                                   the agent pages
+  data/condition-sections/<c>.json                overview only: sections drafted from cited
+                                                  PubMed abstracts (sentences with numbered
+                                                  sources, Evidence Level tables, source list),
+                                                  rendered after the page cards
 Doses are never shown: titles and sentences that carry a dose are left out.
 
 Trials are matched by the conditions and title the registry lists. The aggregator's
@@ -60,6 +65,7 @@ ORG_ID = AP.ORG_ID
 OUT = ROOT / "conditions"
 DATA = ROOT / "data"
 REVIEW_QUEUE = DATA / "review-queue.json"
+SECTIONS_DIR = DATA / "condition-sections"
 TRIALS_FILE = ROOT / "clinical_trials" / "data" / "clinical_trials_current.json"
 MIN_WORDS = 200
 TODAY = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -205,6 +211,20 @@ EXTRA_CSS = """<style>
 .cd-draft{background:#fdecec;border-bottom:1px solid #f1b8b8;color:#8a1f1f;font-size:14px;font-weight:600;line-height:1.5;padding:10px 0}
 </style>"""
 
+# Only on overviews that render data/condition-sections/<c>.json, so other pages stay unchanged.
+SECTIONS_CSS = """<style>
+/* Sourced overview sections: citation markers, Evidence Level tables, source list */
+.cd-text p{font-size:16px;line-height:1.7;max-width:72ch;margin:0 0 14px}
+.cd-cite{font-size:.82em;white-space:nowrap;color:var(--ui-muted,#6b7194)}
+.cd-ev-wrap{overflow-x:auto;margin:6px 0 4px}
+.cd-ev{width:100%;min-width:640px;border-collapse:collapse;background:#fff;font-size:14px;line-height:1.5}
+.cd-ev caption{text-align:left;font-weight:700;color:var(--ui-ink,#0e1444);padding:0 0 8px}
+.cd-ev th,.cd-ev td{border:1px solid var(--ui-line,#e6e8f2);padding:8px 10px;text-align:left;vertical-align:top}
+.cd-ev thead th{background:var(--ui-bg-2,#f4f5fb);font-size:13px}
+.cd-sources{font-size:14px;line-height:1.55;padding-left:24px;margin:8px 0 0}
+.cd-sources li{margin:0 0 8px}
+</style>"""
+
 
 # --------------------------------------------------------------------------- data
 def load_studies(slug: str) -> list:
@@ -306,13 +326,15 @@ def cond_nav(cond: dict, current: str) -> str:
     return f'<nav class="cd-nav" aria-label="{e(cond["short"])} pages">{"".join(items)}</nav>'
 
 
-def json_ld(cond: dict, key: str, title: str, desc: str, crumb: str) -> str:
+def json_ld(cond: dict, key: str, title: str, desc: str, crumb: str, citations: list | None = None) -> str:
     url = url_for(cond, key)
     page = {"@type": "MedicalWebPage", "@id": url + "#webpage", "url": url, "name": title,
             "description": desc, "inLanguage": "en", "isPartOf": {"@id": SITE + "/#website"},
             "publisher": {"@id": ORG_ID}, "dateModified": TODAY,
             "about": {"@type": "MedicalCondition", "name": cond["name"]},
             "breadcrumb": {"@id": url + "#breadcrumb"}}
+    if citations:
+        page["citation"] = citations
     items = [{"@type": "ListItem", "position": 1, "name": "Research tracker", "item": SITE + "/"},
              {"@type": "ListItem", "position": 2, "name": "Conditions", "item": SITE + "/conditions/"},
              {"@type": "ListItem", "position": 3, "name": cond["short"], "item": url_for(cond, "overview")}]
@@ -326,7 +348,8 @@ def json_ld(cond: dict, key: str, title: str, desc: str, crumb: str) -> str:
 
 
 def page(cond: dict, key: str, title: str, desc: str, h1: str, eyebrow: str, answer: str,
-         sections: str, stats: list, robots: str, draft: bool) -> str:
+         sections: str, stats: list, robots: str, draft: bool, extra_css: str = "",
+         citations: list | None = None) -> str:
     crumb = dict((k, lab) for k, _, lab in PAGES)[key]
     crumbs = (f'<a href="/index.html">Research tracker</a><span aria-hidden="true">›</span>'
               f'<a href="/conditions/">Conditions</a><span aria-hidden="true">›</span>')
@@ -351,8 +374,8 @@ def page(cond: dict, key: str, title: str, desc: str, h1: str, eyebrow: str, ans
 <p class="cd-answer">{answer}</p>
 {sections}
 </div></main>"""
-    head = AP.page_head(title, desc, url_for(cond, key), robots, json_ld(cond, key, title, desc, crumb))
-    head = head.replace("</head>", EXTRA_CSS + "\n</head>", 1)
+    head = AP.page_head(title, desc, url_for(cond, key), robots, json_ld(cond, key, title, desc, crumb, citations))
+    head = head.replace("</head>", EXTRA_CSS + extra_css + "\n</head>", 1)
     return f"<!DOCTYPE html>\n<html lang=\"en\">\n{head}\n<body>\n{body}\n</body>\n</html>\n"
 
 
@@ -389,6 +412,89 @@ def join_names(names: list) -> str:
     if len(names) <= 1:
         return "".join(names)
     return ", ".join(names[:-1]) + " and " + names[-1]
+
+
+# ------------------------------------------------------------- sourced overview sections
+def load_condition_sections(slug: str) -> dict | None:
+    """data/condition-sections/<slug>.json, or None when the condition has none."""
+    path = SECTIONS_DIR / f"{slug}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def cite_html(nums: list) -> str:
+    """Numbered markers such as [1, 2], each linking to its entry in the source list."""
+    if not nums:
+        return ""
+    return '<span class="cd-cite">[' + ", ".join(f'<a href="#src-{n}">{n}</a>' for n in nums) + "]</span>"
+
+
+def sourced_sentence(s: dict) -> str:
+    text = e(s["text"])
+    link = s.get("link")
+    if link:
+        anchor = e(link["anchor"])
+        text = text.replace(anchor, f'<a href="{e(link["href"])}">{anchor}</a>', 1)
+    marker = cite_html(s.get("cite", []))
+    return f"{text} {marker}" if marker else text
+
+
+def evidence_table(block: dict) -> str:
+    head = "".join(f'<th scope="col">{h}</th>' for h in
+                   ("Evidence type", "What was studied", "Who", "What was found", "Limits", "Sources"))
+    rows = []
+    for r in block["rows"]:
+        cells = "".join(f"<td>{e(r[k]) if r[k] else '—'}</td>" for k in ("studied", "who", "found", "limits"))
+        rows.append(f'<tr><th scope="row">{e(r["type"])}</th>{cells}<td>{cite_html(r["cite"]) or "—"}</td></tr>')
+    return (f'<div class="cd-ev-wrap cd-evidence-level"><table class="cd-ev"><caption>{e(block["caption"])}'
+            f'</caption><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def sourced_sections(cs: dict) -> str:
+    out = []
+    for sec in cs["sections"]:
+        inner = []
+        for block in sec["blocks"]:
+            if block["type"] == "p":
+                inner.append("<p>" + " ".join(sourced_sentence(s) for s in block["sentences"]) + "</p>")
+            else:
+                inner.append(evidence_table(block))
+        out.append(section(sec["id"], sec["heading"], "", '<div class="cd-text">' + "\n".join(inner) + "</div>"))
+    return "\n".join(out)
+
+
+def source_list(cs: dict) -> str:
+    lis = []
+    for s in cs["sources"]:
+        title = s["title"] if not DOSE_RX.search(s["title"]) else "Title on PubMed."
+        doi = (f' · <a href="https://doi.org/{e(s["doi"])}" rel="noopener">doi:{e(s["doi"])}</a>'
+               if s.get("doi") else "")
+        lis.append(f'<li id="src-{s["n"]}">{e(s["authors"])} ({e(s["year"])}). {e(title)} <i>{e(s["journal"])}</i>. '
+                   f'{e(s["publication_types"])}. <span class="ag-muted"><a href="https://pubmed.ncbi.nlm.nih.gov/'
+                   f'{e(s["pmid"])}/" rel="noopener">PMID {e(s["pmid"])}</a>{doi}</span></li>')
+    return section("primary-sources", "Sources for the sections above",
+                   f"Numbered in the order they are first cited. PubMed records retrieved {e(cs['retrieved'])}.",
+                   f'<ol class="cd-sources">{"".join(lis)}</ol>')
+
+
+def source_citations(cs: dict) -> list:
+    """JSON-LD citation entries for the numbered sources."""
+    out = []
+    for s in cs["sources"]:
+        c = {"@type": "ScholarlyArticle", "name": s["title"], "datePublished": s["year"],
+             "url": f"https://pubmed.ncbi.nlm.nih.gov/{s['pmid']}/"}
+        if s.get("doi"):
+            c["sameAs"] = f"https://doi.org/{s['doi']}"
+        out.append(c)
+    return out
+
+
+def sections_method(cs: dict) -> str:
+    first, last = cs["sections"][0]["heading"], cs["sections"][-1]["heading"]
+    return (f"<p>The sections from “{e(first)}” to “{e(last)}” were written for this page from the abstracts of "
+            f"the numbered sources, found through PubMed searches run on {e(cs['searched'])}. Each sentence cites "
+            "its sources, every number in them comes from a cited source or a logged search, and sentences that "
+            "begin “Our reading” are our synthesis of the cited sources rather than the finding of any one study. "
+            "The Evidence Level tables show what kind of study each claim rests on.</p>")
 
 
 # --------------------------------------------------------------------------- pages
@@ -589,7 +695,10 @@ def overview_page(cond, studies, trials, n_treat, robots, draft):
         cards.append(f'<a class="cd-card" href="{rel_for(cond, key)}"><b>{e(label)}</b><span>{e(note)}</span></a>')
     lis = "".join(study_li(s) for s in studies)
     jl = "; ".join(f"{e(j)} ({n})" for j, n in journals.most_common(3))
+    cs = load_condition_sections(cond["slug"])
+    sourced = (sourced_sections(cs) + "\n" + source_list(cs)) if cs else ""
     sections = (section("pages", f"{cond['short']}: more pages", "", f'<div class="cd-cards">{"".join(cards)}</div>')
+                + sourced
                 + section("studies", f"Latest {cond['short']} research",
                           f"{plural(len(studies), 'study', 'studies')} from PubMed, newest first."
                           + (f" Journals with the most: {jl}." if jl else ""),
@@ -597,12 +706,13 @@ def overview_page(cond, studies, trials, n_treat, robots, draft):
                           f'<p class="ag-muted">Search the full feed on the <a href="/{e(cond["old"])}">'
                           f'{e(cond["short"])} research feed</a>.</p>')
                 + method_section("<p>The description at the top is carried over from the tracker's "
-                                 f'<a href="/{e(cond["old"])}">{e(cond["short"])} research feed</a>.</p>'))
+                                 f'<a href="/{e(cond["old"])}">{e(cond["short"])} research feed</a>.</p>'
+                                 + (sections_method(cs) if cs else "")))
     desc = (f"What is {cond['short']}? {cond['name'][0].upper() + cond['name'][1:]}: research overview with "
             f"{len(studies):,} recent studies, {len(trials):,} clinical trials and treatments studied.")
     return page(cond, "overview", cond["t_overview"], desc, f"What is {cond['short']}?", "Condition research",
                 answer, sections, [("Studies", len(studies)), ("Trials", len(trials)), ("Recruiting", rec)],
-                robots, draft)
+                robots, draft, SECTIONS_CSS if cs else "", source_citations(cs) if cs else None)
 
 
 def index_page(summary: list) -> str:
