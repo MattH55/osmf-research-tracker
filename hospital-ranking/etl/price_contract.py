@@ -34,6 +34,7 @@ import uuid
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 CMS_DIR = ROOT / "data" / "cms"
@@ -504,6 +505,7 @@ class StrictHospitalMatcher:
         if not state:
             return None, "no_state"
         cities = {c for c in (norm_city(c) for c in cities) if c}
+        zips = {z for z in (str(z or "").strip()[:5] for z in zips) if len(z) == 5}  # "" must never equal ""
         found: dict[str, tuple[dict, str]] = {}
         saw_name = False
         for name in names:
@@ -548,6 +550,120 @@ class StrictHospitalMatcher:
         if saw_name:
             return None, "name_matched_but_city_or_uniqueness_failed"
         return None, "no_strict_name_match"
+
+    def resolve_listed_location(self, location_name: str, state: str, evidence: tuple[str, ...] = (),
+                                license_state: str | None = None,
+                                site_ccns: frozenset[str] = frozenset()) -> tuple[dict | None, str]:
+        """Resolve a cms-hpt.txt location-name, which states no city, ZIP or state of its own.
+
+        The name is tried against every CMS hospital in the state, each with its own city, so
+        a name such as "Providence St Joseph Hospital Eureka" is seen to fit the St Joseph
+        hospitals in Orange and Burbank as well. It resolves only when exactly one hospital
+        fits, or when one of several is singled out by:
+          1. its city being named in the location name or the file's own evidence
+             (MRF hospital_name / location_name, MRF file name) -> "<rule>+named-city";
+          2. a full-name match after abbreviation folding -> "<rule>+exact-name";
+          3. identical distinctive name tokens -> "<rule>+identical-name";
+          4. the cms-hpt.txt being served from the recorded website of exactly one of them
+             (site_ccns: CCNs whose discovered site shares the cms-hpt.txt host), and only if
+             that hospital's name accounts for every token of the location name -> "<rule>+own-website".
+        A file whose license_state names another state in which the same name designates a
+        hospital is never attached (Nemours Orlando's file vs Nemours Delaware). A license_state
+        naming a state with no such hospital is a slip in the file and is not held against it.
+        Labels: "name-unique-in-state" / "name-subset-unique-in-state" (+ tie-break suffix).
+        """
+        state = (state or "").upper().strip()
+        lic = (license_state or "").strip().upper()
+        if len(lic) == 2 and lic.isalpha() and state and lic != state:
+            # Deliberately looser than matching (plural-folded, >= 2 shared tokens one of them
+            # distinctive): it can only reject. CMS spells Orlando "NEMOURS CHILDRENS HOSPITAL".
+            ft = _plural_fold(name_tokens(location_name))
+            for other in self.by_state.get(lic, []):
+                shared = ft & _plural_fold(name_tokens(other.get("name", "")))
+                if len(shared) >= 2 and distinctive(shared):
+                    return None, "license_state_points_to_another_hospital"
+        if SYSTEM_MARKER_RE.search(location_name or ""):
+            return None, "system_level_name_needs_ccn"
+        toks = name_tokens(location_name)
+        if not toks or not state:
+            return None, "no_strict_name_match"
+        accepters: dict[str, tuple[dict, str]] = {}
+        for h in self.by_state.get(state, []):
+            if len(toks & name_tokens(h.get("name", ""))) < min(2, len(toks)):
+                continue  # cannot pass either name rule; skip the full check
+            got, how = self.match([location_name], state, {h.get("city") or ""}, {(h.get("zip") or "")[:5]})
+            if got and got["cmsProviderId"] == h["cmsProviderId"]:
+                label = "name-unique-in-state" if how == "name+city" else "name-subset-unique-in-state"
+                accepters[h["cmsProviderId"]] = (h, label)
+        if not accepters:
+            return None, "no_strict_name_match"
+        if len(accepters) == 1:
+            return next(iter(accepters.values()))
+        text = " " + (norm_city(" ".join([location_name, *[e for e in evidence if e]])) or "") + " "
+        named = [v for v in accepters.values()
+                 if (c := norm_city(v[0].get("city"))) and f" {c} " in text]
+        if len(named) == 1:
+            return named[0][0], named[0][1] + "+named-city"
+        full = full_name(location_name)
+        exact = [v for v in accepters.values() if full_name(v[0].get("name", "")) == full]
+        if len(exact) == 1:
+            return exact[0][0], exact[0][1] + "+exact-name"
+        same = [v for v in accepters.values() if name_tokens(v[0].get("name", "")) == toks]
+        if len(same) == 1:
+            return same[0][0], same[0][1] + "+identical-name"
+        # The website only settles a name that is merely too generic: the chosen hospital must
+        # account for every name token, so "Atrium Health Navicent Baldwin" served from the
+        # Macon hospital's site is not given to Macon (Baldwin is the Milledgeville hospital).
+        own = [v for k, v in accepters.items()
+               if k in site_ccns and toks <= name_tokens(v[0].get("name", ""))]
+        if len(own) == 1:
+            return own[0][0], own[0][1] + "+own-website"
+        return None, "ambiguous_hospital_match"
+
+
+LISTED_LOCATION_LABELS = tuple(
+    base + suffix
+    for base in ("name-unique-in-state", "name-subset-unique-in-state")
+    for suffix in ("", "+named-city", "+exact-name", "+identical-name", "+own-website")
+)
+
+
+def _plural_fold(tokens: frozenset[str]) -> frozenset[str]:
+    return frozenset(t[:-1] if len(t) > 3 and t.endswith("s") else t for t in tokens)
+
+
+def site_key(url: str | None) -> str | None:
+    """Registrable host of a URL (last two labels, www. dropped): eastalabamahealth.org."""
+    host = (urlparse(url or "").hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    parts = host.split(".")
+    return ".".join(parts[-2:]) if len(parts) >= 2 else None
+
+
+def ccns_by_site(sites: dict) -> dict[str, frozenset[str]]:
+    """{registrable host: CCNs whose discovered website (hospital-sites.json) is on it}."""
+    out: dict[str, set[str]] = defaultdict(set)
+    for ccn, entry in (sites or {}).items():
+        for cand in (entry or {}).get("candidates", []):
+            k = site_key(cand.get("url"))
+            if k:
+                out[k].add(ccn)
+    return {k: frozenset(v) for k, v in out.items()}
+_LEGAL_SUFFIXES = {"the", "inc", "llc", "lp", "llp", "ltd", "corp", "corporation", "pc", "pllc", "dba", "co"}
+_ABBREV = {"st": "saint", "mt": "mount", "ctr": "center", "cntr": "center", "centre": "center",
+           "hosp": "hospital", "med": "medical", "hlth": "health", "reg": "regional", "rgnl": "regional",
+           "mem": "memorial", "univ": "university", "ft": "fort"}
+
+
+def full_name(name: str) -> str:
+    """Whole facility name with abbreviations folded and legal suffixes dropped (keeps 'hospital',
+    'medical center', etc., which name_tokens discards)."""
+    s = (name or "").lower().replace("&", " and ").replace("’", "'")
+    s = re.sub(r"'s\b", "", s)
+    s = re.sub(r"^\s*\d{2}-?\d{7}\s*", " ", s)
+    toks = [_ABBREV.get(t, t) for t in re.sub(r"[^a-z0-9\s]", " ", s).split()]
+    return " ".join(t for t in toks if t not in _LEGAL_SUFFIXES)
 
 
 # ---------------------------------------------------------------- quarantine
@@ -656,9 +772,17 @@ def contract_problems(row: dict, codes: CodeIndex, hospitals_by_id: dict[str, di
 
 # ---------------------------------------------------------------- line rules
 
+# CPT/HCPCS modifiers are two characters (26, TC, LT, 59). Baptist Health Arkansas and Hartford
+# HealthCare write "0" in the modifiers column of every line to mean "none"; that is not a modifier.
+# "00" is NOT a placeholder: in Aetna-format files (Arkansas Heart, Day Kimball) it marks the global
+# component beside "26" and "TC" (code 7055100 / 7055126 / 70551TC), a separate single-payer fee
+# schedule that must not be pooled into the facility rate. Only the exact value "0" is exempt.
+NO_MODIFIER_PLACEHOLDERS = ("0",)
+
+
 def line_scope_problem(scope: str, setting, billing, modifiers) -> str | None:
     """Why an MRF line is outside the procedure's canonical scope (None = in scope)."""
-    if norm_label(modifiers):
+    if norm_label(modifiers) not in (None, *NO_MODIFIER_PLACEHOLDERS):
         return "line:has_modifier"
     setting = norm_label(setting)
     billing = norm_label(billing)

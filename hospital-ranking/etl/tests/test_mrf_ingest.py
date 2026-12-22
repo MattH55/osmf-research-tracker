@@ -70,6 +70,83 @@ class CmsHptTests(unittest.TestCase):
         self.assertFalse(ing.strict_match(m, HOSPITAL, "West Mercy Surgical Center")[0])
         self.assertFalse(ing.strict_match(m, HOSPITAL, "East Mercy Hospital")[0])
 
+    def test_location_name_is_resolved_state_wide_not_with_the_targets_city(self):
+        # Regression (audit 2026-12-21): cms-hpt.txt states no city, and the target's own city
+        # used to be passed as the source's, so Eureka's file attached to Orange and Burbank.
+        from price_contract import StrictHospitalMatcher
+
+        def hosp(ccn, name, city):
+            return {**HOSPITAL, "id": f"hosp-cms-{ccn}", "cmsProviderId": ccn, "name": name, "city": city, "zip": ""}
+
+        eureka = hosp("050006", "PROVIDENCE ST JOSEPH HOSPITAL", "EUREKA")
+        orange = hosp("050069", "PROVIDENCE ST. JOSEPH HOSPITAL", "ORANGE")
+        burbank = hosp("050235", "PROVIDENCE SAINT JOSEPH MEDICAL CTR", "BURBANK")
+        m = StrictHospitalMatcher([eureka, orange, burbank])
+        name = "Providence St Joseph Hospital Eureka"
+        self.assertTrue(ing.strict_match(m, eureka, name)[0])
+        self.assertFalse(ing.strict_match(m, orange, name)[0])
+        self.assertFalse(ing.strict_match(m, burbank, name)[0])
+        # a city named only in the MRF's own header or file name also singles one out
+        ok, how, _ = ing.strict_match(m, orange, "Providence St Joseph Hospital",
+                                      ("St  Joseph Hospital of Orange",))
+        self.assertTrue(ok)
+        self.assertTrue(how.endswith("+named-city"), how)
+        # an exact full name ("Medical Center" vs "Hospital") singles out Burbank
+        ok, how, _ = ing.strict_match(m, burbank, "Providence Saint Joseph Medical Center")
+        self.assertTrue(ok)
+        self.assertTrue(how.endswith("+exact-name"), how)
+        # nothing singles one out -> attached to none
+        for h in (eureka, orange, burbank):
+            self.assertFalse(ing.strict_match(m, h, "Providence St Joseph Hospital")[0])
+        # a cms-hpt.txt served from exactly one candidate's own website singles it out
+        ok, how, _ = ing.strict_match(m, orange, "Providence St Joseph Hospital", (), None, frozenset({"050069"}))
+        self.assertTrue(ok)
+        self.assertTrue(how.endswith("+own-website"), how)
+
+    def test_own_website_never_overrides_a_name_token_the_hospital_lacks(self):
+        # Regression (extracts-415 rebuild): Baldwin's file is listed on the Macon hospital's site;
+        # both names are subsets of "Atrium Health Navicent Baldwin", and the website must not
+        # hand Milledgeville's prices to Macon.
+        from price_contract import StrictHospitalMatcher
+
+        macon = {**HOSPITAL, "id": "hosp-cms-110107", "cmsProviderId": "110107", "state": "GA",
+                 "name": "ATRIUM HEALTH NAVICENT THE MEDICAL CENTER", "city": "MACON", "zip": ""}
+        baldwin = {**macon, "id": "hosp-cms-110150", "cmsProviderId": "110150",
+                   "name": "NAVICENT HEALTH BALDWIN", "city": "MILLEDGEVILLE"}
+        m = StrictHospitalMatcher([macon, baldwin])
+        name = "Atrium Health Navicent Baldwin"
+        for h in (macon, baldwin):
+            ok, how, _ = ing.strict_match(m, h, name, (), None, frozenset({"110107"}))
+            self.assertFalse(ok, (h["cmsProviderId"], how))
+
+    def test_license_state_rejects_only_when_it_names_another_hospital(self):
+        from price_contract import StrictHospitalMatcher
+
+        de = {**HOSPITAL, "id": "hosp-cms-083300", "cmsProviderId": "083300",
+              "name": "NEMOURS CHILDREN'S HOSPITAL, DELAWARE", "city": "WILMINGTON", "state": "DE", "zip": ""}
+        fl = {**de, "id": "hosp-cms-103304", "cmsProviderId": "103304",
+              "name": "NEMOURS CHILDRENS HOSPITAL, FLORIDA", "city": "ORLANDO", "state": "FL"}  # CMS spelling
+        m = StrictHospitalMatcher([de, fl])
+        # Orlando's file (licensed in FL, where the name is a real hospital) never prices Delaware
+        ok, how, _ = ing.strict_match(m, de, "NEMOURS CHILDREN'S HOSPITAL", (), "FL")
+        self.assertFalse(ok)
+        self.assertEqual(how, "license_state_points_to_another_hospital")
+        # a license_state slip naming a state with no such hospital is not held against the file
+        self.assertTrue(ing.strict_match(m, de, "NEMOURS CHILDREN'S HOSPITAL", (), "CA")[0])
+
+    def test_campus_names_go_to_their_own_campus(self):
+        from price_contract import StrictHospitalMatcher
+
+        main = {**HOSPITAL, "id": "hosp-cms-043300", "cmsProviderId": "043300",
+                "name": "ARKANSAS CHILDREN'S HOSPITAL", "city": "LITTLE ROCK", "state": "AR", "zip": ""}
+        nw = {**main, "id": "hosp-cms-043301", "cmsProviderId": "043301",
+              "name": "ARKANSAS CHILDREN'S NORTHWEST, INC", "city": "SPRINGDALE"}
+        m = StrictHospitalMatcher([main, nw])
+        self.assertTrue(ing.strict_match(m, main, "Arkansas Children's Hospital")[0])
+        self.assertFalse(ing.strict_match(m, nw, "Arkansas Children's Hospital")[0])
+        self.assertTrue(ing.strict_match(m, nw, "Arkansas Children's Northwest")[0])
+        self.assertFalse(ing.strict_match(m, main, "Arkansas Children's Northwest")[0])
+
     def test_system_level_name_never_matches_by_name(self):
         # "X Health System" may be a system-wide file covering several hospitals.
         from price_contract import StrictHospitalMatcher
@@ -210,6 +287,20 @@ class AssemblyTests(unittest.TestCase):
                        "row:duplicate_superseded"):
             self.assertIn(reason, q.counts, reason)
 
+    def test_zero_placeholder_is_not_a_modifier(self):
+        # Baptist Health Arkansas writes "0" in the modifiers column of every line to mean none;
+        # "00" is the Aetna global component (beside 26/TC) and stays a modifier.
+        from price_contract import line_scope_problem
+
+        for none in (None, "", "0", " 0 "):
+            self.assertIsNone(line_scope_problem("outpatient_procedure", "outpatient", "facility", none), none)
+        for real in ("26", "TC", "LT", "59", "00", "0|0", "000", "AS|51"):
+            self.assertEqual(line_scope_problem("outpatient_procedure", "outpatient", "facility", real),
+                             "line:has_modifier", real)
+        # the placeholder fixes the modifier reading only; a blank billing class is still rejected
+        self.assertEqual(line_scope_problem("outpatient_procedure", "outpatient", None, "0"),
+                         "line:billing_class_missing")
+
     def test_other_campus_and_future_vintage_are_quarantined(self):
         self._extract("v2_tall.csv", "https://www.westmercy.example/mrf/a.csv", location="West Mercy Surgical Center")
         self._extract("v3_wide.csv", "https://www.westmercy.example/mrf/c.csv", retrieved="2026-03-15T00:00:00Z")
@@ -217,6 +308,26 @@ class AssemblyTests(unittest.TestCase):
         self.assertEqual(rows, [])
         self.assertIn("file:cms_hpt_location_no_longer_matches", q.counts)
         self.assertIn("row:vintage_after_retrieval", q.counts)
+
+    def test_one_file_never_prices_two_hospitals(self):
+        # The same mrf-url under two location names, each resolving to a different CCN.
+        twin = {**HOSPITAL, "id": "hosp-cms-990003", "cmsProviderId": "990003", "name": "North Mercy Hospital"}
+        url = "https://www.westmercy.example/mrf/a.csv"
+        self._extract("v2_tall.csv", url)
+        src = {"ccn": twin["cmsProviderId"], "mrfUrl": url, "cmsHptUrl": "https://www.westmercy.example/cms-hpt.txt",
+               "sourcePageUrl": None, "locationName": "North Mercy Hospital", "hospitalMatch": "name+city",
+               "retrievedAt": "2026-05-01T12:00:00Z"}
+        raw = ing.build_extract(FIX / "v2_tall.csv", CODES, src, {"sha256": "ab" * 32, "bytes": 1})
+        ing.save_extract(self.tmp / f"{twin['cmsProviderId']}-{ing.url_hash(url)}.json.gz", raw)
+        rows, _meta, q = ing.assemble(self.tmp, CODES, [HOSPITAL, OTHER, twin])
+        self.assertEqual(rows, [])
+        self.assertEqual(q.counts["file:mrf_url_claimed_by_several_hospitals"], 2)
+
+    def test_rows_carry_this_rebuilds_match_label(self):
+        self._extract("v2_tall.csv", "https://www.westmercy.example/mrf/a.csv")
+        rows, _meta, _q = ing.assemble(self.tmp, CODES, [HOSPITAL, OTHER])
+        self.assertTrue(rows)
+        self.assertEqual({r["hospitalMatch"] for r in rows}, {"name-unique-in-state"})
 
     def test_stale_codes_key_is_refused(self):
         p = self._extract("v2.json", "https://www.westmercy.example/mrf/b.json")
