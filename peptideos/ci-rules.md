@@ -153,6 +153,16 @@ Linter counts `unknowns` items. CI fails if count < 3.
 
 ---
 
+## Rule 13: Safety Statement Agrees With the Grade
+**Check:** A record graded S1 or S2 must not set `safety.no_data_statement: true`.
+
+- ❌ BANNED: grade `S2` with `no_data_statement: true`. The page would print "There are no adequate human safety data" beside "Substantial controlled-trial safety data".
+- ✅ ALLOWED: `no_data_statement: true` with grades S3–S5 (limited, minimal or no human safety data)
+
+`validate()` in `scripts/peptideos_lib.py` rejects the record, and the build stops.
+
+---
+
 ## Enforcement Summary
 
 | Check | Tool | Trigger |
@@ -160,6 +170,7 @@ Linter counts `unknowns` items. CI fails if count < 3.
 | Rules 1–8 | `grep` + regex patterns | Pre-commit hook |
 | Rule 9 (sources) | Custom CI script (test all URLs) | Build step, must pass before merge |
 | Rule 10–12 | Schema validation + grep | Pre-commit hook |
+| Rule 13 (safety statement) | `validate()` in `scripts/peptideos_lib.py` | `build_peptideos.py` and `--check` |
 
 **Build command:**
 ```bash
