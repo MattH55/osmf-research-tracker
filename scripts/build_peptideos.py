@@ -3,16 +3,20 @@
 
     python scripts/build_peptideos.py                    # validate + lint + render
     python scripts/build_peptideos.py --refresh-trials   # also refresh ClinicalTrials.gov denominators
-    python scripts/build_peptideos.py --check            # validate + lint only
+    python scripts/build_peptideos.py --check            # validate + lint + check generated copy, write nothing
 
 Records: peptideos/data/compounds/<slug>.yaml (protocol: peptideos/data/RESEARCH_PROTOCOL.md).
 Any schema or editorial-lint violation, or a failed source check recorded in
 peptideos/data/source-check.json (scripts/verify_peptideos_sources.py), exits 1 and writes nothing.
+The generated copy is checked too (copy_errors: titles, metas, H1s, FAQs, comparison pages), in --check as well.
+Pages: index, one page per compound with a record-built FAQ, regulatory-status.html, compare/<a>-vs-<b>.html +
+compare/index.html, and the policy pages.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import html as html_lib
 import io
 import json
 import re
@@ -25,7 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from peptideos_lib import (CLASSES, DATA, JURIS, PEP, REG_STATUS, SAFETY, TIER_LABEL, TIER_SHORT, TIERS, TRIALS,  # noqa: E402
-                           WADA, best_tier, load_all, main_class)
+                           WADA, best_tier, lint_text, load_all, main_class)
 
 SITE = "https://research.opensourcemed.info/peptideos/"
 REPO = "https://github.com/MattH55/osmf-research-tracker"
@@ -42,6 +46,81 @@ STANDING = {
           "seeking approval. Material sold under this name, typically labelled “research chemical, not for human "
           "consumption”, is of unverified identity and purity and is not manufactured to pharmaceutical standards."),
 }
+
+# ── search-facing names and titles (SEO spec Phase 1, 4.3) ───────────────
+# Name people search for, keyed by slug. Every part must be one of the record's
+# own names (checked in copy_errors); records are never renamed.
+SEARCH_NAME = {
+    "elamipretide": "SS-31 (elamipretide)",
+    "bremelanotide": "PT-141 (bremelanotide)",
+    "afamelanotide": "Afamelanotide (Melanotan-1)",
+    "melanotan-ii": "Melanotan II (MT-II)",
+    "ghk-cu": "GHK-Cu (copper peptide)",
+    "epitalon": "Epitalon (epithalon)",
+    "thymosin-alpha-1": "Thymosin alpha-1 (thymalfasin)",
+    "leuprolide": "Leuprolide (leuprorelin)",
+}
+# <title> stems for the priority pages; the rest use TITLE_DEFAULT. fit_title() adds "| PeptideOS" when it fits.
+TITLE_STEM = {
+    "ghk-cu": "GHK-Cu (copper peptide): evidence, regulatory status, safety",
+    "bpc-157": "BPC-157 peptide: evidence, regulatory status and safety",
+    "tb-500": "TB-500 peptide: evidence, regulatory status and safety",
+    "sermorelin": "Sermorelin: what it is, human evidence and FDA status",
+    "tesamorelin": "Tesamorelin: evidence, FDA approval status and safety",
+    "kpv": "KPV peptide: evidence, regulatory status and safety",
+    "elamipretide": "SS-31 (elamipretide): evidence, regulatory status, safety",
+    "thymosin-alpha-1": "Thymosin alpha-1: evidence, regulatory status and safety",
+    "epitalon": "Epitalon (epithalon): evidence, regulatory status, safety",
+    "mots-c": "MOTS-c peptide: evidence, regulatory status and safety",
+    "cjc-1295": "CJC-1295 peptide: evidence, regulatory status and safety",
+    "ipamorelin": "Ipamorelin: evidence, regulatory status and safety",
+    "aod-9604": "AOD-9604 peptide: evidence, regulatory status and safety",
+    "melanotan-ii": "Melanotan II (MT-II): evidence, regulatory status, safety",
+    "afamelanotide": "Afamelanotide (Melanotan-1): evidence and FDA status",
+    "bremelanotide": "PT-141 (bremelanotide): evidence, FDA status and safety",
+    "semax": "Semax peptide: evidence, regulatory status and safety",
+    "selank": "Selank peptide: evidence, regulatory status and safety",
+    "retatrutide": "Retatrutide peptide: evidence, regulatory status and safety",
+    "ll-37": "LL-37 peptide: evidence, regulatory status and safety",
+}
+TITLE_DEFAULT = "{name}: what it is, human evidence and FDA status"
+TITLE_MAX = 65
+# Related pairs (4.5). Both slugs must be records; stored in alphabetical order, which is the URL order.
+PAIRS = [("bpc-157", "tb-500"), ("cjc-1295", "ipamorelin"), ("sermorelin", "tesamorelin"), ("ipamorelin", "sermorelin"),
+         ("ipamorelin", "tesamorelin"), ("selank", "semax"), ("afamelanotide", "melanotan-ii"), ("cjc-1295", "sermorelin"),
+         ("cjc-1295", "tesamorelin"), ("aod-9604", "tesamorelin"), ("aod-9604", "retatrutide")]
+PAIR_NAMES: dict[str, str] = {}  # slug -> display name, filled in render_all()
+# Words generated copy (titles, metas, headings, FAQs, comparison text) must not contain. A record field that
+# contains one is left out of that copy whole (whole()), with a pointer to the page section that shows it;
+# it is never shortened, so a dropped caveat cannot make an answer read more favourably than the record.
+BANNED_COPY = re.compile(r"\b(?:dos(?:e|es|ed|age|ing)|protocols?|reconstitut\w*|vendors?|buy\w*|for sale|stack\w*)\b", re.I)
+# Meta descriptions: places a too-long first sentence may be cut (before a trailing modifier), and words
+# that, if they fall in the dropped part, forbid the cut because the shortened sentence would overstate.
+META_CUT = re.compile(r", | (?:that|which|developed|first described|made|found|designed|encoded|matching|corresponding|"
+                      r"originally|with|modified|engineered|from|related to|derived from) ")
+QUALIFIER = re.compile(r"\b(?:only|not|no|except|but|unless|without)\b", re.I)
+
+
+def fit_title(*stems: str) -> str:
+    """First stem that fits with the brand suffix, else first that fits alone, else the shortest."""
+    for s in stems:
+        if len(s + " | PeptideOS") <= TITLE_MAX:
+            return s + " | PeptideOS"
+    for s in stems:
+        if len(s) <= TITLE_MAX:
+            return s
+    return min(stems, key=len)
+
+
+def whole(text: str) -> str:
+    """The record field as written, or "" when it holds a banned word."""
+    text = (text or "").strip()
+    return "" if BANNED_COPY.search(text) else text
+
+
+def sentence(text: str) -> str:
+    text = (text or "").strip().rstrip(":;,").rstrip()
+    return text if not text or text[-1] in ".?!" else text + "."
 
 
 # ── page chrome ──────────────────────────────────────────────────────────
@@ -113,6 +192,193 @@ def display_name(rec: dict) -> str:
     return name[:1].upper() + name[1:]
 
 
+def search_name(rec: dict) -> str:
+    return SEARCH_NAME.get(rec["slug"], display_name(rec))
+
+
+def all_names(rec: dict) -> list[str]:
+    n = rec["names"]
+    out = []
+    for x in [n.get("inn")] + (n.get("common") or []) + (n.get("codes") or []) + (n.get("brands") or []):
+        if x and x.lower() not in {y.lower() for y in out}:
+            out.append(x)
+    return out
+
+
+def reg_by_j(rec: dict) -> dict[str, list[dict]]:
+    by_j: dict[str, list[dict]] = {}
+    for r in rec["regulatory"]:
+        by_j.setdefault(r["jurisdiction"], []).append(r)
+    return by_j
+
+
+def distinct(xs):
+    out = []
+    for x in xs:
+        if x not in out:
+            out.append(x)
+    return out
+
+
+def src_label(r: dict, width: int = 60) -> str:
+    """Link text for a regulatory source: its recorded title (cut at a word boundary), else the host."""
+    t = (r.get("source_title") or "").strip()
+    if not t:
+        return (urllib.parse.urlparse(r["source_url"]).hostname or "").removeprefix("www.")
+    return t if len(t) <= width else t[:width].rsplit(" ", 1)[0].rstrip(" ,;:(") + "…"
+
+
+def us_labels(rec: dict) -> str:
+    labs = distinct(REG_STATUS[r["status"]] for r in reg_by_j(rec).get("US", []))
+    return "; ".join(labs) if labs else "Not verified"
+
+
+def compound_meta(rec: dict) -> str:
+    """{Name}: {first sentence of what_it_is}. Best evidence tier. US status. Safety grade. Record fields only, <=160."""
+    name = search_name(rec)
+    tail = f" Best evidence tier {best_tier(rec)}. US status: {us_labels(rec)}. Safety grade {rec['safety']['grade']}."
+    first = whole(re.split(r"(?<=[.!?])\s+", rec["what_it_is"].strip())[0])
+    if first and first.split()[0] in ("A", "An", "The"):
+        first = first[0].lower() + first[1:]
+    cands = []
+    if first:
+        cands.append(first)
+        # Too long: cut before a trailing modifier (comma clause, relative clause, participle), longest first.
+        # A cut needs at least four words before it, and is refused when the dropped part carries a
+        # qualifier ("only", "not", "no", "except", "but"), so a shortened sentence never changes meaning.
+        body = first.rstrip(".")
+        cuts = sorted({m.start() for m in META_CUT.finditer(body)}, reverse=True)
+        for at in cuts:
+            head, rest = body[:at].rstrip(" ,"), body[at:]
+            if len(head.split()) >= 4 and not QUALIFIER.search(rest) and not re.search(r"\b(?:and|or)$", head):
+                cands.append(head + ".")
+    for c in cands:
+        for nm in distinct([name, name.split(" (")[0]]):
+            d = f"{nm}: {c}{tail}"
+            if len(d) <= 160:
+                return d
+    return f"{name}:{tail}"
+
+
+REG_POINTER = "The full regulatory detail, with its quoted source, is in the Regulatory status section of this page."
+
+
+def faq_items(rec: dict) -> list[tuple[str, str]]:
+    """Question/answer pairs assembled only from record fields; a question whose source is empty is skipped."""
+    nm = search_name(rec)
+    n = rec["names"]
+    qa: list[tuple[str, str]] = []
+    what = whole(rec["what_it_is"])
+    if what:
+        qa.append((f"What is {nm}?", what))
+    disp = display_name(rec).lower()
+    codes = n.get("codes") or []
+    others, seen = [], {disp}
+    for x in [n.get("inn")] + (n.get("common") or []):
+        if x and x.lower() not in seen and x not in codes:
+            others.append(x)
+            seen.add(x.lower())
+    parts = []
+    if others: parts.append("Other names: " + ", ".join(others) + ".")
+    if codes: parts.append("Development codes: " + ", ".join(codes) + ".")
+    if n.get("brands"): parts.append("Brand names: " + ", ".join(n["brands"]) + ".")
+    if parts:
+        qa.append((f"What other names does {nm} have?", " ".join(parts)))
+    by_j = reg_by_j(rec)
+    held: set[str] = set()
+    us = []
+    for r in by_j.get("US", []):
+        s = f"US status: {REG_STATUS[r['status']]}."
+        d = whole(r["detail"])
+        if d: s += " " + sentence(d)
+        else: held.add("reg")
+        q = r.get("quote") or ""
+        if q and not BANNED_COPY.search(q):
+            s += f" Quoted from the source: “{q.strip()}”"
+        src = r.get("source_title") or urllib.parse.urlparse(r["source_url"]).hostname
+        s += f" Source: {src.strip()}, retrieved {r['retrieved']}."
+        us.append(s)
+    if us:
+        if "reg" in held:
+            us.append(REG_POINTER)
+        qa.append((f"Is {nm} approved by the FDA?", " ".join(us)))
+    held.discard("reg")
+    out = []
+    for j in [j for j in JURIS if j != "US"]:
+        rs = by_j.get(j, [])
+        if not rs:
+            out.append(f"{JURIS[j]}: Not verified.")
+        for r in rs:
+            d = whole(r["detail"])
+            if not d: held.add("reg")
+            out.append(f"{JURIS[j]}: {REG_STATUS[r['status']]}." + (" " + sentence(d) if d else ""))
+    if "reg" in held:
+        out.append(REG_POINTER)
+    qa.append((f"What is the regulatory status of {nm} outside the US?", " ".join(out)))
+    ev = []
+    for e in sorted(rec["evidence"], key=lambda e: TIERS.index(e["tier"])):
+        if BANNED_COPY.search(e["indication"]):
+            continue
+        s = f"{sentence(e['indication'])} Tier {e['tier']} ({TIER_LABEL[e['tier']]})."
+        summ = whole(e["summary"])
+        if summ: s += " " + sentence(summ)
+        else: held.add("ev")
+        ev.append(s)
+    if ev:
+        if "ev" in held:
+            ev.append("The full summary for each use is in the What the human evidence shows section of this page.")
+        qa.append((f"What does the human evidence show for {nm}?", " ".join(ev)))
+    sf = rec["safety"]
+    s = f"Safety grade {sf['grade']}: {SAFETY[sf['grade']]}."
+    if sf.get("no_data_statement"):
+        s += " There are no adequate human safety data. The absence of reported harm is not evidence of safety."
+    skipped = False
+    sigs = []
+    for sg in sf.get("known_signals") or []:
+        if BANNED_COPY.search(sg["signal"]):
+            skipped = True
+            continue
+        evd = whole(sg.get("evidence") or "")
+        if sg.get("evidence") and not evd:
+            skipped = True
+        sigs.append(sentence(sg["signal"]) + (" " + sentence(evd) if evd else ""))
+    if sigs:
+        s += " Recorded signals: " + " ".join(sigs)
+    elif not sf.get("no_data_statement") and not skipped:
+        s += " No specific safety signal is recorded here."
+    if skipped:
+        s += " The full text of every recorded signal is in the Safety signals section of this page."
+    qa.append((f"What safety signals are recorded for {nm}?", s))
+    sp = rec.get("sport")
+    if sp:
+        s = f"WADA status: {WADA[sp['wada_status']]}" + (f", class {sp['wada_class']}" if sp.get("wada_class") else "") + "."
+        d = whole(sp.get("detail") or "")
+        if d: s += " " + sentence(d)
+        elif sp.get("detail"): s += " " + REG_POINTER
+        qa.append((f"Is {nm} prohibited in sport?", s))
+    unk = [sentence(u) for u in rec["unknowns"] if not BANNED_COPY.search(u)]
+    if unk:
+        s = " ".join(unk)
+        if len(unk) < len(rec["unknowns"]):
+            s += " Further unknowns are listed in the What is unknown section of this page."
+        qa.append((f"What is unknown about {nm}?", s))
+    return qa
+
+
+def faq_html(qa: list[tuple[str, str]]) -> str:
+    return '<div class="faq">' + "".join(f'<h3>{esc(q)}</h3><p>{esc(a)}</p>' for q, a in qa) + "</div>"
+
+
+def faq_ld(qa: list[tuple[str, str]]) -> dict:
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+
+
+def pair_slug(a: str, b: str) -> str:
+    a, b = sorted((a, b))
+    return f"{a}-vs-{b}"
+
+
 def matrix(evs: list[dict]) -> str:
     """Several claimed uses: one ladder per row, sharing the E1-E8 axis."""
     head = "".join(f'<th scope="col">{t}</th>' for t in TIERS)
@@ -160,8 +426,9 @@ def _ctgov_total(url: str) -> int:
 
 
 # ── compound page ────────────────────────────────────────────────────────
-def compound_page(rec: dict, counts: dict) -> str:
+def compound_page(rec: dict, counts: dict, n_recs: int = 0, slugs: frozenset = frozenset()) -> str:
     name = display_name(rec)
+    sname = search_name(rec)
     n = rec["names"]
     cls = main_class(rec)
     cites: list[dict] = []
@@ -197,7 +464,7 @@ def compound_page(rec: dict, counts: dict) -> str:
         (f'<li class="cls-{c}" title="{JURIS[j]}: {CLASSES[c]}">{j} <b>{c}</b> {CLASSES[c].lower()}</li>' if c else
          f'<li class="unver" title="{JURIS[j]}: not verified">{j} <b>?</b> not verified</li>')
         for j, c in ((j, rec["class_by_jurisdiction"].get(j)) for j in JURIS))
-    hero = (f'<div class="hero"><div class="kicker">Class {cls} &middot; {CLASSES[cls]}</div><h1>{esc(name)}</h1>'
+    hero = (f'<div class="hero"><div class="kicker">Class {cls} &middot; {CLASSES[cls]}</div><h1>{esc(sname)}: evidence, regulatory status and safety</h1>'
             f'{seqh}{seqnote}<p class="names">{" &middot; ".join(bits)}</p>'
             f'<p class="lede">{esc(rec["what_it_is"])}</p><ul class="classrow" aria-label="Class by jurisdiction">{classrow}</ul></div>')
 
@@ -237,7 +504,9 @@ def compound_page(rec: dict, counts: dict) -> str:
                   f'“{esc(sport.get("quote", ""))}” <a class="citeurl" href="{esc(sport["source_url"])}">WADA source</a></p>')
     secs.append(("Regulatory status, by jurisdiction",
                  notice + f'<div class="tablewrap"><table class="reg"><thead><tr><th>Jurisdiction</th><th>Status</th><th>Detail and primary source</th></tr></thead>'
-                 f'<tbody>{"".join(rows)}</tbody></table></div>{sporth}'))
+                 f'<tbody>{"".join(rows)}</tbody></table></div>{sporth}'
+                 f'<p class="muted" style="font-size:.85rem">Status of all {n_recs or "PeptideOS"} compounds side by side: '
+                 '<a href="../regulatory-status.html">regulatory status table, by jurisdiction</a>.</p>'))
     # 5. human evidence
     evh = []
     for e in evs:
@@ -281,6 +550,11 @@ def compound_page(rec: dict, counts: dict) -> str:
     secs.append(("Safety signals", sh))
     # 7. unknowns
     secs.append(("What is unknown", '<ul class="unknowns">' + "".join(f"<li>{esc(u)}</li>" for u in rec["unknowns"]) + "</ul>"))
+    # 7b. questions, answered only from the record fields above (FAQPage JSON-LD carries the same text)
+    qa = faq_items(rec)
+    secs.append((f"Questions about {esc(sname)}", faq_html(qa)
+                 + '<p class="muted" style="font-size:.85rem">Each answer repeats fields of this compound&rsquo;s record; '
+                   'sources, quotes and citations are in the sections above.</p>'))
     # 8. purity
     secs.append(("Product quality", '<p>No independent purity results have been published for this compound yet. '
                  'The <a href="../purity.html">purity programme</a> will publish full methods and vendor-named results, passes and failures, '
@@ -298,23 +572,34 @@ def compound_page(rec: dict, counts: dict) -> str:
         secs.append(("Mechanism", f'<p class="mech">{esc(rec["mechanism"])}</p><p class="muted" style="font-size:.85rem">'
                      'Mechanism is placed last on purpose: a plausible mechanism is not evidence that a compound works in people.</p>'))
     body_secs = "".join(f'<section class="sec"><h2><span class="n">{i:02d}</span>{t}</h2>{b}</section>' for i, (t, b) in enumerate(secs, 1))
+    rel = [(a, b) for a, b in PAIRS if rec["slug"] in (a, b) and a in slugs and b in slugs]
+    if rel:
+        items = []
+        for a, b in rel:
+            other = b if a == rec["slug"] else a
+            items.append(f'<li><a href="../compare/{pair_slug(a, b)}.html">{esc(PAIR_NAMES[a])} vs {esc(PAIR_NAMES[b])}</a>, side by side '
+                         f'&middot; <a href="{other}.html">{esc(PAIR_NAMES[other])} record</a></li>')
+        body_secs += ('<section class="sec"><h2>Compare with related compounds</h2><ul>' + "".join(items) + "</ul>"
+                      '<p class="muted" style="font-size:.85rem"><a href="../compare/index.html">All comparisons</a></p></section>')
     rv = f'<p class="muted" style="font-size:.85rem;margin-top:30px">Reviewed by {esc(rec["reviewer"])} on {esc(str(rec["last_reviewed"]))}. ' \
          f'Found an error? It goes in the <a href="../corrections.html">corrections log</a>: <a href="mailto:contact@opensourcemed.info?subject=PeptideOS%20correction:%20{esc(rec["slug"])}">report it</a>.</p>'
     best = best_tier(rec)
-    desc = (f"{name}: evidence tier {best} ({TIER_SHORT[best]}), regulatory status in {len(JURIS)} jurisdictions with primary sources, "
-            f"safety grade {sf['grade']}, and what is unknown. No dosing, no vendors.")[:300]
-    ld = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": f"{name} — PeptideOS",
-           "url": SITE + f"compounds/{rec['slug']}.html", "lastReviewed": str(rec["last_reviewed"]),
+    desc = compound_meta(rec)
+    url = SITE + f"compounds/{rec['slug']}.html"
+    ld = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": f"{sname} — PeptideOS",
+           "url": url, "lastReviewed": str(rec["last_reviewed"]),
            "reviewedBy": {"@type": "Organization", "name": "Open Source Medicine Foundation"},
-           "about": {"@type": "Drug", "name": name, "alternateName": [x for x in (n.get("common") or []) + (n.get("codes") or []) if x != name] or None,
+           "about": {"@type": "Drug", "name": name, "alternateName": [x for x in all_names(rec) if x.lower() != name.lower()] or None,
                      "nonProprietaryName": n.get("inn") or None},
+           "breadcrumb": {"@id": url + "#breadcrumb"},
            "isAccessibleForFree": True},
-          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "PeptideOS", "item": SITE},
-              {"@type": "ListItem", "position": 2, "name": name, "item": SITE + f"compounds/{rec['slug']}.html"}]}]
+              {"@type": "ListItem", "position": 2, "name": name, "item": url}]},
+          faq_ld(qa)]
     first = ('<p class="kicker"><a href="../index.html">&larr; All compounds</a> &middot; evidence tier first, by design</p>'
              f'<section aria-label="Evidence tier by indication">{top}</section>')
-    return page(title=f"{name}: evidence tier, regulatory status and safety | PeptideOS", desc=desc,
+    return page(title=fit_title(TITLE_STEM.get(rec["slug"]) or TITLE_DEFAULT.format(name=sname)), desc=desc,
                 path=f"compounds/{rec['slug']}.html", body=first + hero + body_secs + rv, active="idx",
                 reviewed=rec["last_reviewed"], source=SRC + f"data/compounds/{rec['slug']}.yaml", jsonld=ld)
 
@@ -384,15 +669,168 @@ f.addEventListener('change',run);})();
     legend = ('<p class="muted" style="font-size:.88rem">Sorted by the best-supported use, strongest first. Tiers run from '
               '<span class="chip t1">E1</span> multiple adequate RCTs to <span class="chip t8">E8</span> no published efficacy evidence in any model; '
               'colour encodes knowledge, not danger (<a href="methods.html">rubric</a>). Each small bar marks one claimed use.</p>')
-    ld = [{"@context": "https://schema.org", "@type": "Dataset", "name": "PeptideOS evidence and regulatory map",
-           "description": "Evidence tiers, regulatory status by jurisdiction with primary-source quotes, safety grades and documented unknowns for therapeutic peptides.",
-           "url": SITE, "license": "https://creativecommons.org/licenses/by/4.0/", "dateModified": TODAY,
-           "creator": {"@type": "Organization", "name": "Open Source Medicine Foundation", "url": "https://opensourcemed.info"},
-           "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "data/peptideos.json"},
-                            {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "data/peptideos.csv"}]}]
-    return page(title="PeptideOS: evidence tiers and regulatory status for therapeutic peptides",
-                desc=f"{N} peptides from semaglutide to BPC-157, each graded E1–E8 for human evidence, with regulatory status in 7 jurisdictions from primary sources. No dosing, no vendors.",
-                path="index.html", body=thesis + filters + legend + "".join(bands) + js, active="idx", jsonld=ld)
+    views = ('<p class="kicker noprint" style="margin-top:6px">Other views: <a href="regulatory-status.html">regulatory status of all '
+             f'{N} compounds, by jurisdiction</a> &middot; <a href="compare/index.html">side-by-side comparisons</a></p>')
+    return page(title=fit_title(f"Peptides: evidence tiers and regulatory status for {N} compounds"),
+                desc=f"{N} peptides from semaglutide to BPC-157, each graded E1–E8 for human evidence and S1–S5 for safety, with regulatory status by jurisdiction from primary sources.",
+                path="index.html", body=thesis + views + filters + legend + "".join(bands) + js, active="idx", jsonld=[dataset_ld(SITE)])
+
+
+def dataset_ld(url: str) -> dict:
+    return {"@context": "https://schema.org", "@type": "Dataset", "name": "PeptideOS evidence and regulatory map",
+            "description": "Evidence tiers, regulatory status by jurisdiction with primary-source quotes, safety grades and documented unknowns for therapeutic peptides.",
+            "url": url, "license": "https://creativecommons.org/licenses/by/4.0/", "dateModified": TODAY,
+            "creator": {"@type": "Organization", "name": "Open Source Medicine Foundation", "url": "https://opensourcemed.info"},
+            "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "data/peptideos.json"},
+                             {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "data/peptideos.csv"}]}
+
+
+def crumbs(*items: tuple[str, str]) -> dict:
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate((("PeptideOS", SITE),) + items, 1)]}
+
+
+# ── regulatory-status table (4.7.1) ──────────────────────────────────────
+def regulatory_page(recs: list[dict]) -> str:
+    N = len(recs)
+    rows = []
+    for r in sorted(recs, key=lambda r: display_name(r).lower()):
+        by_j = reg_by_j(r)
+        cells = []
+        for j in JURIS:
+            c = r["class_by_jurisdiction"].get(j)
+            sts = distinct(x["status"] for x in by_j.get(j, []))
+            st = (" ".join(f"<code>{esc(x)}</code>" for x in sts) if sts else '<span class="unver">Not verified</span>')
+            cells.append(f'<td data-j="{j}"><b title="{esc(CLASSES[c]) if c else "Class not verified"}">{c or "?"}</b> {st}</td>')
+        srcs = distinct((x["source_url"], src_label(x), x.get("source_title") or "", str(x["retrieved"])) for x in by_j.get("US", []))
+        src = "<br>".join(f'<a class="citeurl" href="{esc(u)}" title="{esc(t)}">{esc(h)}</a> &middot; {esc(d)}'
+                          for u, h, t, d in srcs) or '<span class="unver">Not verified</span>'
+        rows.append(f'<tr><th scope="row"><a href="compounds/{r["slug"]}.html">{esc(display_name(r))}</a></th>{"".join(cells)}<td>{src}</td></tr>')
+    head = "".join(f'<th scope="col" title="{JURIS[j]}">{j}</th>' for j in JURIS)
+    classes = ("<li><b>A</b>, Approved: marketing authorisation in the jurisdiction.</li>"
+               "<li><b>B</b>, Investigational: in active, sponsored clinical development and not approved there.</li>"
+               "<li><b>C</b>, Gray market: neither.</li><li><b>?</b>: class not verified.</li>")
+    stl = "".join(f"<li><code>{k}</code>: shown on compound pages as &ldquo;{esc(v)}&rdquo;.</li>" for k, v in REG_STATUS.items())
+    body = f"""<div class="prose"><div class="kicker">Regulatory status &middot; {N} compounds &middot; 7 jurisdictions</div>
+<h1>Regulatory status of {N} peptides, by jurisdiction</h1>
+<p class="lede">Each cell shows the compound&rsquo;s class in that jurisdiction and the status value stored in its record. Every status comes from a dated primary regulator source, quoted on the compound page. Where no source has been verified the cell says &ldquo;Not verified&rdquo; rather than showing an unsourced status.</p></div>
+<div class="tablewrap"><table class="reg regall"><caption class="kicker">Class letter, then status value as stored; the last column links the US primary source(s) with retrieval date</caption>
+<thead><tr><th scope="col">Compound</th>{head}<th scope="col">US primary source</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<div class="prose"><h2>Legend</h2>
+<h3>Class (per jurisdiction)</h3><ul>{classes}</ul>
+<h3>Status values, exactly as stored</h3><ul>{stl}</ul>
+<p>Class and status are recorded separately: a class letter can appear where no status has yet been verified from a primary source. A status value records a regulator&rsquo;s listing; it is not a legal conclusion. The detail, verbatim quote and retrieval date behind each status are on the compound page, and the full records are in the <a href="data.html">open data</a>. Grading rules: <a href="methods.html">method</a>.</p>
+<p><a href="compare/index.html">Side-by-side comparisons</a> &middot; <a href="index.html">All compounds by evidence tier</a></p></div>"""
+    url = SITE + "regulatory-status.html"
+    return page(title=fit_title("Peptide regulatory status: FDA and 6 other jurisdictions"),
+                desc=(f"Approval and compounding status of {N} peptides in the US, EU, UK, Canada, Australia, Japan and China, "
+                      "as recorded from dated primary regulator sources."),
+                path="regulatory-status.html", body=body, active="idx", reviewed=min(str(r["last_reviewed"]) for r in recs),
+                jsonld=[dataset_ld(url), crumbs(("Regulatory status by jurisdiction", url))])
+
+
+# ── comparison pages (4.7.2) ─────────────────────────────────────────────
+def _ul(items: list[str]) -> str:
+    return "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>" if items else '<span class="muted">None recorded</span>'
+
+
+def compare_cells(rec: dict) -> dict[str, str]:
+    by_j = reg_by_j(rec)
+    disp = display_name(rec).lower()
+    names = [x for x in all_names(rec) if x.lower() != disp]
+    cls = " &middot; ".join(f'{j} <b>{c or "?"}</b>' for j, c in ((j, rec["class_by_jurisdiction"].get(j)) for j in JURIS))
+    us = []
+    for x in by_j.get("US", []):
+        us.append(f'{esc(REG_STATUS[x["status"]])} (<code>{esc(x["status"])}</code>) &middot; '
+                  f'<a class="citeurl" href="{esc(x["source_url"])}" title="{esc(x.get("source_title") or "")}">{esc(src_label(x))}</a>, '
+                  f'retrieved {esc(str(x["retrieved"]))}')
+    evs = []
+    for e in sorted(rec["evidence"], key=lambda e: TIERS.index(e["tier"])):
+        if BANNED_COPY.search(e["indication"]):
+            continue
+        rc = e.get("human_rcts")
+        evs.append(f'<span class="chip t{tnum(e["tier"])}">{e["tier"]}</span> {esc(e["indication"])}'
+                   f' &middot; published human RCTs: {"not counted" if rc is None else rc}')
+    sf = rec["safety"]
+    sigs = [esc(s["signal"]) for s in sf.get("known_signals") or [] if not BANNED_COPY.search(s["signal"])]
+    if len(sigs) < len(sf.get("known_signals") or []):
+        sigs.append('<span class="muted">further signals on the compound page</span>')
+    if not sigs and sf.get("no_data_statement"):
+        sigs = ["No adequate human safety data"]
+    sp = rec.get("sport")
+    wada = (WADA[sp["wada_status"]] + (f', class {esc(sp["wada_class"])}' if sp.get("wada_class") else "")) if sp else "Not recorded"
+    unk = [esc(u) for u in rec["unknowns"] if not BANNED_COPY.search(u)]
+    if len(unk) < len(rec["unknowns"]):
+        unk.append('<span class="muted">further unknowns on the compound page</span>')
+    return {"Other names": esc(", ".join(names)) or '<span class="muted">None recorded</span>',
+            "Class by jurisdiction": cls,
+            "US regulatory status and source": "<br>".join(us) or '<span class="unver">Not verified</span>',
+            "Evidence tier by claimed use": _ul(evs),
+            "Safety grade": f'{sf["grade"]}: {esc(SAFETY[sf["grade"]])}',
+            "Recorded safety signals": _ul(sigs),
+            "WADA status": wada,
+            "Documented unknowns": _ul(unk)}
+
+
+def compare_titles(A: str, B: str) -> str:
+    return fit_title(f"{A} vs {B}: evidence tiers, regulatory status and safety",
+                     f"{A} vs {B}: evidence, regulatory status and safety",
+                     f"{A} vs {B}: evidence, regulatory status, safety")
+
+
+def compare_page(a: dict, b: dict) -> str:
+    A, B = display_name(a), display_name(b)
+    ca, cb = compare_cells(a), compare_cells(b)
+    rows = "".join(f'<tr><th scope="row">{k}</th><td>{ca[k]}</td><td>{cb[k]}</td></tr>' for k in ca)
+    whats = "".join(f'<h2>What the {esc(display_name(r))} record says it is</h2><p>{esc(whole(r["what_it_is"]))}</p>'
+                    f'<p><a href="../compounds/{r["slug"]}.html">Full {esc(display_name(r))} record</a>: regulatory quotes, evidence by use, citations.</p>'
+                    for r in (a, b))
+    body = f"""<p class="kicker"><a href="../index.html">&larr; All compounds</a> &middot; <a href="index.html">All comparisons</a></p>
+<div class="prose"><div class="kicker">Comparison &middot; two PeptideOS records</div><h1>{esc(A)} vs {esc(B)}</h1>
+<p class="lede">The PeptideOS records for {esc(A)} and {esc(B)}, side by side. Each column repeats what that compound&rsquo;s own record states. The page does not rank the two compounds or compare how well they work.</p></div>
+<div class="tablewrap"><table class="reg cmp"><thead><tr><th scope="col">Field</th><th scope="col"><a href="../compounds/{a["slug"]}.html">{esc(A)}</a></th><th scope="col"><a href="../compounds/{b["slug"]}.html">{esc(B)}</a></th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<div class="prose">{whats}
+<p class="muted" style="font-size:.85rem">Tiers: <a href="../methods.html">evidence tier rubric</a>. Status by jurisdiction for every compound: <a href="../regulatory-status.html">regulatory status table</a>.</p></div>"""
+    path = f"compare/{pair_slug(a['slug'], b['slug'])}.html"
+    url = SITE + path
+    both_sport = bool(a.get("sport")) and bool(b.get("sport"))
+    tail = ", safety grade and WADA status" if both_sport else " and safety grade"
+    descs = [f"Side-by-side comparison of {A} and {B}: evidence tier for each claimed use, regulatory status by jurisdiction{tail}, from PeptideOS records.",
+             f"{A} and {B} side by side: evidence tier for each claimed use, regulatory status by jurisdiction{tail}, from PeptideOS records.",
+             f"{A} and {B} side by side: evidence tier for each claimed use, regulatory status by jurisdiction{tail}."]
+    desc = next((d for d in descs if len(d) <= 160), descs[-1])
+    ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": f"{A} vs {B}", "url": url, "description": desc,
+           "isAccessibleForFree": True, "breadcrumb": {"@id": url + "#breadcrumb"}},
+          {**crumbs(("Comparisons", SITE + "compare/"), (f"{A} vs {B}", url)), "@id": url + "#breadcrumb"},
+          {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+              {"@type": "ListItem", "position": i, "item": {"@type": "Drug", "name": display_name(r), "url": SITE + f"compounds/{r['slug']}.html",
+               "alternateName": [x for x in all_names(r) if x.lower() != display_name(r).lower()] or None}}
+              for i, r in enumerate((a, b), 1)]}]
+    return page(title=compare_titles(A, B), desc=desc, path=path, body=body, active="idx", jsonld=ld,
+                reviewed=min(str(a["last_reviewed"]), str(b["last_reviewed"])))
+
+
+def compare_index(pairs: list[tuple[dict, dict]]) -> str:
+    items = "".join(f'<li><a href="{pair_slug(a["slug"], b["slug"])}.html">{esc(display_name(a))} vs {esc(display_name(b))}</a></li>'
+                    for a, b in pairs)
+    body = f"""<p class="kicker"><a href="../index.html">&larr; All compounds</a></p>
+<div class="prose"><div class="kicker">Comparisons</div><h1>Peptide comparisons, side by side</h1>
+<p class="lede">Each page places two PeptideOS records next to each other: other names, class by jurisdiction, US regulatory status with its source, evidence tier for each claimed use, safety grade and recorded signals, WADA status and documented unknowns. No page ranks one compound over another.</p>
+<ul class="cmplist">{items}</ul>
+<p>Every compound&rsquo;s status by jurisdiction in one table: <a href="../regulatory-status.html">regulatory status</a>.</p></div>"""
+    url = SITE + "compare/"
+    names = ", ".join(f"{display_name(a)} vs {display_name(b)}" for a, b in pairs[:2])
+    desc = (f"{len(pairs)} side-by-side comparisons of PeptideOS records, including {names}: "
+            "evidence tiers, regulatory status and safety grades.")
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Peptide comparisons", "url": url, "description": desc,
+           "breadcrumb": {"@id": url + "#breadcrumb"}},
+          {**crumbs(("Comparisons", url)), "@id": url + "#breadcrumb"},
+          {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+              {"@type": "ListItem", "position": i, "name": f"{display_name(a)} vs {display_name(b)}",
+               "url": SITE + f"compare/{pair_slug(a['slug'], b['slug'])}.html"} for i, (a, b) in enumerate(pairs, 1)]}]
+    return page(title=fit_title("Peptide comparisons: side-by-side PeptideOS records"), desc=desc, path="compare/index.html",
+                body=body, active="idx", jsonld=ld, reviewed=min(str(r["last_reviewed"]) for pr in pairs for r in pr))
 
 
 # ── static pages ─────────────────────────────────────────────────────────
@@ -559,6 +997,95 @@ def css_signal_lint() -> list[str]:
     return errs
 
 
+def _text(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def copy_errors(rendered: dict[str, str], recs: list[dict]) -> tuple[list[str], list[str]]:
+    """Checks on generated copy, not records: one title/description/H1 each, unique titles and descriptions,
+    self-canonical, JSON-LD that parses with the required types, FAQ JSON-LD equal to the visible FAQ, and
+    no dose, administration, vendor or purchase wording in titles, metas, H1s, FAQs or the new view pages."""
+    errs, warns = [], []
+    slugs = {r["slug"] for r in recs}
+    for r in recs:
+        if r["slug"] in SEARCH_NAME:
+            names = [x.lower() for x in all_names(r)]
+            for part in re.split(r"\s*\(\s*|\s*\)\s*", SEARCH_NAME[r["slug"]]):
+                if part and not any(part.lower() in x for x in names):
+                    errs.append(f"SEARCH_NAME[{r['slug']}]: '{part}' is not one of the record's names")
+    for a, b in PAIRS:
+        if a not in slugs or b not in slugs or a >= b:
+            errs.append(f"PAIRS: ({a}, {b}) must be two record slugs in alphabetical order")
+    seen_t: dict[str, str] = {}
+    seen_d: dict[str, str] = {}
+    for path, doc in rendered.items():
+        titles = re.findall(r"<title>(.*?)</title>", doc, re.S)
+        descs = re.findall(r'<meta name="description" content="([^"]*)">', doc)
+        h1s = re.findall(r"<h1\b[^>]*>(.*?)</h1>", doc, re.S)
+        canon = re.findall(r'<link rel="canonical" href="([^"]+)">', doc)
+        want = SITE + (path[:-10] if path.endswith("index.html") else path)
+        if len(titles) != 1 or len(descs) != 1 or len(h1s) != 1 or canon != [want]:
+            errs.append(f"{path}: needs exactly one title, description, H1 and a self-canonical")
+            continue
+        t, d, h1 = _text(titles[0]), html_lib.unescape(descs[0]), _text(h1s[0])
+        new_view = path.startswith(("compounds/", "compare/")) or path in ("regulatory-status.html", "index.html")
+        (errs if new_view else warns).extend(
+            ([f"{path}: title over 70 characters ({len(t)}): {t}"] if len(t) > 70 else []) +
+            ([f"{path}: description over 160 characters ({len(d)})"] if len(d) > 160 else []))
+        if TITLE_MAX < len(t) <= 70: warns.append(f"{path}: title {len(t)} characters: {t}")
+        if t in seen_t: errs.append(f"{path}: title duplicates {seen_t[t]}")
+        if d in seen_d: errs.append(f"{path}: description duplicates {seen_d[d]}")
+        seen_t[t], seen_d[d] = path, path
+        checked = [("title", t), ("description", d), ("h1", h1)] if new_view else []
+        lds = []
+        for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S):
+            try:
+                lds.append(json.loads(blob))
+            except ValueError as ex:
+                errs.append(f"{path}: JSON-LD does not parse: {ex}")
+        types = {x.get("@type") for x in lds}
+        need = ({"MedicalWebPage", "BreadcrumbList", "FAQPage"} if path.startswith("compounds/") else
+                {"WebPage", "BreadcrumbList", "ItemList"} if path.startswith("compare/") and path != "compare/index.html" else
+                {"Dataset", "BreadcrumbList"} if path == "regulatory-status.html" else set())
+        if need - types:
+            errs.append(f"{path}: JSON-LD missing {sorted(need - types)}")
+        faq = next((x for x in lds if x.get("@type") == "FAQPage"), None)
+        if faq:
+            m = re.search(r'<div class="faq">(.*?)</div>', doc, re.S)
+            vis = re.findall(r"<h3>(.*?)</h3><p>(.*?)</p>", m.group(1) if m else "", re.S)
+            ld_qa = [(q["name"], q["acceptedAnswer"]["text"]) for q in faq["mainEntity"]]
+            if [(_text(q), _text(a)) for q, a in vis] != [(re.sub(r"\s+", " ", q).strip(), re.sub(r"\s+", " ", a).strip()) for q, a in ld_qa]:
+                errs.append(f"{path}: FAQ JSON-LD text differs from the visible FAQ")
+            for q, a in ld_qa:
+                checked += [("FAQ question", q), ("FAQ answer", a)]
+        if path.startswith("compare/") or path == "regulatory-status.html":
+            main = re.search(r'<main id="main">(.*?)</main>', doc, re.S)
+            checked.append(("page text", _text(main.group(1)) if main else ""))
+        for where, txt in checked:
+            m = BANNED_COPY.search(txt)
+            if m:
+                errs.append(f"{path}: {where}: banned word '{m.group(0)}'")
+            if where in ("title", "description", "h1", "FAQ question"):
+                errs.extend(f"{path}: {where}: {e}" for e in lint_text(where, txt))
+    return errs, warns
+
+
+def render_all(recs: list[dict], refresh: bool) -> dict[str, str]:
+    PAIR_NAMES.clear()
+    PAIR_NAMES.update({r["slug"]: display_name(r) for r in recs})
+    by_slug = {r["slug"]: r for r in recs}
+    slugs = frozenset(by_slug)
+    out = {f"compounds/{r['slug']}.html": compound_page(r, trial_counts(r, refresh), len(recs), slugs) for r in recs}
+    pairs = [(by_slug[a], by_slug[b]) for a, b in PAIRS if a in slugs and b in slugs]
+    for a, b in pairs:
+        out[f"compare/{pair_slug(a['slug'], b['slug'])}.html"] = compare_page(a, b)
+    out["compare/index.html"] = compare_index(pairs)
+    out.update({"index.html": index_page(recs), "regulatory-status.html": regulatory_page(recs), "methods.html": methods_page(recs),
+                "what-we-wont-tell-you.html": wont_page(), "purity.html": purity_page(), "coi-disclosure.html": coi_page(),
+                "corrections.html": corrections_page(), "data.html": data_page(recs)})
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh-trials", action="store_true")
@@ -572,24 +1099,29 @@ def main() -> int:
             print("  " + e, file=sys.stderr)
         return 1
     print(f"PeptideOS: {len(recs)} records valid and lint-clean.")
+    rendered = render_all(recs, a.refresh_trials and not a.check)
+    cerrs, warns = copy_errors(rendered, recs)
+    for w in warns:
+        print("  note: " + w)
+    if cerrs:
+        print(f"PeptideOS: {len(cerrs)} problem(s) in generated copy; nothing written.", file=sys.stderr)
+        for e in cerrs:
+            print("  " + e, file=sys.stderr)
+        return 1
+    print(f"PeptideOS: {len(rendered)} generated pages pass the copy checks.")
     if a.check:
         return 0
-    (PEP / "compounds").mkdir(exist_ok=True)
-    keep = set()
-    for r in recs:
-        out = PEP / "compounds" / f"{r['slug']}.html"
-        out.write_text(compound_page(r, trial_counts(r, a.refresh_trials)), encoding="utf-8")
-        keep.add(out.name)
-    for old in (PEP / "compounds").glob("*.html"):
-        if old.name not in keep:
-            old.unlink()
-    pages = {"index.html": index_page(recs), "methods.html": methods_page(recs), "what-we-wont-tell-you.html": wont_page(),
-             "purity.html": purity_page(), "coi-disclosure.html": coi_page(), "corrections.html": corrections_page(),
-             "data.html": data_page(recs)}
-    for name, html_ in pages.items():
-        (PEP / name).write_text(html_, encoding="utf-8")
+    for sub in ("compounds", "compare"):
+        (PEP / sub).mkdir(exist_ok=True)
+        keep = {p.split("/", 1)[1] for p in rendered if p.startswith(sub + "/")}
+        for old in (PEP / sub).glob("*.html"):
+            if old.name not in keep:
+                old.unlink()
+    for path, html_ in rendered.items():
+        (PEP / path).write_text(html_, encoding="utf-8")
     export(recs)
-    print(f"Wrote {len(recs)} compound pages and {len(pages)} site pages.")
+    n_comp = sum(p.startswith("compounds/") for p in rendered)
+    print(f"Wrote {n_comp} compound pages and {len(rendered) - n_comp} other pages.")
     return 0
 
 
