@@ -772,9 +772,17 @@ def contract_problems(row: dict, codes: CodeIndex, hospitals_by_id: dict[str, di
 
 # ---------------------------------------------------------------- line rules
 
+# CPT/HCPCS modifiers are two characters (26, TC, LT, 59). Baptist Health Arkansas and Hartford
+# HealthCare write "0" in the modifiers column of every line to mean "none"; that is not a modifier.
+# "00" is NOT a placeholder: in Aetna-format files (Arkansas Heart, Day Kimball) it marks the global
+# component beside "26" and "TC" (code 7055100 / 7055126 / 70551TC), a separate single-payer fee
+# schedule that must not be pooled into the facility rate. Only the exact value "0" is exempt.
+NO_MODIFIER_PLACEHOLDERS = ("0",)
+
+
 def line_scope_problem(scope: str, setting, billing, modifiers) -> str | None:
     """Why an MRF line is outside the procedure's canonical scope (None = in scope)."""
-    if norm_label(modifiers):
+    if norm_label(modifiers) not in (None, *NO_MODIFIER_PLACEHOLDERS):
         return "line:has_modifier"
     setting = norm_label(setting)
     billing = norm_label(billing)
