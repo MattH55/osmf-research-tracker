@@ -104,7 +104,7 @@ def process_cohort_page(html_path: Path, pmap: dict, mmap: dict, content_debt: l
         print(f"    written")
 
 
-def process_cohort_corpus_page(pmap: dict, n_cohorts: int, n_obs: int, dry_run: bool):
+def process_cohort_corpus_page(pmap: dict, n_cohorts: int, n_obs: int, dry_run: bool, covered: set):
     html_path = ROOT / "pais-cohorts.html"
     if not html_path.exists():
         print("  pais-cohorts.html not found")
@@ -113,9 +113,9 @@ def process_cohort_corpus_page(pmap: dict, n_cohorts: int, n_obs: int, dry_run: 
     if "application/ld+json" in html_content:
         print("  corpus JSON-LD already present, skipping")
         return
-    jsonld_script = to_jsonld_script(
-        build_corpus_jsonld(n_cohorts, n_obs, [p["name"] for p in pmap.values()])
-    )
+    # only reference entries that have at least one cohort record
+    names = [p["name"] for pid, p in pmap.items() if pid in covered]
+    jsonld_script = to_jsonld_script(build_corpus_jsonld(n_cohorts, n_obs, names))
     if dry_run:
         print(f"  [dry-run] would add corpus JSON-LD to pais-cohorts.html")
     else:
@@ -129,12 +129,14 @@ def run_ticket_3(dry_run: bool, content_debt: list):
     print("=== Ticket 3: Cohort pages ===")
     html_files = [f for f in sorted(DETAIL_DIR.glob("*.html")) if f.name != "index.html" and f.parent.name != "disease"]
     n_obs = 0
+    covered = set()
     for fp in html_files:
         record = load_cohort_record(fp.stem)
         if record:
             n_obs += len(record.get("observations", []))
+            covered.add(record.get("pathogen_id"))
         process_cohort_page(fp, pmap, mmap, content_debt, dry_run)
-    process_cohort_corpus_page(pmap, len(html_files), n_obs, dry_run)
+    process_cohort_corpus_page(pmap, len(html_files), n_obs, dry_run, covered)
     return pmap  # return for reuse
 
 
