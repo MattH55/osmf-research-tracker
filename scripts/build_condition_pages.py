@@ -462,11 +462,16 @@ def sourced_sections(cs: dict) -> str:
     return "\n".join(out)
 
 
+def source_title(s: dict) -> str:
+    """A source's title as shown in the source list and the JSON-LD; one that carries a dose is replaced."""
+    return s["title"] if not DOSE_RX.search(s["title"]) else "Title on PubMed."
+
+
 def source_list(cs: dict) -> str:
     lis = []
     for s in cs["sources"]:
-        title = s["title"] if not DOSE_RX.search(s["title"]) else "Title on PubMed."
-        doi = (f' · <a href="https://doi.org/{e(s["doi"])}" rel="noopener">doi:{e(s["doi"])}</a>'
+        title = source_title(s)
+        doi =(f' · <a href="https://doi.org/{e(s["doi"])}" rel="noopener">doi:{e(s["doi"])}</a>'
                if s.get("doi") else "")
         lis.append(f'<li id="src-{s["n"]}">{e(s["authors"])} ({e(s["year"])}). {e(title)} <i>{e(s["journal"])}</i>. '
                    f'{e(s["publication_types"])}. <span class="ag-muted"><a href="https://pubmed.ncbi.nlm.nih.gov/'
@@ -480,7 +485,7 @@ def source_citations(cs: dict) -> list:
     """JSON-LD citation entries for the numbered sources."""
     out = []
     for s in cs["sources"]:
-        c = {"@type": "ScholarlyArticle", "name": s["title"], "datePublished": s["year"],
+        c = {"@type": "ScholarlyArticle", "name": source_title(s), "datePublished": s["year"],
              "url": f"https://pubmed.ncbi.nlm.nih.gov/{s['pmid']}/"}
         if s.get("doi"):
             c["sameAs"] = f"https://doi.org/{s['doi']}"
