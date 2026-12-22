@@ -372,6 +372,51 @@ def write(path: Path, html_text: str) -> int:
     return 1
 
 
+# Search-led titles for procedure pages people look up as "is X legal?". Each page shows the legal
+# status of the procedure in every jurisdiction in the export (29 countries, 5 US states, US federal
+# law and one special economic zone), so the title asks the question the page answers. Keys are the
+# page slugs; a key that matches no page stops the build.
+PROC_TITLES = {
+    "dmt-n-n-dimethyltryptamine-assisted-therapy-for-depression": "Is DMT Legal? DMT-Assisted Therapy Status by Country",
+    "ketamine-infusion-therapy-for-depression": "Is Ketamine Therapy Legal? Ketamine Infusion Access by Country",
+    "mescaline-assisted-therapy-san-pedro-for-depression-addiction": "Is Mescaline Legal? Mescaline (San Pedro) Therapy by Country",
+    "mdma-assisted-psychotherapy-for-ptsd": "Is MDMA Legal? MDMA-Assisted Therapy Status by Country",
+    "ayahuasca-assisted-therapy-for-depression-addiction-spiritual-growth": "Is Ayahuasca Legal? Ayahuasca Therapy Status by Country",
+    "ibogaine-treatment-for-opioid-substance-use-disorder": "Is Ibogaine Legal in the US? Ibogaine Access by Country",
+    "psilocybin-assisted-psychotherapy-for-treatment-resistant-depression": "Psilocybin-Assisted Therapy: Where It Is Legal, by Country",
+    "medical-assistance-in-dying-maid-assisted-death": "Where Is Euthanasia Legal? Assisted Dying Laws by Country",
+}
+
+# One searched question per page, answered by one jurisdiction's record: its status and its legal
+# basis, both from the export, with a link to the full record and its sources further down.
+# (anchor id, question, jurisdiction name as in the export, show the access-pathway text too)
+# The access-pathway text is shown only where it names no provider or clinic (the Switzerland
+# record's text names an organisation, so that box shows the legal basis alone).
+PROC_QUESTIONS = {
+    "medical-assistance-in-dying-maid-assisted-death": [("switzerland", "Is assisted dying legal in Switzerland?", "Switzerland", False)],
+    "mesenchymal-stem-cell-msc-therapy-for-autoimmune-inflammatory-conditions": [("mexico", "Is MSC stem cell therapy legal in Mexico?", "Mexico", True)],
+    "nad-iv-infusion-for-mitochondrial-health-longevity": [("fda-status", "Is NAD+ IV therapy FDA-approved?", "United States - Federal", True)],
+}
+
+
+def questions_html(pslug: str, rs: list, jurs: dict) -> str:
+    out = []
+    for anchor, question, jname, show_pathway in PROC_QUESTIONS.get(pslug, []):
+        r = next((x for x in rs if jurs[x["jurisdiction_id"]]["name"] == jname), None)
+        if r is None:
+            raise SystemExit(f"PROC_QUESTIONS: no {jname!r} record on {pslug}")
+        basis = r.get("legal_basis") or ""
+        pathway = (r.get("access_pathway_details") or "") if show_pathway else ""
+        n = len(r.get("sources") or [])
+        out.append(f'<section class="ax-group" id="{esc(anchor)}"><h2>{esc(question)}</h2>'
+                   f'<p>{tier_badge(r["legal_status"])} {esc(TIER_NAME[TIER_OF.get(r["legal_status"], "unknown")])}, '
+                   f'according to the {esc(jname)} record.</p>'
+                   + (f"<p><strong>Legal basis:</strong> {esc(basis)}</p>" if basis else "")
+                   + (f"<p><strong>How access works:</strong> {esc(pathway)}</p>" if pathway else "")
+                   + f'<p class="small"><a href="#{esc(r["id"])}">The full record and its {n} source{"" if n == 1 else "s"}</a></p></section>')
+    return "".join(out)
+
+
 def main() -> int:
     a = json.loads(DATA.read_text(encoding="utf-8"))
     procs = {p["id"]: p for p in a["procedures"]}
@@ -399,6 +444,10 @@ def main() -> int:
     def counts_of(rs):
         c = collections.Counter(TIER_OF.get(r["legal_status"], "unknown") for r in rs)
         return c
+
+    stale = (set(PROC_TITLES) | set(PROC_QUESTIONS)) - set(p_slug.values())
+    if stale:
+        raise SystemExit(f"PROC_TITLES/PROC_QUESTIONS name no procedure page: {sorted(stale)}")
 
     # ── procedure pages ──────────────────────────────────────────────────
     for pid, p in procs.items():
@@ -429,6 +478,7 @@ def main() -> int:
                 + (f'<div class="ax-links">{related}<a href="/medical-freedom-map.html">Open the map</a></div>' if related else
                    '<div class="ax-links"><a href="/medical-freedom-map.html">Open the map</a></div>')
                 + DISCLAIMER
+                + questions_html(p_slug[pid], rs, jurs)
                 + tiered(rs, lambda r: jurs[r["jurisdiction_id"]]["name"],
                          lambda r: f'/access/in/{j_slug[r["jurisdiction_id"]]}.html')
                 + f'<p class="small">Records verified in October 2026 against official sources; export of {esc(asof)}. '
@@ -439,7 +489,7 @@ def main() -> int:
                "about": {"@type": "MedicalTherapy", "name": p["name"]},
                "isPartOf": {"@type": "Dataset", "name": "Medical Freedom Map access records", "url": f"{SITE}/access/"}}]
         written += write(OUT / f"{p_slug[pid]}.html", o.page(
-            title=f"Where is {p['name']} available? Access by country | Medical Freedom Map",
+            title=PROC_TITLES.get(p_slug[pid], f"Where is {p['name']} available? Access by country | Medical Freedom Map"),
             description=desc, canonical=url, body=body, jsonld=jl, extra_head=head, nav_active="/access/"))
 
     # ── jurisdiction pages ───────────────────────────────────────────────

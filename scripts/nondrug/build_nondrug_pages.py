@@ -25,6 +25,39 @@ from taxonomy import ALL_CLASSES, GROUP_LABEL, GROUPS, is_catchall  # noqa: E402
 
 SHOW_PER_CONDITION = 15
 
+# Class x condition sections that answer a common search on the class page
+# itself: class id -> [(condition slug, heading)]. A section renders only
+# while the class has registered trials for that condition in this build;
+# counts and the trial list come from the dataset, never from the heading.
+FEATURED = {
+    "cbt": [("myalgic-encephalomyelitis-chronic-fatigue-syndrome",
+             "CBT and related therapies for chronic fatigue syndrome (ME/CFS)")],
+    "aerobic-exercise": [("pots", "Aerobic exercise for POTS")],
+}
+
+
+def featured_html(cid: str, per_cond: dict, trials: dict, conds: dict, built: str) -> str:
+    out = []
+    for cslug, heading in FEATURED.get(cid, []):
+        cn = per_cond.get(cslug, [])
+        if not cn:
+            continue
+        cts = sorted(cn, key=lambda n: rank(trials[n]))
+        n = len(cn)
+        counts = [(sum(trials[x]["g"] == "completed" for x in cn), "completed"),
+                  (sum(bool(trials[x]["r"]) for x in cn), "with results posted"),
+                  (sum(trials[x]["g"] == "recruiting" for x in cn), "recruiting"),
+                  (sum(trials[x]["g"] == "stopped" for x in cn), "terminated, suspended or withdrawn")]
+        tally = ", ".join(f"{c} {label}" for c, label in counts if c)
+        lis = "".join(trial_li(x, trials[x]) for x in cts[:SHOW_PER_CONDITION])
+        more = (f'<li class="meta">and {n - SHOW_PER_CONDITION} more in the <a href="/nondrug/data/{cid}.csv">CSV download</a></li>'
+                if n > SHOW_PER_CONDITION else "")
+        out.append(f"""<section class="box" id="{esc(cslug)}"><h2>{esc(heading)}</h2>
+<p>{n} registered {'trial' if n == 1 else 'trials'} in this class {'lists' if n == 1 else 'list'} {esc(conds[cslug]['name'])} among {'its' if n == 1 else 'their'} conditions on ClinicalTrials.gov, as of {esc(built)}{': ' + tally if tally else ''}. Status describes the registry record only; it does not show whether the intervention helped.</p>
+<ul class="nd-tlist">{lis}{more}</ul>
+<p class="nd-method">Condition evidence-gap map: <a href="/evidence-gaps/{esc(cslug)}.html">{esc(conds[cslug]['name'])}</a>.</p></section>""")
+    return "\n".join(out) + "\n" if out else ""
+
 
 def rank(t: dict) -> tuple:
     order = {"completed": 1, "recruiting": 2, "active": 3, "planned": 4, "stopped": 6, "unknown": 7}
@@ -116,7 +149,7 @@ def build() -> None:
   <div><b>{fmt(stats['recruiting'])}</b><span>recruiting as of {esc(built)}</span></div>
 </div>
 {DISCLAIMER}
-<h2>Trials by condition</h2>
+{featured_html(cid, per_cond, trials, conds, built)}<h2>Trials by condition</h2>
 <p class="nd-method">Sorted by number of trials. Within a condition, trials with posted results come first, then completed, recruiting and active ones. The condition name opens its evidence-gap map.</p>
 <div class="tbl-wrap"><table class="nd-tbl"><thead><tr><th scope="col">Condition</th><th scope="col" class="n">Trials</th><th scope="col" class="n">Completed</th><th scope="col" class="n">Results posted</th><th scope="col" class="n">Recruiting</th><th scope="col" class="n">Randomised</th><th scope="col" class="n">Largest trial (participants)</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>

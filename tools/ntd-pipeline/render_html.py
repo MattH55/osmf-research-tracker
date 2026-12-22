@@ -57,7 +57,16 @@ def esc(x):
     return html.escape(str(x)) if x is not None else ""
 
 
-def head(title: str) -> str:
+# Search-led titles for disease pages people find by a treatment query. Each names only agents the
+# page itself lists (its "Therapeutic agents by stage" table, from top_drug_detail).
+TITLE_OVERRIDES = {
+    "onchocerciasis": "River Blindness (Onchocerciasis): Ivermectin and Moxidectin",
+    "sth": "Hookworm Treatment Agents: Soil-Transmitted Helminthiases",
+    "cysticercosis": "Neurocysticercosis Treatment Agents: Taeniasis/Cysticercosis",
+}
+
+
+def head(title: str, full_title: str | None = None) -> str:
     css_link = f'  <link rel="stylesheet" href="{SITE_CSS_HREF}">\n' if SITE_CSS_HREF else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -65,7 +74,7 @@ def head(title: str) -> str:
 {GOOGLE_ANALYTICS_SNIPPET}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{esc(title)} — NTD Intelligence | Open Source Medicine Foundation</title>
+  <title>{esc(full_title) if full_title else esc(title) + ' — NTD Intelligence | Open Source Medicine Foundation'}</title>
   <link rel="icon" href="{FAVICON_URL}" type="image/png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 {css_link}  <style>{CSS}</style>
@@ -291,7 +300,7 @@ def disease_page(row):
         "and documented post-infectious syndrome with literature persistence rates."
     )
 
-    return f"""{head(row['disease'])}{nav_html()}
+    return f"""{head(row['disease'], TITLE_OVERRIDES.get(row['key']))}{nav_html()}
   <header class="page-hero">
     <div class="hero-eyebrow">NTD Intelligence</div>
     <h1>{esc(row['disease'])}</h1>
