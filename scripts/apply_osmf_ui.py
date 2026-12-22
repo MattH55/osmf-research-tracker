@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_DIRS = ("biomarkers", "compare", "trials", "pairs", "digest", "reports", "tools", "embed",
                "chronic-disease-interventions", "disease-intelligence", "ntd", "pais-cohorts", "agents", "feeds",
-               "nondrug", "evidence-gaps", "supplement-safety", "briefs", "access")
+               "nondrug", "evidence-gaps", "supplement-safety", "briefs", "access", "conditions")
 EXCLUDED_NAMES = {"agents-local.html", "clinical_trials-local.html"}
 SKIP_PARTS = {"ntd-pipeline", "__pycache__", "hospital-ranking", "med-freedom-map", "data", "files"}
 # iframe-able / embedded documents keep their own minimal chrome
@@ -45,9 +45,9 @@ MENUS = [
     ("Conditions", "/",
      ("index.html", "long-covid.html", "me-cfs.html", "pacvs.html", "pots.html", "mcas.html", "lyme.html",
       "gulf-war-illness.html", "other-post-viral.html", "post-viral-illness.html", "compare/",
-      "chronic-disease-interventions/", "disease-intelligence/"),
-     [("/long-covid.html", "Long COVID"), ("/me-cfs.html", "ME/CFS"), ("/pacvs.html", "PACVS"),
-      ("/pots.html", "POTS"), ("/mcas.html", "MCAS"), ("/lyme.html", "Lyme / PTLDS"),
+      "chronic-disease-interventions/", "disease-intelligence/", "conditions/"),
+     [("/conditions/long-covid/", "Long COVID"), ("/conditions/me-cfs/", "ME/CFS"), ("/conditions/pacvs/", "PACVS"),
+      ("/conditions/pots/", "POTS"), ("/conditions/mcas/", "MCAS"), ("/lyme.html", "Lyme / PTLDS"),
       ("/gulf-war-illness.html", "Gulf War Illness"),
       ("/chronic-disease-interventions/index.html", "All chronic conditions"),
       ("/compare/index.html", "Compare conditions")]),
