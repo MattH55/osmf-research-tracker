@@ -930,6 +930,13 @@ def coi_page() -> str:
 
 
 CORRECTIONS = [
+    ("2026-12-21", "Contradictory safety statement removed from seven compound pages",
+     "The pages for afamelanotide, bremelanotide, cagrilintide, mazdutide, retatrutide, setmelanotide and survodutide "
+     "said \u201cThere are no adequate human safety data\u201d next to safety grade S2 (substantial controlled-trial safety data). "
+     "Each of these records cites controlled-trial or prescribing-information safety data, so the statement contradicted "
+     "the grade and has been removed. The safety grades, the recorded safety signals and their citations are unchanged. "
+     "The limits of the evidence, such as long-term safety, are still listed under "
+     "\u201cWhat is unknown\u201d on each page. The build now rejects a record graded S1 or S2 that carries this statement."),
     ("2026-10-10", "Previous compound content and funding disclosure withdrawn",
      "An audit found that the first version of PeptideOS cited DOIs and ClinicalTrials.gov numbers that did not correspond to the claimed papers or trials: of 26 DOIs checked, 18 did not resolve and 7 of the 8 that did pointed to unrelated papers; all 5 NCT numbers checked were wrong. The conflict-of-interest page listed grants and amounts that could not be substantiated. All of that content has been withdrawn. Every record now published was rebuilt from scratch under a written protocol and passes automated checks: titles matched against Crossref and ClinicalTrials.gov, and regulatory statuses quoted from primary regulator pages with retrieval dates. Dose amounts, including label doses, are no longer shown anywhere."),
     ("2026-07-13", "Initial launch", "First build of PeptideOS governance pages, schema and lint rules."),
