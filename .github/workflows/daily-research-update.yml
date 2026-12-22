@@ -97,6 +97,8 @@ jobs:
           python scripts/apply_osmf_chrome.py
           python scripts/apply_osmf_ui.py
           python scripts/build_site_seo.py
+          # Fails the build if an indexable page is missing from the sitemap or a sitemap URL has no page.
+          python scripts/check_sitemap.py
         env:
           PYTHONUNBUFFERED: "1"
           PYTHONPATH: ${{ github.workspace }}
@@ -108,7 +110,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           git add data/*.json data/clinical_trials/ clinical_trials/data/ clinical_trials/reports/
-          git add biomarkers/ compare/ trials/ pairs/ digest/ feeds/ reports/ js/generated/ sitemap.xml index.html *.html disease-intelligence/ chronic-disease-interventions/ ntd/ pais-cohorts/ agents/ tools/ embed/ access/
+          git add biomarkers/ compare/ trials/ pairs/ digest/ feeds/ reports/ js/generated/ sitemap.xml 'sitemap-*.xml' index.html *.html disease-intelligence/ chronic-disease-interventions/ ntd/ pais-cohorts/ agents/ tools/ embed/ access/
 
           # Only commit if something actually changed
           if git diff --cached --quiet; then

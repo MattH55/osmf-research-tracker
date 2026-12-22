@@ -36,6 +36,10 @@ def _append_sitemap_urls(root: Element, paths: list[str], *, priority: str, chan
 
 def rebuild_sitemap(pages: list[dict]) -> None:
     """Append disease-intelligence URLs to sitemap (preserve existing entries)."""
+    # Retired 2026-12-19: scripts/build_site_seo.py builds the sitemap index from every page,
+    # disease-intelligence/ included. sitemap.xml is now an index, so appending <url> entries is wrong.
+    log.info("Sitemap left to scripts/build_site_seo.py")
+    return
     if not SITEMAP_PATH.exists():
         log.warning("No sitemap.xml found — skipping")
         return

@@ -461,6 +461,10 @@ def update_simple_page(filepath, page_name, page_slug, schema_type="MedicalWebPa
 
 def generate_sitemap_index():
     """Generate a new sitemap index with separate category sitemaps."""
+    # Retired 2026-12-19: scripts/build_site_seo.py now writes sitemap.xml (a sitemap index) and
+    # its sitemap-*.xml children from every page on the site. Writing here would overwrite them.
+    print("\n- Sitemap skipped: it is built by scripts/build_site_seo.py")
+    return
     today = datetime.utcnow().strftime('%Y-%m-%d')
 
     # Collect pages
