@@ -17,16 +17,18 @@ conditions/index.html (Task 3 of the search-pages brief).
 
 Everything is rendered from data, with no free text about the condition except the
 description paragraph carried over from the existing condition page (pots.html, ...) and,
-where the file exists, the sourced sections in data/condition-sections/<c>.json:
+where the file exists, the sourced sections in data/condition-sections/<c>.json (when that
+file has an intro, its sourced sentences replace the carried-over description):
   data/<c>.json                                   PubMed records (the daily feed)
   clinical_trials/data/clinical_trials_current.json  registered trials
   data/therapeutic_agents.json                    agents, through scripts/build_agent_pages.py,
                                                   so study counts and evidence levels match
                                                   the agent pages
-  data/condition-sections/<c>.json                overview only: sections drafted from cited
-                                                  PubMed abstracts (sentences with numbered
-                                                  sources, Evidence Level tables, source list),
-                                                  rendered after the page cards
+  data/condition-sections/<c>.json                overview only: an optional sourced intro (the
+                                                  description at the top) and sections drafted
+                                                  from cited PubMed abstracts (sentences with
+                                                  numbered sources, Evidence Level tables, source
+                                                  list), rendered after the page cards
 Doses are never shown: titles and sentences that carry a dose are left out.
 
 Trials are matched by the conditions and title the registry lists. The aggregator's
@@ -101,6 +103,9 @@ CONDITIONS = [
      "name": "myalgic encephalomyelitis / chronic fatigue syndrome (ME/CFS)",
      "rx": r"\bme ?/ ?cfs\b|chronic fatigue syndrome|myalgic encephalomyelitis|\bcfs\b|systemic exertion intolerance",
      "mapped": "ME/CFS",
+     # Overview cards that link to a section of another overview (owner, 2026-12-22).
+     "see_also": [("/conditions/long-covid/#me-cfs", "Long COVID and ME/CFS",
+                   "On the long COVID overview: how often people meet ME/CFS criteria after COVID-19")],
      "t_overview": "What Is ME/CFS? Research Overview and Latest Studies",
      "t_treat": "Chronic Fatigue Syndrome Treatment: Studies and Trials",
      "t_trials": "ME/CFS Clinical Trials: Recruiting and Completed Studies",
@@ -687,7 +692,11 @@ def diagnosis_page(cond, studies, trials, robots, draft):
 
 
 def overview_page(cond, studies, trials, n_treat, robots, draft):
-    desc_par = old_description(cond)
+    cs = load_condition_sections(cond["slug"])
+    intro = cs.get("intro") if cs else None
+    # A sections file with an intro supplies the description at the top, with its source markers;
+    # other conditions keep the description carried over from their research feed page.
+    desc_html = " ".join(sourced_sentence(s) for s in intro) if intro else e(old_description(cond))
     dates = sorted((s.get("pub_date") or "")[:10] for s in studies if s.get("pub_date"))
     rec = sum(1 for t in trials if t.get("status") in ("RECRUITING", "ENROLLING_BY_INVITATION"))
     journals = Counter((s.get("journal") or "").strip() for s in studies if s.get("journal"))
@@ -695,7 +704,7 @@ def overview_page(cond, studies, trials, n_treat, robots, draft):
              + (f" published {e(dates[0])} to {e(dates[-1])}" if dates else "")
              + f". It also lists {plural(len(trials), 'registered trial', 'registered trials')} ({rec:,} recruiting) "
              f"and {plural(n_treat, 'treatment', 'treatments')} studied.")
-    answer = f"{e(desc_par)} {facts}"
+    answer = f"{desc_html} {facts}"
     cards = []
     for key, _, label in PAGES[1:]:
         note = {"treat": f"{n_treat:,} drugs, supplements, devices and therapies",
@@ -703,9 +712,10 @@ def overview_page(cond, studies, trials, n_treat, robots, draft):
                 "symptoms": "Symptoms named in study abstracts (draft)",
                 "diagnosis": "How studies define and test for it (draft)"}[key]
         cards.append(f'<a class="cd-card" href="{rel_for(cond, key)}"><b>{e(label)}</b><span>{e(note)}</span></a>')
+    for href, label, note in cond.get("see_also", []):
+        cards.append(f'<a class="cd-card" href="{e(href)}"><b>{e(label)}</b><span>{e(note)}</span></a>')
     lis = "".join(study_li(s) for s in studies)
     jl = "; ".join(f"{e(j)} ({n})" for j, n in journals.most_common(3))
-    cs = load_condition_sections(cond["slug"])
     sourced = (sourced_sections(cs) + "\n" + source_list(cs)) if cs else ""
     sections = (section("pages", f"{cond['short']}: more pages", "", f'<div class="cd-cards">{"".join(cards)}</div>')
                 + sourced
@@ -715,8 +725,11 @@ def overview_page(cond, studies, trials, n_treat, robots, draft):
                           f'<ul class="ag-refs">{lis}</ul>'
                           f'<p class="ag-muted">Search the full feed on the <a href="/{e(cond["old"])}">'
                           f'{e(cond["short"])} research feed</a>.</p>')
-                + method_section("<p>The description at the top is carried over from the tracker's "
-                                 f'<a href="/{e(cond["old"])}">{e(cond["short"])} research feed</a>.</p>'
+                + method_section(("<p>The description at the top was written for this page from the numbered "
+                                  "sources, apart from its closing counts of studies, trials and treatments, "
+                                  "which come from the tracker's data.</p>" if intro else
+                                  "<p>The description at the top is carried over from the tracker's "
+                                  f'<a href="/{e(cond["old"])}">{e(cond["short"])} research feed</a>.</p>')
                                  + (sections_method(cs) if cs else "")))
     desc = (f"What is {cond['short']}? {cond['name'][0].upper() + cond['name'][1:]}: research overview with "
             f"{len(studies):,} recent studies, {len(trials):,} clinical trials and treatments studied.")
