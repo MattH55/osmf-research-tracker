@@ -495,9 +495,14 @@ def source_citations(cs: dict) -> list:
 
 def sections_method(cs: dict) -> str:
     first, last = cs["sections"][0]["heading"], cs["sections"][-1]["heading"]
-    return (f"<p>The sections from “{e(first)}” to “{e(last)}” were written for this page from the abstracts of "
-            f"the numbered sources, found through PubMed searches run on {e(cs['searched'])}. Each sentence cites "
-            "its sources, every number in them comes from a cited source or a logged search, and sentences that "
+    if cs.get("searches"):
+        trace = ("the searches the sections report are described with their run date and record count, and every "
+                 "number comes from a cited source or a logged search")
+    else:
+        trace = "and every number comes from a cited source"
+    return (f"<p>The sections from “{e(first)}” to “{e(last)}” are not from the daily feed: they were written for "
+            "this page from the abstracts of the numbered sources, found through PubMed searches run on "
+            f"{e(cs['searched'])}. Sentences drawn from those sources cite them by number, {trace}. Sentences that "
             "begin “Our reading” are our synthesis of the cited sources rather than the finding of any one study. "
             "The Evidence Level tables show what kind of study each claim rests on.</p>")
 
