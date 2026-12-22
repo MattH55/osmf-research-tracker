@@ -287,6 +287,20 @@ class AssemblyTests(unittest.TestCase):
                        "row:duplicate_superseded"):
             self.assertIn(reason, q.counts, reason)
 
+    def test_zero_placeholder_is_not_a_modifier(self):
+        # Baptist Health Arkansas writes "0" in the modifiers column of every line to mean none;
+        # "00" is the Aetna global component (beside 26/TC) and stays a modifier.
+        from price_contract import line_scope_problem
+
+        for none in (None, "", "0", " 0 "):
+            self.assertIsNone(line_scope_problem("outpatient_procedure", "outpatient", "facility", none), none)
+        for real in ("26", "TC", "LT", "59", "00", "0|0", "000", "AS|51"):
+            self.assertEqual(line_scope_problem("outpatient_procedure", "outpatient", "facility", real),
+                             "line:has_modifier", real)
+        # the placeholder fixes the modifier reading only; a blank billing class is still rejected
+        self.assertEqual(line_scope_problem("outpatient_procedure", "outpatient", None, "0"),
+                         "line:billing_class_missing")
+
     def test_other_campus_and_future_vintage_are_quarantined(self):
         self._extract("v2_tall.csv", "https://www.westmercy.example/mrf/a.csv", location="West Mercy Surgical Center")
         self._extract("v3_wide.csv", "https://www.westmercy.example/mrf/c.csv", retrieved="2026-03-15T00:00:00Z")
