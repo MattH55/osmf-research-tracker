@@ -31,6 +31,20 @@ OUT_DIR = ROOT / "frontend" / "maps"
 
 # Branding
 BRAND = "Medical Freedom Maps"
+ORIGIN = "https://research.opensourcemed.info"
+
+# "Data updated" month: the latest verified_on date in the cells, set in main().
+# Using the build date instead made every rebuild rewrite all ~690 pages and
+# claimed an update that had not happened.
+AS_OF: date = date.today()
+
+
+def as_of_month() -> str:
+    return AS_OF.strftime("%B %Y")
+
+
+def abs_url(path: str) -> str:
+    return ORIGIN + path if path.startswith("/") else path
 
 # State metadata (name, lat, lng) for maps
 STATE_META = {
@@ -189,6 +203,19 @@ def load_all_cells() -> Dict[str, Dict[str, dict]]:
     return cells
 
 
+def latest_verified_on(cells: dict) -> Optional[date]:
+    """Latest verified_on date across the given cells (None if none parse)."""
+    best = None
+    for cell in cells.values():
+        for dim in cell.get("dimensions", []):
+            try:
+                d = date.fromisoformat(str(dim.get("verified_on", ""))[:10])
+            except ValueError:
+                continue
+            best = d if best is None or d > best else best
+    return best
+
+
 def dim_label(dim_id: str, value) -> str:
     """Human-readable label for a dimension value."""
     if value == "not_verified":
@@ -228,28 +255,37 @@ def dim_slug(dim_id: str) -> str:
 def html_head(title: str, description: str, canonical: str = "", noindex: bool = False,
               breadcrumbs: List[dict] = None, extra_jsonld: str = "") -> str:
     robots = "noindex,follow" if noindex else "index,follow"
+    canonical = abs_url(canonical) if canonical else ""
     bc_json = ""
     if breadcrumbs:
         items = []
         for i, bc in enumerate(breadcrumbs):
-            items.append({
-                "@type": "ListItem",
-                "position": i + 1,
-                "name": bc["name"],
-                "item": bc.get("url", ""),
-            })
+            item = {"@type": "ListItem", "position": i + 1, "name": bc["name"]}
+            # the last crumb is the page itself: it has no link, so use the canonical
+            url = bc.get("url") or (canonical if i == len(breadcrumbs) - 1 else "")
+            if url:
+                item["item"] = abs_url(url)
+            items.append(item)
         bc_json = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items})
     jsonld_parts = [bc_json, extra_jsonld] if extra_jsonld else [bc_json]
     jsonld_block = "\n".join(f'<script type="application/ld+json">\n{j}\n</script>' for j in jsonld_parts if j)
+    t, d = _esc(title), _esc(description)
+    social = ""
+    if canonical:
+        social = (f'<link rel="canonical" href="{canonical}">\n'
+                  f'<meta property="og:type" content="website">\n'
+                  f'<meta property="og:title" content="{t}">\n'
+                  f'<meta property="og:description" content="{d}">\n'
+                  f'<meta property="og:url" content="{canonical}">')
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title}</title>
-<meta name="description" content="{description}">
+<title>{t}</title>
+<meta name="description" content="{d}">
 <meta name="robots" content="{robots}">
-{('<link rel="canonical" href="' + canonical + '">') if canonical else ''}
+{social}
 {jsonld_block}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -258,14 +294,14 @@ def html_head(title: str, description: str, canonical: str = "", noindex: bool =
 body{{max-width:1200px;margin:0 auto;padding:0 1rem}}
 .disc{{background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:.75rem 1rem;margin-top:.5rem;font-size:.875rem}}
 .hdr{{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:2px solid var(--brd);flex-wrap:wrap;gap:.5rem}}
-.hdr h1{{font-size:1.5rem}}
+.hdr h1,.hdr .brand{{font-size:1.5rem;font-weight:700}}
 .hdr a{{color:var(--ac);text-decoration:none;font-size:.875rem}}
 .hdr a:hover{{text-decoration:underline}}
 .bc{{font-size:.8125rem;color:var(--fg2);padding:.5rem 0}}
 .bc a{{color:var(--ac);text-decoration:none}}
 .bc a:hover{{text-decoration:underline}}
 .hero{{padding:2rem 0}}
-.hero h2{{font-size:1.75rem;margin-bottom:.5rem}}
+.hero h2,.hero h1{{font-size:1.75rem;margin-bottom:.5rem}}
 .hero p{{color:var(--fg2);font-size:1.125rem;max-width:700px}}
 .stats{{display:flex;gap:1.5rem;flex-wrap:wrap;margin:1rem 0}}
 .stat{{background:var(--bg2);border:1px solid var(--brd);border-radius:8px;padding:1rem;min-width:140px;text-align:center}}
@@ -306,9 +342,9 @@ img,svg,video,iframe,canvas{{max-width:100%}}
 .bc{{overflow-wrap:anywhere}}
 @media(max-width:720px){{
 .hdr{{align-items:flex-start}}
-.hdr h1{{font-size:1.2rem}}
+.hdr h1,.hdr .brand{{font-size:1.2rem}}
 .hero{{padding:1.15rem 0}}
-.hero h2{{font-size:1.35rem}}
+.hero h2,.hero h1{{font-size:1.35rem}}
 .hero p{{font-size:1rem}}
 .card-grid{{grid-template-columns:1fr}}
 .stat{{min-width:0;flex:1 1 140px}}
@@ -336,6 +372,13 @@ HTML_FOOTER = """<footer>
 """
 
 
+def site_header(compare: bool = True) -> str:
+    """Maps header. The brand is a <p>, not an <h1>: each page's own topic heading is its one <h1>."""
+    nav = '<a href="/maps/">All Layers</a>' + (' | <a href="/maps/compare/">Compare</a>' if compare else '')
+    return (f'<header class="hdr"><div><p class="brand"><a href="/maps/" style="color:var(--fg);text-decoration:none">'
+            f'{BRAND}</a></p></div><nav>{nav}</nav></header>')
+
+
 def breadcrumb_html(items: List[dict]) -> str:
     parts = []
     for i, item in enumerate(items):
@@ -355,13 +398,18 @@ def build_t1_index(layers_registry: dict):
     out_path = OUT_DIR / "index.html"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    today = date.today().strftime("%B %Y")
+    today = as_of_month()
     title = f"Healthcare Access Laws by State -- {today} | {BRAND}"
     desc = "Compare scope of practice, licensure compacts, and certificate of need laws across all 50 US states."
 
-    bc = [{"name": "Home", "url": "/"}, {"name": "Maps"}]
+    bc = [{"name": "Research Tracker", "url": "/"}, {"name": BRAND}]
     body = breadcrumb_html(bc)
-    body += f'<section class="hero"><h2>Healthcare Access Laws by State</h2><p>{desc}</p></section>'
+    # Related-tools strip (was patched in by scripts/publish_med_freedom_static.py)
+    related = ('<p style="margin-top:.75rem;font-size:.9rem">'
+               '<a href="/medical-freedom-map.html">Procedure Access Map</a> · '
+               '<a href="/disease-intelligence/right-to-try.html">Right-to-Try Disease Compendium</a> · '
+               '<a href="/disease-intelligence/gene-therapy-mapper.html">Gene Therapy Mapper</a></p>')
+    body += f'<section class="hero"><h1>Healthcare Access Laws by State</h1>{related}<p>{desc}</p></section>'
 
     # Layer cards
     body += '<div class="card-grid">'
@@ -379,13 +427,13 @@ def build_t1_index(layers_registry: dict):
         "name": f"Medical Freedom Maps -- {today}",
         "description": desc,
         "spatialCoverage": "US",
-        "temporalCoverage": date.today().isoformat(),
+        "temporalCoverage": AS_OF.isoformat(),
         "license": "https://creativecommons.org/licenses/by/4.0/",
     })
 
-    html = html_head(title, desc, breadcrumbs=bc, extra_jsonld=jsonld)
+    html = html_head(title, desc, canonical="/maps/", breadcrumbs=bc, extra_jsonld=jsonld)
     html += HTML_HEAD_CLOSE
-    html += f'<header class="hdr"><div><h1><a href="/maps/" style="color:var(--fg);text-decoration:none">{BRAND}</a></h1></div><nav><a href="/maps/">All Layers</a> | <a href="/maps/compare/">Compare</a></nav></header>'
+    html += site_header()
     html += body
     html += HTML_FOOTER.format(date=today)
     write_file(out_path, html)
@@ -407,15 +455,15 @@ def build_t1_layer(layer: dict, cells: dict):
     layer_cells = {k[0]: v for k, v in cells.items() if k[1] == lid}
     juris_count = len(layer_cells)
 
-    today = date.today().strftime("%B %Y")
-    title = f"{llabel} by State -- {date.today().year} Map | {BRAND}"
+    today = as_of_month()
+    title = f"{llabel} by State -- {AS_OF.year} Map | {BRAND}"
     desc = f"Interactive map and state-by-state comparison of {llabel.lower()} laws across all 50 US states and DC. Updated {today}."
 
     bc = [{"name": "Home", "url": "/"}, {"name": "Maps", "url": "/maps/"}, {"name": llabel}]
     body = breadcrumb_html(bc)
 
     body += f'''<section class="hero">
-<h2>{llabel}: State-by-State</h2>
+<h1>{llabel}: State-by-State</h1>
 <p>{desc} Data reviewed every {cadence} days.</p>
 </section>'''
 
@@ -441,16 +489,16 @@ def build_t1_layer(layer: dict, cells: dict):
     jsonld = json.dumps({
         "@context": "https://schema.org",
         "@type": "Dataset",
-        "name": f"{llabel} by State -- {date.today().year}",
+        "name": f"{llabel} by State -- {AS_OF.year}",
         "description": desc,
         "spatialCoverage": "US",
-        "temporalCoverage": date.today().isoformat(),
+        "temporalCoverage": AS_OF.isoformat(),
         "license": "https://creativecommons.org/licenses/by/4.0/",
     })
 
-    html = html_head(title, desc, breadcrumbs=bc, extra_jsonld=jsonld)
+    html = html_head(title, desc, canonical=f"/maps/{lslug}/", breadcrumbs=bc, extra_jsonld=jsonld)
     html += HTML_HEAD_CLOSE
-    html += f'<header class="hdr"><div><h1><a href="/maps/" style="color:var(--fg);text-decoration:none">{BRAND}</a></h1></div><nav><a href="/maps/">All Layers</a> | <a href="/maps/compare/">Compare</a></nav></header>'
+    html += site_header()
     html += body
     html += HTML_FOOTER.format(date=today)
     write_file(out_path, html)
@@ -470,7 +518,7 @@ def build_t2_dimension(layer: dict, dim: dict, cells: dict):
     out_path = OUT_DIR / lslug / f"where-{dslug}" / "index.html"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    today_str = date.today().strftime("%B %Y")
+    today_str = as_of_month()
     title = f"Which States {dphrase}? (Updated {today_str})"
     desc = f"State-by-state comparison: {dphrase.lower()}. Interactive map and sortable table for all 50 US states."
 
@@ -482,7 +530,7 @@ def build_t2_dimension(layer: dict, dim: dict, cells: dict):
     ]
 
     body = breadcrumb_html(bc)
-    body += f'<section class="hero"><h2>States where {dphrase.lower()}</h2><p>{desc}</p></section>'
+    body += f'<section class="hero"><h1>States where {dphrase.lower()}</h1><p>{desc}</p></section>'
 
     # Collect data for this dimension
     rows = []
@@ -549,13 +597,17 @@ def build_t2_dimension(layer: dict, dim: dict, cells: dict):
         "name": f"States where {dphrase} -- {today_str}",
         "description": desc,
         "spatialCoverage": "US",
-        "temporalCoverage": date.today().isoformat(),
+        "temporalCoverage": AS_OF.isoformat(),
         "license": "https://creativecommons.org/licenses/by/4.0/",
     })
 
-    html = html_head(title, desc, breadcrumbs=bc, extra_jsonld=jsonld)
+    # A dimension with no verified value at all (licensure compact_effective_date: one
+    # placeholder date for every state) is not a fact anyone should land on from search.
+    unverified_only = bool(rows) and all(r["value"] == "not_verified" for r in rows)
+    html = html_head(title, desc, canonical=f"/maps/{lslug}/where-{dslug}/", noindex=unverified_only,
+                     breadcrumbs=bc, extra_jsonld=jsonld)
     html += HTML_HEAD_CLOSE
-    html += f'<header class="hdr"><div><h1><a href="/maps/" style="color:var(--fg);text-decoration:none">{BRAND}</a></h1></div><nav><a href="/maps/">All Layers</a> | <a href="/maps/compare/">Compare</a></nav></header>'
+    html += site_header()
     html += body
     html += HTML_FOOTER.format(date=today_str)
 
@@ -580,7 +632,7 @@ def build_t3_state_leaf(layer: dict, state_code: str, cell: dict):
     out_path = OUT_DIR / lslug / s_slug / "index.html"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    today_str = date.today().strftime("%B %Y")
+    today_str = as_of_month()
     title = f"{llabel} in {s_name} -- Requirements & Citations | {BRAND}"
     desc = f"{llabel} laws and requirements in {s_name}. Citations, verification dates, and source links for every data point."
 
@@ -592,7 +644,7 @@ def build_t3_state_leaf(layer: dict, state_code: str, cell: dict):
     ]
 
     body = breadcrumb_html(bc)
-    body += f'<section class="hero"><h2>{llabel} in {s_name}</h2><p>{desc}</p></section>'
+    body += f'<section class="hero"><h1>{llabel} in {s_name}</h1><p>{desc}</p></section>'
 
     # Value table
     body += '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Dimension</th><th>Value</th><th>Citation</th><th>Source</th><th>Verified</th><th>Confidence</th></tr></thead><tbody>'
@@ -624,12 +676,12 @@ def build_t3_state_leaf(layer: dict, state_code: str, cell: dict):
     body += '</tbody></table></div>'
 
     # Neighboring state comparison cross-links
-    body += f'<div class="cta"><p><a href="/states/{s_slug}/">View full {s_name} profile</a> (all layers) &middot; <a href="/corrections/">Report an error on this page</a></p></div>'
+    body += f'<div class="cta"><p><a href="/maps/states/{s_slug}/">View full {s_name} profile</a> (all layers) &middot; <a href="/corrections/">Report an error on this page</a></p></div>'
     body += METHOD_NOTE
 
-    html = html_head(title, desc, breadcrumbs=bc)
+    html = html_head(title, desc, canonical=f"/maps/{lslug}/{s_slug}/", breadcrumbs=bc)
     html += HTML_HEAD_CLOSE
-    html += f'<header class="hdr"><div><h1><a href="/maps/" style="color:var(--fg);text-decoration:none">{BRAND}</a></h1></div><nav><a href="/maps/">All Layers</a> | <a href="/maps/compare/">Compare</a></nav></header>'
+    html += site_header()
     html += body
     html += HTML_FOOTER.format(date=today_str)
     write_file(out_path, html)
@@ -644,13 +696,13 @@ def build_t4_state_hub(state_code: str, cells: dict):
     out_path = OUT_DIR / "states" / s_slug / "index.html"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    today_str = date.today().strftime("%B %Y")
+    today_str = as_of_month()
     title = f"Healthcare Access Laws in {s_name}: Full Profile | {BRAND}"
     desc = f"Complete profile of healthcare access laws in {s_name}: scope of practice, licensure compacts, certificate of need, and more."
 
     bc = [{"name": "Home", "url": "/"}, {"name": "Maps", "url": "/maps/"}, {"name": f"{s_name} Profile"}]
     body = breadcrumb_html(bc)
-    body += f'<section class="hero"><h2>Healthcare Access Laws in {s_name}</h2><p>{desc}</p></section>'
+    body += f'<section class="hero"><h1>Healthcare Access Laws in {s_name}</h1><p>{desc}</p></section>'
 
     # Group by layer
     state_cells = {k[1]: v for k, v in cells.items() if k[0] == state_code}
@@ -695,9 +747,9 @@ def build_t4_state_hub(state_code: str, cells: dict):
 
     body += METHOD_NOTE
 
-    html = html_head(title, desc, breadcrumbs=bc)
+    html = html_head(title, desc, canonical=f"/maps/states/{s_slug}/", breadcrumbs=bc)
     html += HTML_HEAD_CLOSE
-    html += f'<header class="hdr"><div><h1><a href="/maps/" style="color:var(--fg);text-decoration:none">{BRAND}</a></h1></div><nav><a href="/maps/">All Layers</a> | <a href="/maps/compare/">Compare</a></nav></header>'
+    html += site_header()
     html += body
     html += HTML_FOOTER.format(date=today_str)
     write_file(out_path, html)
@@ -714,10 +766,10 @@ def build_compare_page():
 
     html = html_head(title, desc, canonical="/maps/compare/", noindex=True)
     html += HTML_HEAD_CLOSE
-    html += f'<header class="hdr"><div><h1><a href="/maps/" style="color:var(--fg);text-decoration:none">{BRAND}</a></h1></div><nav><a href="/maps/">All Layers</a> | <a href="/maps/compare/">Compare</a></nav></header>'
-    html += '<section class="hero"><h2>Compare State Healthcare Laws</h2><p>Select states and layers to compare side-by-side. This tool is under development.</p></section>'
-    html += '<p class="meta">Compare tool coming soon. In the meantime, browse <a href="/maps/">layer maps</a> or <a href="/maps/states/">state profiles</a>.</p>'
-    html += HTML_FOOTER.format(date=date.today().strftime("%B %Y"))
+    html += site_header()
+    html += '<section class="hero"><h1>Compare State Healthcare Laws</h1><p>Select states and layers to compare side-by-side. This tool is under development.</p></section>'
+    html += '<p class="meta">Compare tool coming soon. In the meantime, browse <a href="/maps/">layer maps</a> or <a href="/maps/#states">state profiles</a>.</p>'
+    html += HTML_FOOTER.format(date=as_of_month())
     write_file(out_path, html)
     print(f"  Compare: {out_path}")
 
@@ -748,7 +800,7 @@ def build_methodology_page():
     title = "How the Medical Freedom Maps are verified"
     desc = "Every value on the Medical Freedom Maps was checked against a specific source with a quoted passage. Values no source supports are shown as Not verified."
     html = html_head(title, desc, canonical="/maps/methodology.html")
-    html += f'<header class="hdr"><div><h1><a href="/maps/" style="color:var(--fg);text-decoration:none">{BRAND}</a></h1></div><nav><a href="/maps/">All Layers</a> | <a href="/maps/compare/">Compare</a></nav></header>'
+    html += site_header()
     html += '<main class="wrap" style="max-width:860px">'
     html += f'<h1>{title}</h1>'
     html += ('<p>In October 2026 the Open Source Medicine Foundation re-checked every value on these maps and on the '
@@ -809,10 +861,10 @@ def build_corrections_page():
     title = "Corrections Log | Medical Freedom Maps"
     desc = "Public log of corrections submitted and resolved for Medical Freedom Maps."
 
-    html = html_head(title, desc)
+    html = html_head(title, desc, canonical="/corrections/")
     html += HTML_HEAD_CLOSE
-    html += f'<header class="hdr"><div><h1><a href="/maps/" style="color:var(--fg);text-decoration:none">{BRAND}</a></h1></div><nav><a href="/maps/">All Layers</a></nav></header>'
-    html += '<section class="hero"><h2>Corrections Log</h2><p>Every correction submitted and resolved. Transparent corrections history is a credibility asset.</p></section>'
+    html += site_header(compare=False)
+    html += '<section class="hero"><h1>Corrections Log</h1><p>Every correction submitted and resolved. Transparent corrections history is a credibility asset.</p></section>'
 
     if corrections:
         html += '<table class="tbl"><thead><tr><th>Date</th><th>Jurisdiction</th><th>Layer</th><th>Dimension</th><th>Status</th><th>Resolved</th></tr></thead><tbody>'
@@ -822,7 +874,7 @@ def build_corrections_page():
     else:
         html += '<p>No corrections submitted yet. <a href="https://github.com/MattH55/osmf-research-tracker/issues/new?template=correction.yml">Submit one</a>.</p>'
 
-    html += HTML_FOOTER.format(date=date.today().strftime("%B %Y"))
+    html += HTML_FOOTER.format(date=as_of_month())
     write_file(out_path, html)
     print(f"  Corrections: {out_path}")
 
@@ -931,6 +983,8 @@ def main():
     # Load data
     registry = load_layer_registry()
     cells = load_all_cells()
+    global AS_OF
+    AS_OF = latest_verified_on(cells) or AS_OF
 
     # All layers with data present
     all_layer_ids = set()
