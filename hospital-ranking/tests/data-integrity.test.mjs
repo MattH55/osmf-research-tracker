@@ -180,7 +180,10 @@ test('mrf-prices.json: direct hospital rows carry the hospital\'s own https MRF,
     if (typeof r.mrfUrl !== 'string' || !r.mrfUrl.startsWith('https://')) return `mrfUrl ${r.mrfUrl}`;
     if (/trillianthealth\.com/i.test(r.mrfUrl) || /trillianthealth\.com/i.test(r.sourceDataset ?? '')) return 'Trilliant URL in a direct row';
     if (!/^https:\/\/[^/]+\/cms-hpt\.txt$/.test(r.sourceDataset ?? '')) return `sourceDataset ${r.sourceDataset} is not a cms-hpt.txt`;
-    if (!['ccn', 'name+city', 'name-subset+city', 'name+state'].includes(r.hospitalMatch)) return `hospitalMatch ${r.hospitalMatch}`;
+    // cms-hpt.txt names carry no city/state: they are resolved state-wide (etl/price_contract.py resolve_listed_location).
+    const listed = ['name-unique-in-state', 'name-subset-unique-in-state']
+      .flatMap((b) => ['', '+named-city', '+exact-name', '+identical-name', '+own-website'].map((s) => b + s));
+    if (!['ccn', ...listed].includes(r.hospitalMatch)) return `hospitalMatch ${r.hospitalMatch}`;
     if (!r.sourceFacilityName) return 'no cms-hpt location-name';
     if (!/^sha256:[0-9a-f]{64}$/.test(r.sourceDocumentHash ?? '')) return `sourceDocumentHash ${r.sourceDocumentHash}`;
     if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(r.sourceRetrievedAt ?? '')) return `sourceRetrievedAt ${r.sourceRetrievedAt}`;
@@ -188,6 +191,20 @@ test('mrf-prices.json: direct hospital rows carry the hospital\'s own https MRF,
     return null;
   });
   assert.equal(bad.length, 0, show(bad));
+});
+
+test('one price file prices one hospital (no mrfUrl attached to two CCNs)', () => {
+  // Regression (audit 2026-12-21): Providence Eureka's file was shown for Orange and Burbank.
+  for (const name of ['mrf-prices.json', 'trilliant-prices.json']) {
+    const ccns = new Map();
+    for (const r of files[name].rows) {
+      if (!r.mrfUrl) continue;
+      if (!ccns.has(r.mrfUrl)) ccns.set(r.mrfUrl, new Set());
+      ccns.get(r.mrfUrl).add(r.cmsProviderId);
+    }
+    const shared = [...ccns].filter(([, s]) => s.size > 1).map(([u, s]) => `${[...s].join(',')} <- ${u}`);
+    assert.equal(shared.length, 0, `${name}:\n${shared.slice(0, 10).join('\n')}`);
+  }
 });
 
 test('quarantine.json records counts by reason and at most 20 samples per reason', () => {
