@@ -420,12 +420,37 @@ def heroize(body, eyebrow):
     return body.replace("<footer>", '<div class="pais-foot">').replace("</footer>\n</div>", "</div>\n</div>")
 
 
-def html_doc(title, body, extra_head="", eyebrow=None):
+def head_meta(title, meta):
+    """Description, robots, canonical, Open Graph, Twitter and JSON-LD tags.
+    Emitting the full set means scripts/build_site_seo.py (which only fills
+    tags that are missing) leaves these pages alone instead of guessing a
+    description from the first paragraph."""
+    if not meta:
+        return ""
+    t, d, u = esc(title), esc(meta["description"]), esc(meta["url"])
+    ld = json.dumps({"@context": "https://schema.org", "@graph": meta["graph"]},
+                    ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return (f'<meta name="description" content="{d}">'
+            f'<meta name="robots" content="index, follow, max-image-preview:large">'
+            f'<link rel="canonical" href="{u}">'
+            f'<meta property="og:type" content="website">'
+            f'<meta property="og:site_name" content="Open Source Medicine Foundation">'
+            f'<meta property="og:title" content="{t}">'
+            f'<meta property="og:description" content="{d}">'
+            f'<meta property="og:url" content="{u}">'
+            f'<meta property="og:image" content="https://opensourcemed.info/favicon.png">'
+            f'<meta name="twitter:card" content="summary">'
+            f'<meta name="twitter:title" content="{t}">'
+            f'<meta name="twitter:description" content="{d}">'
+            f'<script type="application/ld+json">{ld}</script>')
+
+
+def html_doc(title, body, extra_head="", eyebrow=None, meta=None):
     if eyebrow:
         body = heroize(body, eyebrow)
     return (f"<!doctype html><html lang=en><head><meta charset=utf-8>"
             f"<meta name=viewport content=\"width=device-width,initial-scale=1\">"
-            f"<title>{esc(title)}</title>"
+            f"<title>{esc(title)}</title>{head_meta(title, meta)}"
             f"<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap\" rel=\"stylesheet\">"
             f"<link rel=stylesheet href=\"/tracker.css\">"
             f"<style>{CSS}</style>{extra_head}</head>"
@@ -480,6 +505,339 @@ def cohort_facts(d, pmap):
     n = d.get("n_analysed") or d.get("n_enrolled")
     return (f'{lab(d["design"])} · N={esc(n) if n is not None else "n/r"} · '
             f'control {lab(d["control_group"])} · {len(d.get("observations", []))} obs')
+
+
+# ---------------------------------------------------------------- search metadata
+# Titles, descriptions and JSON-LD are assembled only from record fields.
+# Missing fields drop their clause; nothing is filled in.
+SITE = "https://research.opensourcemed.info"
+HUB_URL = f"{SITE}/pais-cohorts.html"
+CC_BY = "https://creativecommons.org/licenses/by/4.0/"
+OSMF_ORG = {"@type": "Organization", "@id": "https://opensourcemed.info/#org",
+            "name": "Open Source Medicine Foundation", "url": "https://opensourcemed.info"}
+DESC_MAX = 160
+TITLE_MAX = 70
+
+# design code -> noun phrase used in descriptions ("{name}: prospective cohort after ...")
+DESIGN_NOUN = {
+    "prospective_inception": "prospective inception cohort",
+    "prospective_non_inception": "prospective cohort",
+    "retrospective_cohort": "retrospective cohort",
+    "registry_linkage": "registry-linkage cohort",
+    "self_controlled": "self-controlled cohort",
+    "case_control": "case-control study",
+    "cross_sectional": "cross-sectional study",
+    "survey": "survey cohort",
+}
+
+# Condition wording for pathogen-page titles. Every term listed with a phrase
+# must appear literally (case-insensitive) in that pathogen's cohort records
+# or its pathogens.json name, otherwise the build stops: titles may only use
+# condition names the data already uses. "{cohorts}" becomes cohort/cohorts.
+CONDITION_TITLES = {
+    "sars-cov-2": ("Long COVID {cohorts} after SARS-CoV-2", ["long covid", "sars-cov-2"]),
+    "epstein-barr-virus": ("Post-mononucleosis {cohorts} after Epstein-Barr virus", ["post-mononucleosis", "epstein-barr virus"]),
+    "borrelia-burgdorferi": ("Post-treatment Lyme disease {cohorts}", ["post-treatment lyme disease"]),
+    "covid-19-vaccine": ("COVID-19 post-vaccination syndrome (PACVS) {cohorts}", ["covid-19", "post-vaccination syndrome", "pacvs"]),
+    "sars-cov-1": ("Chronic post-SARS {cohorts} after SARS-CoV-1", ["chronic post-sars", "sars-cov-1"]),
+    "unknown-trigger": ("ME/CFS research {cohorts} (unknown trigger)", ["me/cfs", "unknown"]),
+    "campylobacter-ecoli-walkerton": ("Post-infectious IBS {cohorts} after the Walkerton outbreak", ["post-infectious ibs", "walkerton outbreak"]),
+    "giardia-duodenalis": ("Post-infectious IBS and fatigue {cohorts} after Giardia", ["post-infectious ibs", "fatigue", "giardia"]),
+    "chikungunya-virus": ("Post-chikungunya {cohorts}", ["post-chikungunya"]),
+    "coxiella-burnetii": ("Q-fever fatigue {cohorts} after Coxiella burnetii", ["q-fever fatigue", "coxiella burnetii"]),
+    "mixed-ebv-rrv-cburnetii": ("Post-infective fatigue {cohorts} (EBV, Ross River virus, Q fever)", ["post-infective fatigue", "ebv", "ross river virus", "q fever"]),
+    "pandemrix-as03-h1n1": ("Narcolepsy {cohorts} after Pandemrix H1N1 vaccination", ["narcolepsy", "pandemrix", "h1n1", "vaccination"]),
+    "ross-river-virus": ("Ross River virus polyarthritis {cohorts}", ["ross river virus", "polyarthritis"]),
+    "zika-virus": ("Zika virus and Guillain-Barré syndrome {cohorts}", ["zika virus", "guillain-barré syndrome"]),
+    "ebola-virus": ("Ebola survivor {cohorts}", ["ebola survivor"]),
+    "west-nile-virus": ("West Nile neuroinvasive disease {cohorts}", ["west nile", "neuroinvasive disease"]),
+}
+
+# Conditions named in the hub description; each must appear in some cohort record.
+HUB_CONDITIONS = ["long COVID", "post-mononucleosis", "post-SARS", "Lyme", "post-vaccination"]
+
+# Pathogen page -> related tracker pages (linked only if the file exists).
+PATHOGEN_RELATED = {
+    "sars-cov-2": [("trials/long-covid-recruiting.html", "Recruiting long COVID clinical trials"),
+                   ("long-covid.html", "Long COVID research feed")],
+    "unknown-trigger": [("trials/me-cfs-recruiting.html", "Recruiting ME/CFS clinical trials"),
+                        ("me-cfs.html", "ME/CFS research feed")],
+    "borrelia-burgdorferi": [("lyme.html", "Lyme / PTLDS research feed")],
+    "covid-19-vaccine": [("pacvs.html", "PACVS research feed")],
+}
+
+
+def plural(n, word="cohort"):
+    return word if n == 1 else word + "s"
+
+
+def pathogen_short(pid, pmap):
+    p = pmap.get(pid, {})
+    return short(p.get("name", pid))
+
+
+def pathogen_clause(pid, pmap, full=True):
+    """'after SARS-CoV-2' / 'with an unknown or idiopathic trigger'."""
+    p = pmap.get(pid, {})
+    name = p.get("name", pid)
+    if p.get("class") == "unknown":
+        return "with an unknown or idiopathic trigger"
+    m = re.match(r"^Mixed \((.+)\)$", name)
+    if m:
+        return f"after {m.group(1)}"
+    return f"after {name if full else short(name)}"
+
+
+def fit(candidates, limit=DESC_MAX):
+    """First candidate within the limit (candidates run longest to shortest)."""
+    for c in candidates:
+        if c and len(c) <= limit:
+            return c
+    return min((c for c in candidates if c), key=len)
+
+
+_PERSON_RE = re.compile(r"^(.+?) [A-Z]{1,3}(?: Jr\.?)?$")
+
+
+def author_list(authors):
+    """Split an 'Surname AB, Surname C, et al.' string into names; corporate
+    authors come back as a single entry. Returns (names, is_person, et_al)."""
+    a = (authors or "").strip()
+    et_al = bool(re.search(r"\bet al\b", a))
+    parts = [p.strip().rstrip(".") for p in a.split(",")]
+    parts = [p for p in parts if p and not p.startswith("et al")]
+    if parts and _PERSON_RE.match(parts[0]):
+        return parts, True, et_al
+    return ([a.rstrip(".")] if a else []), False, False
+
+
+def cite_authors(authors):
+    names, person, et_al = author_list(authors)
+    if not names:
+        return ""
+    if not person:
+        return names[0]
+    s = [_PERSON_RE.match(n).group(1) if _PERSON_RE.match(n) else n for n in names]
+    if et_al or len(s) >= 3:
+        return f"{s[0]} et al."
+    if len(s) == 2:
+        return f"{s[0]} and {s[1]}"
+    return s[0]
+
+
+def primary_pub(d):
+    for p in d.get("publications", []):
+        if p.get("is_primary_cohort_paper"):
+            return p
+    return None
+
+
+def pub_url(p):
+    if p.get("doi"):
+        return f"https://doi.org/{p['doi']}"
+    if p.get("pmid"):
+        return f"https://pubmed.ncbi.nlm.nih.gov/{p['pmid']}/"
+    return p.get("url") or ""
+
+
+def cohort_description(d, pmap):
+    name = d["name"]
+    noun = DESIGN_NOUN.get(d["design"], lab(d["design"]).lower())
+    n, fu = d.get("n_enrolled"), d.get("max_followup_months")
+    enrolled = f", {n:,} enrolled" if isinstance(n, int) and n > 0 else ""
+    follow = f", followed up to {fmtnum(fu)} months" if isinstance(fu, (int, float)) and fu > 0 else ""
+    pub, cite_full, cite_short = primary_pub(d), "", ""
+    if pub:
+        who = cite_authors(pub.get("authors"))
+        yr = pub.get("year")
+        head = " ".join(str(x) for x in (who, yr) if x)
+        if head:
+            cite_short = f" {head}."
+            cite_full = f" {head}, {pub['journal']}." if pub.get("journal") else cite_short
+    long_c, short_c = pathogen_clause(d["pathogen_id"], pmap), pathogen_clause(d["pathogen_id"], pmap, full=False)
+    return fit([
+        f"{name}: {noun} {long_c}{enrolled}{follow}.{cite_full}",
+        f"{name}: {noun} {short_c}{enrolled}{follow}.{cite_full}",
+        f"{name}: {noun} {short_c}{enrolled}{follow}.{cite_short}",
+        f"{name}: {noun} {short_c}{enrolled}{follow}.",
+        f"{name}: {noun} {short_c}{enrolled}.",
+        f"{name}: {noun} {short_c}.",
+    ])
+
+
+def cohort_title(d, pmap):
+    name = d["name"]
+    cls = pmap.get(d["pathogen_id"], {}).get("class")
+    label = None if cls in ("unknown", "mixed") else pathogen_short(d["pathogen_id"], pmap)
+    core = f"{name}: {label} cohort" if label else name
+    return fit([f"{core} | PAIS Cohort Database", f"{core} | PAIS", f"{name} | PAIS Cohort Database",
+                f"{name} | PAIS", name], TITLE_MAX)
+
+
+def cohort_text(ds, pmap, pid):
+    return (" ".join(json.dumps(d, ensure_ascii=False) for d in ds) + " " + pmap.get(pid, {}).get("name", pid)).lower()
+
+
+def disease_title(pid, ds, pmap):
+    n = len(ds)
+    spec = CONDITION_TITLES.get(pid)
+    if spec:
+        phrase, terms = spec
+        text = cohort_text(ds, pmap, pid)
+        missing = [t for t in terms if t.lower() not in text]
+        if missing:
+            raise ValueError(f"pathogen page title for '{pid}' uses {missing}, which no cohort record "
+                             f"or pathogen name contains; fix CONDITION_TITLES")
+        core = phrase.format(cohorts=plural(n))
+    else:
+        core = f"{pathogen_short(pid, pmap)} post-acute infection {plural(n)}"
+    return fit([f"{core} | PAIS Cohort Database", f"{core} | PAIS", core], TITLE_MAX)
+
+
+def disease_description(pid, ds, pmap):
+    n = len(ds)
+    lead = f"{n} {plural(n)} of illness"
+    tail = "in the PAIS Cohort Database, with design, size, follow-up, specimens and publications."
+    return fit([f"{lead} {pathogen_clause(pid, pmap)} {tail}",
+                f"{lead} {pathogen_clause(pid, pmap, full=False)} {tail}",
+                f"{lead} {pathogen_clause(pid, pmap, full=False)} in the PAIS Cohort Database."])
+
+
+def hub_description(cohorts):
+    n = len(cohorts)
+    text = " ".join(json.dumps(d, ensure_ascii=False) for _, d in cohorts).lower()
+    conds = [c for c in HUB_CONDITIONS if c.lower() in text]
+    cands = []
+    for k in range(len(conds), 0, -1):
+        cs = conds[:k]
+        listed = cs[0] if k == 1 else ", ".join(cs[:-1]) + " and " + cs[-1]
+        cands.append(f"{n} research cohorts studying illness after infection, including {listed} syndromes, "
+                     f"with design, size, follow-up and publications.")
+        cands.append(f"{n} cohorts studying illness after infection, including {listed} syndromes: "
+                     f"design, size, follow-up and publications.")
+        cands.append(f"{n} post-infection cohorts: {listed} syndromes, "
+                     f"with design, size, follow-up and publications.")
+    cands.append(f"{n} research cohorts studying illness after infection, with design, size, follow-up and publications.")
+    return fit(cands)
+
+
+def crumbs_ld(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+
+def article_ld(p):
+    names, person, _ = author_list(p.get("authors"))
+    art = {"@type": "ScholarlyArticle", "headline": p["title"]}
+    url = pub_url(p)
+    if url:
+        art["@id"] = url
+        art["sameAs"] = url
+    if names:
+        art["author"] = [{"@type": "Person" if person else "Organization", "name": n} for n in names]
+    if p.get("year"):
+        art["datePublished"] = str(p["year"])
+    if p.get("journal"):
+        art["isPartOf"] = {"@type": "Periodical", "name": p["journal"]}
+    return art
+
+
+def cohort_meta(d, pmap, mmap):
+    url = f"{SITE}/pais-cohorts/{d['id']}.html"
+    title, desc = cohort_title(d, pmap), cohort_description(d, pmap)
+    ds = {"@type": "Dataset", "@id": url + "#dataset", "name": d["name"], "description": desc, "url": url,
+          "license": CC_BY, "isAccessibleForFree": True, "creator": OSMF_ORG,
+          "isPartOf": {"@id": HUB_URL + "#dataset"},
+          "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
+                            "contentUrl": f"{SITE}/data/cohorts/{d['id']}.json"}]}
+    if d.get("aliases"):
+        ds["alternateName"] = d["aliases"]
+    if d.get("registration_id"):
+        ds["identifier"] = d["registration_id"]
+    graph = []
+    prim = primary_pub(d)
+    cites = []
+    for p in d.get("publications", []):
+        u = pub_url(p) if (p.get("doi") or p.get("pmid")) else ""
+        if p is prim:
+            art = article_ld(p)
+            graph.append(art)
+            cites.append({"@id": art["@id"]} if art.get("@id") else art)
+        elif u:
+            cites.append(u)
+    if cites:
+        ds["citation"] = cites
+    labels = []
+    for o in d.get("observations", []):
+        lbl = mmap["_by_id"].get(o["measure_id"], {}).get("label")
+        if lbl and lbl not in labels:
+            labels.append(lbl)
+    if labels:
+        ds["variableMeasured"] = labels
+    pid = d["pathogen_id"]
+    crumbs = [("Research Tracker", f"{SITE}/"), ("PAIS cohorts", HUB_URL),
+              (f"{pathogen_short(pid, pmap)} cohorts", f"{SITE}/pais-cohorts/disease/{pid}.html"), (d["name"], url)]
+    page_node = {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
+                 "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/"},
+                 "publisher": OSMF_ORG, "mainEntity": {"@id": ds["@id"]}}
+    return title, {"description": desc, "url": url, "graph": [page_node, ds] + graph + [crumbs_ld(crumbs)]}
+
+
+def disease_meta(pid, ds_list, pmap):
+    url = f"{SITE}/pais-cohorts/disease/{pid}.html"
+    title, desc = disease_title(pid, ds_list, pmap), disease_description(pid, ds_list, pmap)
+    crumbs = [("Research Tracker", f"{SITE}/"), ("PAIS cohorts", HUB_URL),
+              (f"{pathogen_short(pid, pmap)} cohorts", url)]
+    graph = [
+        {"@type": "CollectionPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
+         "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/"},
+         "publisher": OSMF_ORG},
+        {"@type": "ItemList", "name": title, "numberOfItems": len(ds_list), "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": d["name"], "url": f"{SITE}/pais-cohorts/{d['id']}.html"}
+            for i, d in enumerate(ds_list)]},
+        crumbs_ld(crumbs),
+    ]
+    return title, {"description": desc, "url": url, "graph": graph}
+
+
+def hub_meta(cohorts, pmap, n_obs):
+    n = len(cohorts)
+    title = f"Post-Acute Infection Syndrome (PAIS) Cohort Database: {n} {plural(n).title()}"
+    desc = hub_description(cohorts)
+    groups = cohorts_by_pathogen(cohorts)
+    graph = [
+        {"@type": "CollectionPage", "@id": HUB_URL + "#webpage", "url": HUB_URL, "name": title, "description": desc,
+         "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/"},
+         "publisher": OSMF_ORG, "mainEntity": {"@id": HUB_URL + "#dataset"}},
+        {"@type": "Dataset", "@id": HUB_URL + "#dataset", "name": "PAIS Cohort Database",
+         "alternateName": "Post-acute infection syndrome cohort database", "description": desc, "url": HUB_URL,
+         "license": CC_BY, "isAccessibleForFree": True, "creator": OSMF_ORG,
+         "distribution": [
+             {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE}/data/pais-cohorts-index.json"},
+             {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{SITE}/data/pais-cohorts.csv"},
+             {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{SITE}/data/pais-observations.csv"}]},
+        {"@type": "ItemList", "name": "PAIS cohorts by trigger", "numberOfItems": len(groups), "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": f"{pmap.get(pid, {}).get('name', pid)} ({len(ds)} {plural(len(ds))})",
+             "url": f"{SITE}/pais-cohorts/disease/{pid}.html"} for i, (pid, ds) in enumerate(groups)]},
+        crumbs_ld([("Research Tracker", f"{SITE}/"), ("PAIS cohorts", HUB_URL)]),
+    ]
+    return title, {"description": desc, "url": HUB_URL, "graph": graph}
+
+
+def pub_line(p):
+    """Visible citation: Authors (year). Title. Journal. DOI/PMID link."""
+    if not p:
+        return ""
+    bits = [f'{esc(p.get("authors"))} ({esc(p.get("year"))}). <strong>{esc(p["title"])}</strong>.']
+    if p.get("journal"):
+        bits.append(f'<em>{esc(p["journal"])}</em>.')
+    if p.get("doi"):
+        bits.append(f'DOI <a href="https://doi.org/{esc(p["doi"])}">{esc(p["doi"])}</a>')
+    elif p.get("pmid"):
+        bits.append(f'PMID <a href="https://pubmed.ncbi.nlm.nih.gov/{esc(p["pmid"])}/">{esc(p["pmid"])}</a>')
+    elif p.get("url"):
+        bits.append(f'<a href="{esc(p["url"])}">source</a>')
+    return " ".join(bits)
 
 
 # ---------------------------------------------------------------- cohort table
@@ -740,7 +1098,8 @@ def obs_card(o, mmap, imap):
     return f'<div class="obs"><p>{header}</p>{rows}{harm}</div>'
 
 
-def build_detail(d, pmap, imap, mmap, ext_schemas):
+def build_detail(d, pmap, imap, mmap, ext_schemas, names=None):
+    names = names or {}
     pth = pmap.get(d["pathogen_id"], {})
     identity = dl_list([
         ("Cohort id", f"<code>{esc(d['id'])}</code>"),
@@ -769,7 +1128,7 @@ def build_detail(d, pmap, imap, mmap, ext_schemas):
         ("External access", lab(d.get("external_access"))),
     ])
     related = d.get("related_cohorts", [])
-    related_html = (", ".join(f'<a href="{esc(r["id"])}.html">{esc(r["id"])}</a> ({lab(r["relation"])})' for r in related)
+    related_html = (", ".join(f'<a href="{esc(r["id"])}.html">{esc(names.get(r["id"], r["id"]))}</a> ({lab(r["relation"])})' for r in related)
                     if related else '<span class="na">none</span>')
     prov = dl_list([
         ("Registration", esc(d.get("registration_id")) if d.get("registration_id") else '<span class="na">n/r</span>'),
@@ -815,7 +1174,7 @@ def build_detail(d, pmap, imap, mmap, ext_schemas):
     flagbox = (f'<div class="flagbox"><strong>Flags:</strong> {flags_html(d)} — read the observations and design fields with these caveats in mind.</div>'
                if d.get("flags") else "")
     body = f"""<div class="wrap">
-<p class="back"><a href="../pais-cohorts.html">← All cohorts</a> · <a href="{disease_href(d['pathogen_id'], '../')}">{esc(pmap.get(d['pathogen_id'],{}).get('name', d['pathogen_id']))} cohorts</a></p>
+<p class="back"><a href="../index.html">Research Tracker</a> › <a href="../pais-cohorts.html">PAIS cohorts</a> › <a href="{disease_href(d['pathogen_id'], '../')}">{esc(pathogen_short(d['pathogen_id'], pmap))} cohorts</a></p>
 <h1>{esc(d['name'])}</h1>
 <p class="meta"><a href="../data/cohorts/{esc(d['id'])}.json">source record (JSON)</a> · schema v2.0.0 · CC BY 4.0</p>
 {flagbox}
@@ -831,7 +1190,8 @@ def build_detail(d, pmap, imap, mmap, ext_schemas):
 <h2>Provenance &amp; verification</h2>{prov}
 <footer><p>PAIS Cohort Database v2 · <a href="../pais-cohorts.html">back to table</a></p></footer>
 </div>"""
-    return html_doc(f"{d['name']} — PAIS Cohort", body, eyebrow="Cohort profile")
+    title, meta = cohort_meta(d, pmap, mmap)
+    return html_doc(title, body, eyebrow="Cohort profile", meta=meta)
 
 
 PAGE_JS = r"""
@@ -1106,23 +1466,40 @@ def build_disease_page(pid, ds, pmap, mmap, fmap):
     for d in ds:
         obs_summary = ", ".join(sorted({mmap["_by_id"].get(o["measure_id"], {}).get("label", o["measure_id"])
                                         for o in d.get("observations", [])})) or "no observations yet"
+        if d.get("specimen_types"):
+            specimens = ", ".join(d["specimen_types"])
+        else:
+            specimens = "yes" if d.get("specimens_collected") else "none recorded"
+        pub = primary_pub(d)
         cards.append(
             f'<div class="obs"><p><a href="../{esc(d["id"])}.html"><strong>{esc(d["name"])}</strong></a> {flags_html(d)}</p>'
             f'<p class="meta">{cohort_facts(d, pmap)} · max follow-up '
             f'{esc(d.get("max_followup_months")) if d.get("max_followup_months") is not None else "n/r"} mo</p>'
             f'<p class="meta">Measures: {esc(obs_summary)}</p>'
+            + (f'<p class="meta">Outbreak / event: {esc(d["outbreak_event"])}</p>' if d.get("outbreak_event") else "")
+            + (f'<p class="meta">Time zero: {esc(d["time_zero_definition"])} · recruitment: {esc(lab(d.get("recruitment_source")).lower())}</p>'
+               if d.get("time_zero_definition") else "")
+            + f'<p class="meta">Specimens: {esc(specimens)}</p>'
+            + (f'<p class="meta">Primary publication: {pub_line(pub)}</p>' if pub else "")
             + (f'<div class="flagbox">Flags: {flags_html(d)}</div>' if d.get("flags") else "")
             + (f'<p class="meta">{esc(d.get("notes"))}</p>' if d.get("notes") else "") + '</div>')
+    related = [(href, text) for href, text in PATHOGEN_RELATED.get(pid, [])
+               if os.path.exists(os.path.join(ROOT, *href.split("/")))]
+    related_html = ("<p class=\"meta\">Related on the Research Tracker: "
+                    + " · ".join(f'<a href="/{esc(h)}">{esc(t)}</a>' for h, t in related) + "</p>") if related else ""
+    n = len(ds)
+    title, meta = disease_meta(pid, ds, pmap)
     body = f"""<div class="wrap">
-<p class="back"><a href="../../pais-cohorts.html">← All cohorts</a> · <a href="../../pais-cohorts.html#by-disease">All diseases</a></p>
-<h1>{esc(pth.get("name", pid))}</h1>
-<p class="meta">{lab(pth.get("class",""))} · {esc(pth.get("vector",""))} · {len(ds)} cohort{"s" if len(ds)!=1 else ""} · {obs_total} observations · CC BY 4.0</p>
+<p class="back"><a href="../../index.html">Research Tracker</a> › <a href="../../pais-cohorts.html">PAIS cohorts</a> › <a href="../../pais-cohorts.html#by-disease">By trigger</a></p>
+<h1>{esc(pth.get("name", pid))}: {n} post-acute {plural(n)}</h1>
+<p class="meta">{lab(pth.get("class",""))} · {esc(pth.get("vector",""))} · {n} {plural(n)} · {obs_total} observations · CC BY 4.0</p>
 <p class="lede">All PAIS cohorts in this database triggered by {esc(pth.get("name", pid))}. Flags mark evidentiary caveats (preprint, grey literature, patient-reported, uncontrolled, etc.).</p>
 {"".join(cards)}
 {build_disease_predictors(ds, pmap, fmap, mmap)}
+{related_html}
 <footer><p>PAIS Cohort Database v2 · <a href="../../pais-cohorts.html">back to table</a></p></footer>
 </div>"""
-    return html_doc(f"{pth.get('name', pid)} — PAIS cohorts", body, eyebrow="Cohorts by trigger")
+    return html_doc(title, body, eyebrow="Cohorts by trigger", meta=meta)
 
 
 def build_estimate_matrix(cohorts):
@@ -1272,8 +1649,8 @@ def build_main_page(cohorts, pmap, mmap, fmap, n_obs, warnings):
         warn_html = ('<div class="okbox"><strong>Extension notes.</strong> ' +
                      "; ".join(esc(w) for w in warnings[:6]) + '</div>')
     body = f"""<div class="wrap">
-<p class="back"><a href="index.html">← Research tracker</a></p>
-<h1>PAIS Cohort Database</h1>
+<p class="back"><a href="index.html">Research Tracker</a> › PAIS cohorts</p>
+<h1>Post-acute infection syndrome (PAIS) cohort database</h1>
 <p class="lede">A catalogue of post-acute infection syndrome <strong>cohorts</strong>, not patients. v2 stores every reported result — proportions, rates, means, paired tissue measurements, incidence, qualitative findings — as one polymorphic <em>Observation</em> keyed to a Measure registry, so structurally different cohorts sit in one queryable table. Comparability is a property of the data: two observations are directly comparable only if they share a comparability signature.</p>
 <p class="meta">{len(cohorts)} cohorts · {n_obs} observations · schema v2.0.0 · <a href="data/pais-cohort.schema.json">schema</a> · <a href="data/ref/measures.json">measure registry</a> · <a href="pais-cohort-db-v2-heterogeneous-schema.md">spec</a> · <a href="pais-cohort-db-expansion-guide.md">how to expand</a> · <a href="data/v1/">v1 snapshot</a> · CC BY 4.0</p>
 <div class="warnbox">Seed of {len(cohorts)} design-verified cohorts. Missingness is typed (not measured vs measured-not-reported vs reported-as-zero are different facts). No pooled estimates, no quality score: the comparability signature says comparable or not, and shows why.</div>
@@ -1305,7 +1682,8 @@ emphasis, temporality rules, replication table and factor × pathogen matrix —
 <p>Export: cohorts <a href="data/pais-cohorts-index.json">JSON</a> · <a href="data/pais-cohorts.csv">CSV</a> · observations <a href="data/pais-observations.csv">CSV</a> · predictors <a href="data/pais-predictors.csv">CSV</a>. v1.x preserved under <a href="data/v1/">/data/v1/</a>.</p>
 </footer>
 </div>{PAGE_JS}"""
-    return html_doc("PAIS Cohort Database", body, eyebrow="Open cohort database")
+    title, meta = hub_meta(cohorts, pmap, n_obs)
+    return html_doc(title, body, eyebrow="Open cohort database", meta=meta)
 
 
 # ---------------------------------------------------------------- CSV
@@ -1380,6 +1758,115 @@ def pred_csv_rows(cohorts, pmap, fmap, mmap):
     return rows
 
 
+def render_pages(cohorts, pmap, imap, mmap, fmap, ext_schemas, n_obs, warnings):
+    """{relative path: html} for the hub, every cohort page and every pathogen page."""
+    names = {d["id"]: d["name"] for _, d in cohorts}
+    pages = {"pais-cohorts.html": build_main_page(cohorts, pmap, mmap, fmap, n_obs, warnings)}
+    for _, d in cohorts:
+        pages[f"pais-cohorts/{d['id']}.html"] = build_detail(d, pmap, imap, mmap, ext_schemas, names)
+    for pid, ds in cohorts_by_pathogen(cohorts):
+        pages[f"pais-cohorts/disease/{pid}.html"] = build_disease_page(pid, ds, pmap, mmap, fmap)
+    return pages
+
+
+_TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
+_DESC_RE = re.compile(r'<meta name="description" content="([^"]*)">')
+_LD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+BANNED_DESC_STARTS = ("Curation status", "←")
+
+
+def check_pages(pages):
+    """Errors / notes for titles, descriptions, JSON-LD and breadcrumbs."""
+    errors, notes = [], []
+    titles, descs = {}, {}
+    for rel, doc in pages.items():
+        t = _TITLE_RE.search(doc)
+        m = _DESC_RE.search(doc)
+        title = html.unescape(t.group(1)) if t else ""
+        desc = html.unescape(m.group(1)) if m else ""
+        if not title:
+            errors.append(f"{rel}: no <title>")
+        if not desc:
+            errors.append(f"{rel}: no meta description")
+            continue
+        if desc.startswith(BANNED_DESC_STARTS):
+            errors.append(f"{rel}: description starts with interface text: {desc[:40]!r}")
+        if len(desc) > DESC_MAX:
+            errors.append(f"{rel}: description is {len(desc)} characters (max {DESC_MAX})")
+        elif len(desc) < 70:
+            notes.append(f"{rel}: description is only {len(desc)} characters")
+        if len(title) > TITLE_MAX:
+            notes.append(f"{rel}: title is {len(title)} characters")
+        titles.setdefault(title, []).append(rel)
+        descs.setdefault(desc, []).append(rel)
+        blocks = _LD_RE.findall(doc)
+        if not blocks:
+            errors.append(f"{rel}: no JSON-LD")
+        for b in blocks:
+            try:
+                data = json.loads(b)
+            except ValueError as e:
+                errors.append(f"{rel}: JSON-LD does not parse: {e}")
+                continue
+            for node in data.get("@graph", [data]):
+                if node.get("@type") == "Dataset" and node.get("description", "").startswith(BANNED_DESC_STARTS):
+                    errors.append(f"{rel}: Dataset description starts with interface text")
+                if node.get("@type") != "BreadcrumbList":
+                    continue
+                for item in node["itemListElement"]:
+                    url = item["item"]
+                    if not url.startswith(SITE + "/"):
+                        errors.append(f"{rel}: breadcrumb {url} is not on {SITE}")
+                        continue
+                    target = url[len(SITE) + 1:] or "index.html"
+                    if target not in pages and not os.path.exists(os.path.join(ROOT, *target.split("/"))):
+                        errors.append(f"{rel}: breadcrumb {url} points to a missing page")
+    for title, rels in titles.items():
+        if len(rels) > 1:
+            errors.append(f"duplicate title {title!r}: {', '.join(rels)}")
+    for desc, rels in descs.items():
+        if len(rels) > 1:
+            errors.append(f"duplicate description {desc[:50]!r}…: {', '.join(rels)}")
+    return errors, notes
+
+
+def thin_content_report(pages, min_words=100):
+    """Run the thin-content gate (scripts/lib/thin_content_gate.py) over the
+    rendered cohort and pathogen pages (leaf pages: 100-word floor, spec 7.3).
+    Overlap is measured against the other pages of the same kind, never
+    against the page itself. Report only: the result does not change robots
+    directives."""
+    if thin_content_gate is None:
+        return ["thin-content gate: scripts/lib/thin_content_gate.py not importable; skipped"]
+    from scripts.lib.thin_content_gate import extract_prose_from_string, _ngrams, _jaccard_overlap
+    groups = {"cohort": [r for r in pages if r.startswith("pais-cohorts/") and "/disease/" not in r],
+              "pathogen": [r for r in pages if r.startswith("pais-cohorts/disease/")]}
+    lines, fails = [], 0
+    for kind, rels in groups.items():
+        grams = {}
+        for r in rels:
+            words = re.findall(r"\w+", extract_prose_from_string(pages[r]).lower())
+            grams[r] = _ngrams(words, 5)
+        for r in rels:
+            res = thin_content_gate(pages[r], min_words=min_words, corpus_dir=None)
+            reasons = list(res.reasons)
+            top, other = 0.0, None
+            for o in rels:
+                if o != r and grams[r] and grams[o]:
+                    pct = _jaccard_overlap(grams[r], grams[o]) * 100.0
+                    if pct > top:
+                        top, other = pct, o
+            if top > 70.0:
+                reasons.append(f"5-gram overlap {top:.1f}% with {other}")
+            if reasons:
+                fails += 1
+                lines.append(f"thin-content gate: {r}: " + "; ".join(reasons))
+    total = sum(len(v) for v in groups.values())
+    lines.insert(0, f"thin-content gate (min {min_words} words, PMID/DOI citation, <=70% overlap): "
+                    f"{total - fails}/{total} cohort and pathogen pages pass")
+    return lines
+
+
 def main():
     check_only = "--check" in sys.argv
     pathogens, instruments, measures = load_json(PATHOGENS), load_json(INSTRUMENTS), load_json(MEASURES)
@@ -1403,15 +1890,33 @@ def main():
         print("  note: " + w)
     # The additive estimate layer has its own schema and vocabulary resolution gate.
     subprocess.run([sys.executable, ESTIMATE_BUILD, "--check"], check=True)
-    if check_only:
-        return
-
-    subprocess.run([sys.executable, ESTIMATE_BUILD], check=True)
 
     pmap = {p["id"]: p for p in pathogens["pathogens"]}
     imap = {i["id"]: i for i in instruments["instruments"]}
     mmap = {"_by_id": {m["id"]: m for m in measures["measures"]}, "_ordered": measures["measures"]}
     fmap = {"_by_id": {f["id"]: f for f in factors["factors"]}, "_ordered": factors["factors"]}
+
+    # Render every SEO-bearing page in memory and check it before anything is written.
+    try:
+        pages = render_pages(cohorts, pmap, imap, mmap, fmap, ext_schemas, n_obs, warnings)
+    except ValueError as e:
+        print(f"RENDER FAILED: {e}", file=sys.stderr)
+        sys.exit(1)
+    seo_errors, seo_warnings = check_pages(pages)
+    for w in seo_warnings:
+        print("  seo note: " + w)
+    if seo_errors:
+        print(f"SEO CHECK FAILED ({len(seo_errors)} error(s)):", file=sys.stderr)
+        for e in seo_errors:
+            print("  - " + e, file=sys.stderr)
+        sys.exit(1)
+    print(f"SEO check OK: {len(pages)} pages (titles, descriptions, JSON-LD, breadcrumbs).")
+    for line in thin_content_report(pages):
+        print("  " + line)
+    if check_only:
+        return
+
+    subprocess.run([sys.executable, ESTIMATE_BUILD], check=True)
 
     index = {"schema_version": "2.0.0", "generated": BUILD_VERSION, "license": "CC BY 4.0",
              "harmonisation_ruleset": "pais-harmony-v1", "severity_ruleset": SEVERITY_RULESET,
@@ -1431,22 +1936,15 @@ def main():
     write_csv(OBS_CSV_OUT, obs_csv_rows(cohorts, pmap, mmap))
     write_csv(PRED_CSV_OUT, pred_csv_rows(cohorts, pmap, fmap, mmap))
 
-    with open(HTML_OUT, "w", encoding="utf-8") as f:
-        f.write(build_main_page(cohorts, pmap, mmap, fmap, n_obs, warnings))
     with open(os.path.join(ROOT, "pais-susceptibility.html"), "w", encoding="utf-8") as f:
         f.write(build_susceptibility_page(cohorts, pmap, mmap, fmap))
-    os.makedirs(DETAIL_DIR, exist_ok=True)
-    for _, d in cohorts:
-        with open(os.path.join(DETAIL_DIR, f"{d['id']}.html"), "w", encoding="utf-8") as f:
-            f.write(build_detail(d, pmap, imap, mmap, ext_schemas))
-    disease_dir = os.path.join(DETAIL_DIR, "disease")
-    os.makedirs(disease_dir, exist_ok=True)
-    diseases = cohorts_by_pathogen(cohorts)
-    for pid, ds in diseases:
-        with open(os.path.join(disease_dir, f"{pid}.html"), "w", encoding="utf-8") as f:
-            f.write(build_disease_page(pid, ds, pmap, mmap, fmap))
+    os.makedirs(os.path.join(DETAIL_DIR, "disease"), exist_ok=True)
+    for rel, doc in pages.items():
+        with open(os.path.join(ROOT, *rel.split("/")), "w", encoding="utf-8") as f:
+            f.write(doc)
+    n_disease = sum(1 for rel in pages if rel.startswith("pais-cohorts/disease/"))
     print(f"Built: index, cohorts.csv, observations.csv, predictors.csv, pais-cohorts.html, "
-          f"{len(cohorts)} detail pages, {len(diseases)} disease pages.")
+          f"{len(cohorts)} detail pages, {n_disease} disease pages.")
     # The renderer writes complete HTML documents, so refresh the shared metadata
     # and sitemap only after every PAIS page has been emitted.
     seo = os.path.join(ROOT, "scripts", "build_site_seo.py")
