@@ -33,7 +33,7 @@
       '.legend i{width:12px;height:12px;float:left;margin-right:4px;border-radius:2px;opacity:.85}' +
     '</style>' +
     '<div class="mw">' +
-      '<div class="mh"><h4>Medical Freedom Maps</h4><a href="https://opensourcemed.info/maps/" target="_blank" rel="noopener">View Full Map</a></div>' +
+      '<div class="mh"><h4>Medical Freedom Maps</h4><a href="https://research.opensourcemed.info/maps/" target="_blank" rel="noopener">View Full Map</a></div>' +
       '<div class="mm" id="emap-' + (dimension||layer) + '"></div>' +
       '<div class="ml">Data: <a href="https://opensourcemed.info/" target="_blank" rel="noopener">OpenSourceMed.info</a> | CC BY 4.0 | Not legal advice</div>' +
     '</div>';
@@ -56,7 +56,7 @@
       if (!mapEl) return;
       var map = L.map(mapEl, {scrollWheelZoom: false, zoomControl: true}).setView([39.8, -98.5], 4);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap | <a href="https://opensourcemed.info/maps/">OpenSourceMed Medical Freedom Maps</a>',
+        attribution: '&copy; OpenStreetMap | <a href="https://research.opensourcemed.info/maps/">OpenSourceMed Medical Freedom Maps</a>',
         maxZoom: 18
       }).addTo(map);
       // Data is injected at build time below
