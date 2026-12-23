@@ -396,6 +396,53 @@ def sitemap_loc(page: Path, markup: str) -> str | None:
     return href if href in same_page else None
 
 
+# Published pages kept out of search: see config/noindex-prefixes.txt.
+NOINDEX_FILE = ROOT / "config" / "noindex-prefixes.txt"
+NOINDEX_TAG = '<meta name="robots" content="noindex, follow">'
+_ROBOTS_TAG = re.compile(r"<meta\b(?=[^>]*\bname\s*=\s*['\"]?robots\b)[^>]*>", re.I)
+_HEAD_OPEN = re.compile(r"<head\b[^>]*>", re.I)
+
+
+def noindex_rules() -> tuple[tuple[str, ...], frozenset[str]]:
+    """(prefixes, exact paths exempt from them) from config/noindex-prefixes.txt."""
+    if not NOINDEX_FILE.exists():
+        return (), frozenset()
+    lines = [l.strip() for l in NOINDEX_FILE.read_text(encoding="utf-8").splitlines()]
+    lines = [l for l in lines if l and not l.startswith("#")]
+    return (tuple(l for l in lines if not l.startswith("!")),
+            frozenset(l[1:].strip() for l in lines if l.startswith("!")))
+
+
+def enforce_noindex(pages: list[Path], check: bool) -> list[str]:
+    """Set the robots tag to noindex, follow on every page under a configured prefix.
+    Returns the pages that needed the change (written unless check)."""
+    prefixes, exempt = noindex_rules()
+    changed = []
+    if not prefixes:
+        return changed
+    for page in pages:
+        rel = page.relative_to(ROOT).as_posix()
+        if rel in exempt or not rel.startswith(prefixes):
+            continue
+        try:
+            markup = page.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        if is_redirect(markup) or is_noindex(markup):
+            continue
+        if _ROBOTS_TAG.search(markup):
+            updated = _ROBOTS_TAG.sub(lambda _m: NOINDEX_TAG, markup, count=1)
+        elif _HEAD_OPEN.search(markup):
+            updated = _HEAD_OPEN.sub(lambda m: m.group(0) + "\n  " + NOINDEX_TAG, markup, count=1)
+        else:
+            print(f"  noindex: no <head> in {rel}; left as it is")
+            continue
+        changed.append(rel)
+        if not check:
+            page.write_text(updated, encoding="utf-8")
+    return changed
+
+
 def build_sitemap(pages: list[Path], redirects: set[Path], check: bool) -> bool:
     today = datetime.now(timezone.utc).date().isoformat()
     ledger = load_lastmod_ledger()
@@ -524,11 +571,18 @@ def main() -> int:
             redirects.add(page)
         if needs_update:
             changed.append(page.relative_to(ROOT).as_posix())
-    sitemap_changed = build_sitemap(all_site_pages(), redirects, args.check)
+    site_pages = all_site_pages()
+    # Before the sitemap is built, so a newly noindexed page drops out of it in the same run.
+    noindexed = enforce_noindex(site_pages, args.check)
+    if noindexed:
+        print(f"  noindex: {len(noindexed)} page(s) under config/noindex-prefixes.txt {'need' if args.check else 'given'} the tag")
+    sitemap_changed = build_sitemap(site_pages, redirects, args.check)
     print(f"SEO checked: {len(pages)} public pages; {len(changed)} metadata updates; sitemap {'updated' if sitemap_changed else 'current'}.")
-    if args.check and (changed or sitemap_changed):
+    if args.check and (changed or noindexed or sitemap_changed):
         for item in changed:
             print(f"  stale metadata: {item}")
+        for item in noindexed[:50]:
+            print(f"  missing noindex: {item}")
         return 1
     return 0
 
