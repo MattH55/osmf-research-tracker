@@ -43,7 +43,7 @@ GA = "G-202S9N21TE"
 # does not load or holds nothing for the compound, the box stays hidden. It sits outside the regulatory
 # status section, and nothing in that section reads from it.
 POLICY_WATCH_JS = "https://opensourcemed.info/regulatory/panels/panel.js"
-POLICY_WATCH_PILOT = frozenset({"aod-9604", "bpc-157", "cjc-1295", "epitalon", "ipamorelin", "kisspeptin-10", "kpv",
+POLICY_WATCH_PILOT = frozenset({"aod-9604", "bpc-157", "cjc-1295", "epitalon", "ghk-cu", "ipamorelin", "kisspeptin-10", "kpv",
                                 "mots-c", "semax", "tb-500", "thymosin-alpha-1"})
 
 
