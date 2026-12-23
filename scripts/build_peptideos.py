@@ -38,6 +38,22 @@ TODAY = date.today().isoformat()
 CHECK = PEP / "data" / "source-check.json"
 GA = "G-202S9N21TE"
 
+# Law and Policy Watch (opensourcemed.info/regulatory/). Pilot pages carry one empty, hidden box and the
+# shared script. The script fills the box when a published record names the compound; if the shared data
+# does not load or holds nothing for the compound, the box stays hidden. It sits outside the regulatory
+# status section, and nothing in that section reads from it.
+POLICY_WATCH_JS = "https://opensourcemed.info/regulatory/panels/panel.js"
+POLICY_WATCH_PILOT = frozenset({"aod-9604", "bpc-157", "cjc-1295", "epitalon", "ipamorelin", "kisspeptin-10", "kpv",
+                                "mots-c", "semax", "tb-500", "thymosin-alpha-1"})
+
+
+def policy_watch(slug: str) -> str:
+    if slug not in POLICY_WATCH_PILOT:
+        return ""
+    return ('<!-- policy-watch:start --><div data-osmf-policy-watch hidden></div>'
+            f'<script src="{POLICY_WATCH_JS}" data-site="peptideos" data-entity="{slug}" defer></script>'
+            '<!-- policy-watch:end -->')
+
 STANDING = {
     "B": ("This compound is an investigational drug. It is not approved in any jurisdiction. There is no lawful "
           "supply. Any material sold under this name is of unverified origin, and is neither manufactured nor "
@@ -600,7 +616,7 @@ def compound_page(rec: dict, counts: dict, n_recs: int = 0, slugs: frozenset = f
     first = ('<p class="kicker"><a href="../index.html">&larr; All compounds</a> &middot; evidence tier first, by design</p>'
              f'<section aria-label="Evidence tier by indication">{top}</section>')
     return page(title=fit_title(TITLE_STEM.get(rec["slug"]) or TITLE_DEFAULT.format(name=sname)), desc=desc,
-                path=f"compounds/{rec['slug']}.html", body=first + hero + body_secs + rv, active="idx",
+                path=f"compounds/{rec['slug']}.html", body=first + hero + policy_watch(rec["slug"]) + body_secs + rv, active="idx",
                 reviewed=rec["last_reviewed"], source=SRC + f"data/compounds/{rec['slug']}.yaml", jsonld=ld)
 
 
