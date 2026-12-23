@@ -157,6 +157,9 @@ CONDITION_KEYWORDS = {
 NON_THERAPEUTIC = {"active control", "usual care", "placebo", "wait-list", "blood sample", "patient questionnaires", "education and strategies intervention", "mindfulness skills intervention", "structured pacing", "multimodal intervention", "mind body intervention", "classical treatment", "control group", "atmospheric air", "education and strategies", "get started", "one step at a time", "sodium chloride", "11c-ps13", "radio", "0.9%"}
 
 # Strong normalization map for known relevant agents in these diseases
+# Trial intervention names never counted as agents (also read by scripts/build_agent_pages.py).
+TRIAL_SKIP_AGENTS = set(NON_THERAPEUTIC) | {"wait-list", "blood sample", "patient questionnaires", "control group", "classical treatment", "atmospheric air", "education and strategies intervention", "mindfulness skills intervention", "structured pacing", "multimodal intervention", "mind body intervention", "active control", "usual care", "exercise", "acupuncture", "beet", "nitrate", "pet/ct", "ml per", "course", "intention", "protocol"}
+
 AGENT_ALIASES = {
     "sirolimus": "Sirolimus (low-dose Rapamycin)",
     "rapamycin": "Sirolimus (low-dose Rapamycin)",
@@ -534,7 +537,7 @@ def aggregate(llm_prepare: bool = False, llm_results_file: str = None):
             print(f"   Failed to ingest LLM results: {e}")
 
     # Process trials (these have pre-extracted agents)
-    skip_agents = set(NON_THERAPEUTIC) | {"wait-list", "blood sample", "patient questionnaires", "control group", "classical treatment", "atmospheric air", "education and strategies intervention", "mindfulness skills intervention", "structured pacing", "multimodal intervention", "mind body intervention", "active control", "usual care", "exercise", "acupuncture", "beet", "nitrate", "pet/ct", "ml per", "course", "intention", "protocol"}
+    skip_agents = TRIAL_SKIP_AGENTS
     for t in trials:
         for raw_agent in t.get("agents", []):
             if raw_agent.lower().strip() in skip_agents:
