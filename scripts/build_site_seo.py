@@ -144,35 +144,58 @@ def breadcrumb_items(page: Path) -> list[dict]:
     return items
 
 
-def detect_medical_conditions(markup: str) -> list[dict]:
-    """Detect medical conditions mentioned in the page for richer schema."""
-    conditions = []
-    patterns = {
-        "Long COVID": ["long.covid", "PASC", "post-acute sequelae of COVID"],
-        "ME/CFS": ["me.cfs", "myalgic encephalomyelitis", "chronic fatigue syndrome", "ME/CFS", "CFS"],
-        "PACVS": ["PACVS", "post-acute COVID-19 vaccination syndrome", "post-vaccination syndrome"],
-        "POTS": ["POTS", "postural orthostatic tachycardia", "dysautonomia"],
-        "MCAS": ["MCAS", "mast cell activation syndrome"],
-        "Gulf War Illness": ["gulf.war.illness", "GWI", "gulf war syndrome"],
-        "Lyme Disease": ["lyme", "PTLDS", "post-treatment lyme", "borreliosis"],
-        "Post-Polio Syndrome": ["post.polio", "polio"],
-        "Fibromyalgia": ["fibromyalgia", "chronic widespread pain"],
-        "Post-Sepsis Syndrome": ["post.sepsis", "PICS", "post-intensive care"],
-        "Type 2 Diabetes": ["type.2.diabetes"],
-        "Rheumatoid Arthritis": ["rheumatoid arthritis"],
-        "Major Depressive Disorder": ["major depressive disorder"],
-        "Alzheimer": ["alzheimer", "dementia"],
-        "Multiple Sclerosis": ["multiple sclerosis"],
-        "Asthma": ["asthma"],
-        "COPD": ["copd", "chronic obstructive pulmonary"],
-        "Chronic Kidney Disease": ["chronic kidney disease", "CKD"],
-        "Epilepsy": ["epilepsy"],
-    }
-    for condition, terms in patterns.items():
-        for term in terms:
-            if has(markup, term):
-                conditions.append({"@type": "MedicalCondition", "name": condition})
-                break
+# Conditions a page's JSON-LD can name in `about`, in this order (at most 5 are kept). Names match
+# in any case; acronyms only in capitals, so "topics" or "Pascal" can't match one. Every term
+# matches whole words only: "hotspots" is not POTS and "lymecycline" is not Lyme. A synonym is
+# listed only if it names the same condition, not a broader or a different one (so not
+# dysautonomia for POTS, polio for post-polio syndrome or dementia for Alzheimer's).
+CONDITION_TERMS = (
+    # (name written into `about`, names matched in any case, acronyms matched in capitals)
+    ("Long COVID", (r"long[\s-]+covid", r"post[\s-]+acute sequelae of (?:covid|sars-cov-2)"), ("PASC",)),
+    ("ME/CFS", (r"me[/\s-]+cfs", r"myalgic encephalomyelitis", r"chronic fatigue syndrome"), ("CFS",)),
+    ("PACVS", (r"post[\s-]+acute covid(?:-19)?[\s/-]+vaccination syndrome", r"post[\s-]+vaccination syndrome"),
+     ("PACVS",)),
+    ("POTS", (r"postural orthostatic tachycardia",), ("POTS",)),
+    ("MCAS", (r"mast cell activation syndrome",), ("MCAS",)),
+    ("Gulf War Illness", (r"gulf[\s-]+war[\s-]+(?:illness|syndrome)",), ("GWI",)),
+    ("Lyme Disease", (r"lyme",), ("PTLDS",)),
+    ("Post-Polio Syndrome", (r"post[\s-]*polio",), ()),
+    ("Fibromyalgia", (r"fibromyalgia",), ()),
+    ("Post-Sepsis Syndrome", (r"post[\s-]*sepsis",), ()),
+    ("Type 2 Diabetes", (r"type[\s-]*2[\s-]+diabetes",), ()),
+    ("Rheumatoid Arthritis", (r"rheumatoid arthritis",), ()),
+    ("Major Depressive Disorder", (r"major depressive disorder",), ()),
+    ("Alzheimer", (r"alzheimer(?:['’]?s)?",), ()),
+    ("Multiple Sclerosis", (r"multiple sclerosis",), ()),
+    ("Asthma", (r"asthma",), ()),
+    ("COPD", (r"chronic obstructive pulmonary",), ("COPD",)),
+    ("Chronic Kidney Disease", (r"chronic kidney disease",), ("CKD",)),
+    ("Epilepsy", (r"epilepsy",), ()),
+)
+CONDITION_PATTERNS = tuple(
+    (name, re.compile(r"(?<!\w)(?:" + "|".join([f"(?i:{term})" for term in names] + list(acronyms)) + r")(?!\w)"))
+    for name, names, acronyms in CONDITION_TERMS
+)
+
+
+def page_heading(markup: str) -> str:
+    """Text of the page's first <h1>, or "" when it has none."""
+    match = re.search(r"<h1\b[^>]*>(.*?)</h1\s*>", markup, re.I | re.S)
+    return text_content(match.group(1)) if match else ""
+
+
+def detect_medical_conditions(title: str, heading: str = "") -> list[dict]:
+    """Conditions named in the page's own title or first <h1>, for the WebPage's `about`.
+
+    Never the whole page: the shared menu names Long COVID, ME/CFS, PACVS, POTS, MCAS and Lyme
+    on every page, so reading the markup tagged unrelated pages with all of them. A condition
+    named only in the body text is missed, which is the safer mistake.
+    """
+    conditions = [
+        {"@type": "MedicalCondition", "name": name}
+        for name, pattern in CONDITION_PATTERNS
+        if any(pattern.search(text) for text in (title, heading))
+    ]
     return conditions[:5]  # Google recommends ≤5 about nodes
 
 
@@ -207,7 +230,7 @@ def structured_data(page: Path, markup: str, title: str, description: str) -> st
         ],
     }
     # medical enrichment
-    conditions = detect_medical_conditions(markup)
+    conditions = detect_medical_conditions(title, page_heading(markup))
     if conditions:
         wp = base["@graph"][1]  # WebPage node
         wp["about"] = conditions
@@ -396,6 +419,53 @@ def sitemap_loc(page: Path, markup: str) -> str | None:
     return href if href in same_page else None
 
 
+# Published pages kept out of search: see config/noindex-prefixes.txt.
+NOINDEX_FILE = ROOT / "config" / "noindex-prefixes.txt"
+NOINDEX_TAG = '<meta name="robots" content="noindex, follow">'
+_ROBOTS_TAG = re.compile(r"<meta\b(?=[^>]*\bname\s*=\s*['\"]?robots\b)[^>]*>", re.I)
+_HEAD_OPEN = re.compile(r"<head\b[^>]*>", re.I)
+
+
+def noindex_rules() -> tuple[tuple[str, ...], frozenset[str]]:
+    """(prefixes, exact paths exempt from them) from config/noindex-prefixes.txt."""
+    if not NOINDEX_FILE.exists():
+        return (), frozenset()
+    lines = [l.strip() for l in NOINDEX_FILE.read_text(encoding="utf-8").splitlines()]
+    lines = [l for l in lines if l and not l.startswith("#")]
+    return (tuple(l for l in lines if not l.startswith("!")),
+            frozenset(l[1:].strip() for l in lines if l.startswith("!")))
+
+
+def enforce_noindex(pages: list[Path], check: bool) -> list[str]:
+    """Set the robots tag to noindex, follow on every page under a configured prefix.
+    Returns the pages that needed the change (written unless check)."""
+    prefixes, exempt = noindex_rules()
+    changed = []
+    if not prefixes:
+        return changed
+    for page in pages:
+        rel = page.relative_to(ROOT).as_posix()
+        if rel in exempt or not rel.startswith(prefixes):
+            continue
+        try:
+            markup = page.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        if is_redirect(markup) or is_noindex(markup):
+            continue
+        if _ROBOTS_TAG.search(markup):
+            updated = _ROBOTS_TAG.sub(lambda _m: NOINDEX_TAG, markup, count=1)
+        elif _HEAD_OPEN.search(markup):
+            updated = _HEAD_OPEN.sub(lambda m: m.group(0) + "\n  " + NOINDEX_TAG, markup, count=1)
+        else:
+            print(f"  noindex: no <head> in {rel}; left as it is")
+            continue
+        changed.append(rel)
+        if not check:
+            page.write_text(updated, encoding="utf-8")
+    return changed
+
+
 def build_sitemap(pages: list[Path], redirects: set[Path], check: bool) -> bool:
     today = datetime.now(timezone.utc).date().isoformat()
     ledger = load_lastmod_ledger()
@@ -524,11 +594,18 @@ def main() -> int:
             redirects.add(page)
         if needs_update:
             changed.append(page.relative_to(ROOT).as_posix())
-    sitemap_changed = build_sitemap(all_site_pages(), redirects, args.check)
+    site_pages = all_site_pages()
+    # Before the sitemap is built, so a newly noindexed page drops out of it in the same run.
+    noindexed = enforce_noindex(site_pages, args.check)
+    if noindexed:
+        print(f"  noindex: {len(noindexed)} page(s) under config/noindex-prefixes.txt {'need' if args.check else 'given'} the tag")
+    sitemap_changed = build_sitemap(site_pages, redirects, args.check)
     print(f"SEO checked: {len(pages)} public pages; {len(changed)} metadata updates; sitemap {'updated' if sitemap_changed else 'current'}.")
-    if args.check and (changed or sitemap_changed):
+    if args.check and (changed or noindexed or sitemap_changed):
         for item in changed:
             print(f"  stale metadata: {item}")
+        for item in noindexed[:50]:
+            print(f"  missing noindex: {item}")
         return 1
     return 0
 

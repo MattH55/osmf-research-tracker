@@ -1,80 +1,107 @@
 #!/usr/bin/env python3
 """
-Ticket 5 — Build per-agent hub pages (Template C).
+Build the per-agent pages (agents/<slug>/index.html) and the agents/ hub.
+
+Each page opens with an answer, rendered only from data (no free text):
+  summary      conditions studied, trials and studies per condition, highest
+               evidence level, last update
+  studied for  condition -> trials -> studies -> designs recorded -> evidence
+               level -> that condition's treatments-studied page
+  trials       every registered trial linked to the agent
+  studies      PubMed records (title, PMID) and PACVS evidence-map entries
+               (condition, design, source link)
+  related      agents sharing a condition and a mechanism-class tag
+
+Left out on purpose:
+  dosing        never rendered, even where the data has it
+  mechanism     the data has no cited mechanism; "Proposed Mechanism" holds
+                registry tags (enrollment, sponsor type)
+  safety/notes  generic boilerplate, the same on every agent
+  findings      evidence-map findings and therapy names carry doses
+
+Evidence level is the aggregator's data-volume rule
+(aggregate_therapeutic_agents.determine_evidence_level), applied per condition
+to the full trial list. The data file keeps only 5 trials per agent, so its own
+"Evidence Level" can be lower; the page shows the highest per-condition level.
 
 Reads:
-  data/therapeutic_agents.json   — 596 agents with mechanism/safety/trials data
-  data/vocab/agent-slugs.json    — slug map (built by Ticket 0)
-  data/vocab/agent-slugs-flagged.json — dosing artifacts to skip
-  data/vocab/disease-slugs.yaml  — disease slug lookup for internal links
+  data/therapeutic_agents.json            agents, conditions, PubMed studies
+  data/vocab/agent-slugs.json             slug map
+  data/vocab/agent-slugs-flagged.json     dosing artifacts to skip
+  data/vocab/disease-slugs.yaml           disease-intelligence links
+  clinical_trials/data/clinical_trials_current.json  (via load_trials)
+  clinical_trials/PACVS_Evidence_Map.csv  designs and sources
+  data/*.json                             PubMed records, for study conditions
+  data/agent-audit.csv                    keeps flagged pages out of "related"
 
 Writes:
-  agents/<slug>/index.html       — one page per non-flagged agent
-  agents/index.html              — hub listing all agents
+  agents/<slug>/index.html, agents/index.html
 
-Usage: python scripts/build_agent_pages.py [--dry-run]
-Then:  python scripts/apply_osmf_ui.py --only agents/...   (shared header/footer)
+The robots and canonical tags already on a page are kept (decisions applied by
+scripts/audit_agents.py --apply); everything else in <head> is rebuilt.
+
+Usage: python scripts/build_agent_pages.py [--dry-run] [--only SLUG ...]
+Then:  python scripts/apply_osmf_ui.py --only agents/<slug>/index.html ...
+       (the daily workflow runs apply_osmf_ui.py over every page anyway)
 """
-import json, re, sys, os
-from pathlib import Path
+import argparse
+import csv
+import html
+import json
+import re
+import sys
 from collections import defaultdict
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AGENTS_FILE = ROOT / "data" / "therapeutic_agents.json"
 SLUGS_FILE = ROOT / "data" / "vocab" / "agent-slugs.json"
 FLAGGED_FILE = ROOT / "data" / "vocab" / "agent-slugs-flagged.json"
 DISEASE_SLUGS = ROOT / "data" / "vocab" / "disease-slugs.yaml"
+EVIDENCE_MAP = ROOT / "clinical_trials" / "PACVS_Evidence_Map.csv"
+AUDIT_FILE = ROOT / "data" / "agent-audit.csv"
 AGENTS_DIR = ROOT / "agents"
 INDEX_FILE = AGENTS_DIR / "index.html"
+SITE = "https://research.opensourcemed.info"
+ORG_ID = "https://opensourcemed.info/#org"
 
 sys.path.insert(0, str(ROOT))
 import yaml
+import aggregate_therapeutic_agents as ag
 from scripts.lib.thin_content_gate import gate as thin_gate
 
 MIN_WORDS_AGENT = 200
+STATUS_BANNER = "Investigational evidence summary. Not medical advice. Not endorsed by any health authority."
+NON_TREATMENT_ISSUES = {"imaging_tracer", "schedule_or_dose_arm", "fragment", "comparator_arm",
+                        "test_or_measurement", "no_data_record"}
+LEVEL_ORDER = ["Theoretical", "Anecdotal", "Preliminary", "Moderate"]
+NOT_MECHANISM = ("Enrollment", "Sponsor Type", "Unknown / General", "Repurposed Drug")
+DOSE_RX = re.compile(r"\b\d+(\.\d+)?\s?(mg|mcg|µg|g|iu|ml|units?)\b|mg/kg", re.I)
 
-def load_agent_slugs() -> dict:
-    with open(SLUGS_FILE, "r", encoding="utf-8") as f:
-        slugs = json.load(f)
-    return {s["display_name"]: s["slug"] for s in slugs}
-
-
-def load_flagged_names() -> set:
-    if not FLAGGED_FILE.exists():
-        return set()
-    with open(FLAGGED_FILE, "r", encoding="utf-8") as f:
-        return {a["display_name"] for a in json.load(f)}
-
-
-def load_disease_slug_map() -> dict:
-    """Return {disease_name: slug} for Template A pages that exist."""
-    with open(DISEASE_SLUGS, "r", encoding="utf-8") as f:
-        entries = yaml.safe_load(f)
-    # Build two maps: name -> slug (loose match) and slug -> exists
-    name_to_slug = {}
-    for e in entries:
-        if e.get("alias_of"):
-            continue
-        slug = e["slug"]
-        label = e.get("canonical_label", "").lower().strip()
-        name_to_slug[slug.replace("-", " ")] = slug
-        name_to_slug[label] = slug
-        # Also store slug itself
-        name_to_slug[slug] = slug
-    return name_to_slug
-
-
-def resolve_disease_link(condition_name: str, disease_map: dict) -> tuple[str, str]:
-    """Try to resolve a Primary Condition name to a disease-intelligence slug + URL."""
-    key = condition_name.strip().lower()
-    slug = disease_map.get(key)
-    if not slug:
-        # Try hyphenated form
-        slug = disease_map.get(key.replace(" ", "-"))
-    if not slug:
-        return "", ""
-    return slug, f"/disease-intelligence/{slug}.html"
-
+OTHER_PV = next(k for k in ag.CONDITION_NORMALIZE_MAP if k.startswith("Other Post-Viral"))
+CONDITION_LABEL = {OTHER_PV: "Other post-viral illness", "Unspecified / Overlap": "Post-viral, condition not specified"}
+CONDITION_PAGE = {
+    "Long COVID": "/therapeutic-agents-long-covid.html",
+    "ME/CFS": "/therapeutic-agents-me-cfs.html",
+    "MCAS": "/therapeutic-agents-mcas.html",
+    "POTS": "/therapeutic-agents-pots.html",
+    "PACVS": "/therapeutic-agents-pacvs.html",
+}
+PHASE_RANK = {"PHASE4": 6, "PHASE3": 5, "PHASE2": 4, "PHASE1": 3, "EARLY_PHASE1": 2, "NA": 1}
+PHASE_LABEL = {"PHASE4": "Phase 4", "PHASE3": "Phase 3", "PHASE2": "Phase 2", "PHASE1": "Phase 1",
+               "EARLY_PHASE1": "Early phase 1", "NA": "No drug phase"}
+STATUS_LABEL = {
+    "RECRUITING": ("Recruiting", "ok"), "ENROLLING_BY_INVITATION": ("Enrolling by invitation", "ok"),
+    "ACTIVE_NOT_RECRUITING": ("Active, not recruiting", "down"), "NOT_YET_RECRUITING": ("Not yet recruiting", "down"),
+    "COMPLETED": ("Completed", ""), "UNKNOWN": ("Unknown status", "warn"),
+    "TERMINATED": ("Terminated", "up"), "WITHDRAWN": ("Withdrawn", "up"), "SUSPENDED": ("Suspended", "up"),
+}
+STATUS_ORDER = ["RECRUITING", "ENROLLING_BY_INVITATION", "NOT_YET_RECRUITING", "ACTIVE_NOT_RECRUITING",
+                "COMPLETED", "UNKNOWN", "SUSPENDED", "TERMINATED", "WITHDRAWN"]
+SCHEMA_TYPE = {"Drug (Pharmaceutical)": "Drug", "Biologic / Immunotherapy": "Drug",
+               "Supplement / Nutraceutical": "DietarySupplement", "Medical Device": "MedicalDevice",
+               "Behavioral / Protocol / Exercise": "MedicalTherapy"}
+PUBCHEM_TYPES = {"Drug (Pharmaceutical)", "Biologic / Immunotherapy", "Supplement / Nutraceutical"}
 
 CSS = """<style>
 /* Agent hub pages (Template C). Built on css/osmf-ui.css, which every page
@@ -155,239 +182,490 @@ body{margin:0;font:16px/1.6 var(--ui-font,'Inter',-apple-system,BlinkMacSystemFo
 .card .meta{margin:0;font-size:13px;line-height:1.5;color:var(--ui-muted,#6b7194)}
 .card .ag-card-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
 .ag-foot{margin:40px 0 0;padding-top:20px;border-top:1px solid var(--ui-line,#e6e8f2);font-size:13px;color:var(--ui-muted,#6b7194);text-align:center}
+/* status banner, summary and study list (Task 2 template) */
+.ag-status{background:#fff7e6;border-bottom:1px solid #f3d9a4;color:#7a4b00;font-size:14px;font-weight:600;line-height:1.5;padding:10px 0}
+.ag-summary{margin-top:0}
+.ag-summary dd b{font-size:18px;color:var(--ui-ink,#0e1444)}
+.ag-section > p{max-width:70ch;margin:0 0 12px;line-height:1.65}
+.ag-table--plain td:first-child{white-space:normal}
+.ag-refs .ag-ref-title{display:block;margin-bottom:4px}
+.ag-refs .ag-muted a{font-size:13px;overflow-wrap:anywhere;word-break:break-all}
+.ag-aside .osmf-card p.ag-muted{font-size:13px}
 </style>"""
 
-STATUS_LABEL = {
-    "RECRUITING": ("Recruiting", "ok"), "ENROLLING_BY_INVITATION": ("Enrolling by invitation", "ok"),
-    "ACTIVE_NOT_RECRUITING": ("Active, not recruiting", "down"), "NOT_YET_RECRUITING": ("Not yet recruiting", "down"),
-    "COMPLETED": ("Completed", ""), "UNKNOWN": ("Unknown status", "warn"),
-    "TERMINATED": ("Terminated", "up"), "WITHDRAWN": ("Withdrawn", "up"), "SUSPENDED": ("Suspended", "up"),
-}
-PHASE_LABEL = {"PHASE4": "Phase 4", "PHASE3": "Phase 3", "PHASE2": "Phase 2", "PHASE1": "Phase 1",
-               "EARLY_PHASE1": "Early phase 1", "NA": "Not applicable"}
+e = html.escape
 
 
+# --------------------------------------------------------------------------- data
+def load_agent_slugs() -> dict:
+    with open(SLUGS_FILE, "r", encoding="utf-8") as f:
+        return {s["display_name"]: s["slug"] for s in json.load(f)}
+
+
+def load_flagged_names() -> set:
+    if not FLAGGED_FILE.exists():
+        return set()
+    with open(FLAGGED_FILE, "r", encoding="utf-8") as f:
+        return {a["display_name"] for a in json.load(f)}
+
+
+def load_disease_slug_map() -> dict:
+    """{name or slug: slug} for disease-intelligence pages."""
+    with open(DISEASE_SLUGS, "r", encoding="utf-8") as f:
+        entries = yaml.safe_load(f)
+    name_to_slug = {}
+    for en in entries:
+        if en.get("alias_of"):
+            continue
+        slug = en["slug"]
+        name_to_slug[slug.replace("-", " ")] = slug
+        name_to_slug[en.get("canonical_label", "").lower().strip()] = slug
+        name_to_slug[slug] = slug
+    return name_to_slug
+
+
+def load_audit_exclusions() -> set:
+    """Slugs kept out of related-agent lists: non-treatment flags and pages
+    marked to merge into another."""
+    out = set()
+    if AUDIT_FILE.exists():
+        with AUDIT_FILE.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r["issue"] in NON_TREATMENT_ISSUES or r["suggested_action"].startswith("merge into"):
+                    out.add(r["slug"])
+    return out
+
+
+def condition_label(c: str) -> str:
+    return CONDITION_LABEL.get(c, c)
+
+
+def condition_url(c: str, disease_map: dict) -> str:
+    if c in CONDITION_PAGE:
+        return CONDITION_PAGE[c]
+    key = c.strip().lower()
+    slug = disease_map.get(key) or disease_map.get(key.replace(" ", "-"))
+    return f"/disease-intelligence/{slug}.html" if slug else ""
+
+
+class Evidence:
+    """Full trial and study lists per agent, rebuilt with the aggregator's own
+    functions so the counts match how the agent list was made."""
+
+    def __init__(self):
+        self.trials = defaultdict(dict)          # agent -> {nct: trial}
+        for t in ag.load_trials():
+            for raw in t.get("agents", []):
+                if raw.lower().strip() in ag.TRIAL_SKIP_AGENTS:
+                    continue
+                self.trials[ag.normalize_agent(raw)][t["nct_id"]] = t
+        self.lit = {}                            # pmid -> [conditions]
+        for s in ag.load_literature():
+            if s.get("pmid"):
+                self.lit.setdefault(s["pmid"], set()).update(ag.normalize_condition(c) for c in s["conditions"])
+        self.map_rows = defaultdict(list)        # agent -> evidence-map rows
+        if EVIDENCE_MAP.exists():
+            with EVIDENCE_MAP.open(encoding="utf-8-sig", newline="") as f:
+                for row in csv.DictReader(f):
+                    raw = (row.get("Therapy") or "").strip()
+                    if raw and raw.lower() not in ag.NON_THERAPEUTIC:
+                        self.map_rows[ag.normalize_agent(raw)].append(row)
+
+    def for_agent(self, agent: dict) -> dict:
+        name = agent["Therapeutic Agent"]
+        trials = dict(self.trials.get(name, {}))
+        for t in agent.get("trials", []):       # anything the aggregator kept that we missed
+            trials.setdefault(t["nct_id"], t)
+        trials = sorted(trials.values(), key=lambda t: (
+            STATUS_ORDER.index(t.get("status")) if t.get("status") in STATUS_ORDER else 99,
+            -int((t.get("start_date") or "0000")[:4] or 0), t["nct_id"]))
+        studies, seen = [], set()
+        for s in agent.get("studies", []):
+            if s.get("pmid") and s["pmid"] not in seen:   # the data repeats some records
+                seen.add(s["pmid"])
+                conds = sorted(self.lit.get(s["pmid"], set()))
+                studies.append({"kind": "pubmed", "pmid": s["pmid"], "title": s.get("title", ""),
+                                "year": (s.get("pub_date") or "")[:4], "conditions": conds})
+        for row in self.map_rows.get(name, []):
+            src = (row.get("DOI / Source") or "").strip()
+            if src and src in seen:
+                continue
+            seen.add(src)
+            studies.append({"kind": "map", "source": src,
+                            "design": (row.get("Evidence Type") or "").strip(),
+                            "conditions": [ag.normalize_condition(row.get("Primary Condition", ""))]})
+        return {"trials": trials, "studies": studies}
+
+
+def trial_conditions(t: dict) -> list:
+    return sorted({ag.normalize_condition(c) for c in t.get("mapped_conditions", [])}) or ["Unspecified / Overlap"]
+
+
+def condition_rows(agent: dict, ev: dict) -> list:
+    conds = list(dict.fromkeys(agent.get("Primary Conditions", [])))
+    for t in ev["trials"]:
+        for c in trial_conditions(t):
+            if c not in conds:
+                conds.append(c)
+    for s in ev["studies"]:
+        for c in s["conditions"]:
+            if c not in conds:
+                conds.append(c)
+    rows = []
+    for c in conds:
+        trials = [t for t in ev["trials"] if c in trial_conditions(t)]
+        studies = [s for s in ev["studies"] if c in s["conditions"]]
+        high = any("3" in (t.get("phase") or "") or "4" in (t.get("phase") or "") for t in trials)
+        level = ag.determine_evidence_level(len(studies), len(trials), high) if trials or studies else "Not set"
+        designs = []
+        if trials:
+            best = max(trials, key=lambda t: PHASE_RANK.get(t.get("phase", ""), 0))
+            ph = best.get("phase", "")
+            designs.append(f"{PHASE_LABEL[ph]} trial" if ph in PHASE_LABEL and ph != "NA" else "Registered trial, no drug phase")
+        for s in studies:
+            if s["kind"] == "map" and s["design"] and not DOSE_RX.search(s["design"]) and s["design"] not in designs:
+                designs.append(s["design"])
+        if not trials and not studies:
+            designs.append("No linked trial or study names this condition")
+        elif not designs:
+            designs.append("Published article, design not recorded")
+        rows.append({"condition": c, "trials": len(trials), "studies": len(studies), "level": level,
+                     "designs": designs[:3]})
+    order = {c: i for i, c in enumerate(conds)}
+    rows.sort(key=lambda r: (-(r["trials"] + r["studies"]), order[r["condition"]]))
+    return rows
+
+
+def highest_level(rows: list, ev: dict) -> str:
+    """The rule applied to all of the agent's records, or the best
+    per-condition level if that is higher (it never is, but stay safe)."""
+    trials, studies = ev["trials"], ev["studies"]
+    high = any("3" in (t.get("phase") or "") or "4" in (t.get("phase") or "") for t in trials)
+    levels = [ag.determine_evidence_level(len(studies), len(trials), high)]
+    levels += [r["level"] for r in rows if r["level"] in LEVEL_ORDER]
+    return max(levels, key=LEVEL_ORDER.index)
+
+
+def last_update(ev: dict) -> str:
+    dates = [t.get("last_updated") or "" for t in ev["trials"]]
+    dates = [d for d in dates if re.match(r"\d{4}-\d{2}-\d{2}$", d)]
+    return max(dates) if dates else ""
+
+
+def mechanism_tags(agent: dict) -> set:
+    return {m for m in agent.get("mechanisms", []) if not m.startswith(NOT_MECHANISM)}
+
+
+def agent_types(agent: dict) -> set:
+    return {t for t in agent.get("types", []) if t != "Other / Unclassified"}
+
+
+# --------------------------------------------------------------------------- html bits
 def pill(text: str, kind: str = "") -> str:
     mod = f" osmf-pill--{kind}" if kind else ""
-    return f'<span class="osmf-pill{mod}">{text}</span>'
+    return f'<span class="osmf-pill{mod}">{e(text)}</span>'
 
 
 def level_html(level: str) -> str:
-    key = (level or "").strip().lower().split(" ")[0]
-    return f'<span class="ag-level ag-level--{key}">{level}</span>'
+    return f'<span class="ag-level ag-level--{level.lower().split()[0]}">{e(level)}</span>'
 
 
-def ref_html(ref: str) -> str:
-    """Link bare PMID references to PubMed; leave anything else as text."""
-    r = (ref or "").strip()
-    if r.upper().startswith("PMID:") and r[5:].strip().isdigit():
-        return f'<a href="https://pubmed.ncbi.nlm.nih.gov/{r[5:].strip()}/" target="_blank" rel="noopener">{r}</a>'
-    return r
+def plural(n: int, one: str, many: str) -> str:
+    return f"{n} {one if n == 1 else many}"
 
 
-HEAD_DROP = [
-    re.compile(r"<style\b[^>]*>.*?</style>", re.S | re.I),
-    re.compile(r"<!-- OSMF_UI_HEAD_START -->.*?<!-- OSMF_UI_HEAD_END -->", re.S),
-    re.compile(r'<link href="https://fonts\.googleapis\.com/css2\?family=Inter[^"]*" rel="stylesheet">', re.I),
-]
+def per_condition(rows: list, key: str) -> str:
+    parts = [f"{e(condition_label(r['condition']))} {r[key]}" for r in rows if r[key]]
+    return " · ".join(parts)
 
 
-def carried_head(page_path: Path) -> str:
-    """SEO metadata already on the published page (canonical, Open Graph,
-    Twitter, JSON-LD, robots, title, description), written after generation
-    by scripts/fix_site_audit_issues.py. Regenerating must not drop it, so we
-    lift the existing <head> verbatim minus styles and the shared-UI block
-    (apply_osmf_ui.py re-adds that). Returns "" for a page that does not exist."""
+ROBOTS_RX = re.compile(r"<meta\b(?=[^>]*\bname\s*=\s*['\"]?robots\b)[^>]*>", re.I)
+CANON_RX = re.compile(r"<link\b(?=[^>]*\brel\s*=\s*['\"]?canonical\b)[^>]*\bhref\s*=\s*['\"]([^'\"]+)['\"][^>]*>", re.I)
+
+
+def head_decisions(page_path: Path, slug: str) -> tuple:
+    """(robots tag or "", canonical URL, page existed) from the published page.
+    A noindex or a canonical to another page was set on purpose (audit_agents.py
+    --apply, or an earlier build) and is kept."""
+    self_url = f"{SITE}/agents/{slug}/"
     if not page_path.exists():
-        return ""
+        return "", self_url, False
     src = page_path.read_text(encoding="utf-8")
-    m = re.search(r"<head>(.*?)</head>", src, re.S | re.I)
-    if not m:
-        return ""
-    head = m.group(1)
-    for rx in HEAD_DROP:
-        head = rx.sub("", head)
-    # a stray ">" after the robots tag closed <head> early in browsers
-    head = head.replace('max-image-preview:large">>', 'max-image-preview:large">')
-    head = re.sub(r"\n{3,}", "\n\n", head).strip("\n")
-    return head
+    head = src.split("</head>", 1)[0]
+    m = ROBOTS_RX.search(head)
+    robots = m.group(0) if m and "noindex" in m.group(0).lower() else ""
+    c = CANON_RX.search(head)
+    canonical = c.group(1) if c else self_url
+    if canonical.rstrip("/").removesuffix("/index.html").rstrip("/") == self_url.rstrip("/"):
+        canonical = self_url
+    return robots, canonical, True
 
 
-def page_head(fresh_meta: str, carried: str) -> str:
-    meta = carried if carried else fresh_meta
+def json_ld(name: str, slug: str, title: str, desc: str, agent: dict, modified: str) -> str:
+    url = f"{SITE}/agents/{slug}/"
+    about = {"@type": next((SCHEMA_TYPE[t] for t in agent.get("types", []) if t in SCHEMA_TYPE), "MedicalEntity"),
+             "name": name}
+    aliases = [a for a in agent.get("aliases", []) if a and a != name]
+    if aliases:
+        about["alternateName"] = aliases
+    page = {"@type": "MedicalWebPage", "@id": url + "#webpage", "url": url, "name": title,
+            "description": desc, "inLanguage": "en", "isPartOf": {"@id": SITE + "/#website"},
+            "publisher": {"@id": ORG_ID}, "about": about, "breadcrumb": {"@id": url + "#breadcrumb"}}
+    if modified:
+        page["dateModified"] = modified
+    graph = [
+        {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/",
+         "name": "Open Source Medicine — Research Tracker", "publisher": {"@id": ORG_ID}, "inLanguage": "en"},
+        page,
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Research tracker", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Therapeutic agents", "item": SITE + "/agents/"},
+            {"@type": "ListItem", "position": 3, "name": name, "item": url}]},
+    ]
+    body = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+    return '<script type="application/ld+json">\n' + body.replace("</", "<\\/") + "\n</script>"
+
+
+def page_head(title: str, desc: str, canonical: str, robots: str, ld: str) -> str:
+    robots = robots or '<meta name="robots" content="index, follow, max-image-preview:large">'
+    t, d = e(title), e(desc)
     return f"""<head>
-{meta}
+{robots}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>{t}</title>
+<meta name="description" content="{d}">
+<link rel="canonical" href="{e(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Source Medicine — Research Tracker">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:url" content="{e(canonical)}">
+<meta property="og:image" content="https://opensourcemed.info/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{d}">
+<meta name="twitter:image" content="https://opensourcemed.info/favicon.png">
+{ld}
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 {CSS}
 </head>"""
 
 
-def build_agent_page(agent: dict, slug: str, disease_map: dict, carried: str = "") -> str:
-    name = agent.get("Therapeutic Agent", "Unknown Agent")
-    mechanism = agent.get("Proposed Mechanism", "Not available")
-    evidence_level = agent.get("Evidence Level", "Not rated")
-    safety = agent.get("Safety", "Not available")
-    dosing = agent.get("Dosing", "Not available")
-    clinical_notes = agent.get("Clinical Notes", "")
-    studies = agent.get("Key Studies / References", [])
-    trials = agent.get("trials", [])
-    conditions = agent.get("Primary Conditions", [])
-    pubchem = agent.get("PubChem", "")
-    aliases = agent.get("aliases", [])
+# --------------------------------------------------------------------------- page
+def build_agent_page(agent: dict, slug: str, ev: dict, related: list, disease_map: dict,
+                     robots: str, canonical: str) -> str:
+    name = agent.get("Therapeutic Agent", "Unknown agent")
+    rows = condition_rows(agent, ev)
+    trials, studies = ev["trials"], ev["studies"]
+    level = highest_level(rows, ev)
+    updated = last_update(ev)
+    conds = [condition_label(r["condition"]) for r in rows]
+    aliases = [a for a in agent.get("aliases", []) if a and a.lower() != name.lower() and not DOSE_RX.search(a)]
 
-    # --- Internal links to disease pages ---
-    disease_links = []
-    for cond in conditions:
-        ds_slug, url = resolve_disease_link(cond, disease_map)
-        if ds_slug:
-            disease_links.append(f'<a class="osmf-pill" href="{url}">{cond}</a>')
-        else:
-            disease_links.append(f'<span class="osmf-pill">{cond} <span class="ag-muted">(no page yet)</span></span>')
+    title = f"{name}: conditions studied, trials and evidence | OSMF"
+    cond_text = ", ".join(conds[:3]) + (" and others" if len(conds) > 3 else "")
+    desc = (f"{name} in post-viral illness research: {plural(len(trials), 'registered trial', 'registered trials')} "
+            f"and {plural(len(studies), 'published study', 'published studies')} for {cond_text}. "
+            f"Evidence level {level} (OSMF data rule).")
 
-    # --- Trials section ---
+    # summary
+    summary = f"""<dl class="ag-facts ag-summary">
+<div class="ag-fact ag-fact--wide"><dt>Studied for</dt><dd>{e(", ".join(conds)) or "No mapped conditions"}</dd></div>
+<div class="ag-fact"><dt>Registered trials</dt><dd><b>{len(trials)}</b>{(" <span class='ag-muted'>(" + per_condition(rows, "trials") + ")</span>") if trials else ""}</dd></div>
+<div class="ag-fact"><dt>Published studies</dt><dd><b>{len(studies)}</b>{(" <span class='ag-muted'>(" + per_condition(rows, "studies") + ")</span>") if studies else ""}</dd></div>
+<div class="ag-fact"><dt>Evidence level</dt><dd>{level_html(level)} <a class="ag-muted" href="#method">how it is set</a></dd></div>
+<div class="ag-fact"><dt>Last updated</dt><dd>{e(updated) + " <span class='ag-muted'>(newest trial registry update)</span>" if updated else "Not recorded"}</dd></div>
+</dl>"""
+
+    # studied-for table
+    body_rows = []
+    for r in rows:
+        url = condition_url(r["condition"], disease_map)
+        link = f'<a href="{url}">Treatments studied for {e(condition_label(r["condition"]))}</a>' if url else '<span class="ag-muted">No page yet</span>'
+        designs = "<br>".join(e(d) for d in r["designs"]) or '<span class="ag-muted">Not recorded</span>'
+        body_rows.append(f'<tr><td>{e(condition_label(r["condition"]))}</td><td>{r["trials"]}</td><td>{r["studies"]}</td>'
+                         f'<td>{designs}</td><td class="ag-nowrap">{level_html(r["level"])}</td><td>{link}</td></tr>')
+    studied_for = f"""<section class="ag-section" id="studied-for">
+<h2>Studied for</h2>
+<p class="ag-sub">Conditions linked to {e(name)} in the tracker's data, with the trials and studies behind each.</p>
+<div class="ag-table-wrap"><table class="ag-table ag-table--plain">
+<thead><tr><th scope="col">Condition</th><th scope="col">Trials</th><th scope="col">Studies</th><th scope="col">Designs recorded</th><th scope="col">Evidence level</th><th scope="col">Condition page</th></tr></thead>
+<tbody>{''.join(body_rows)}</tbody></table></div>
+</section>"""
+
+    # trials
     trials_html = ""
     if trials:
-        rows = []
-        for t in trials[:10]:
-            nct = t.get("nct_id", "")
-            title = t.get("title", "")
-            status = t.get("status", "")
-            phase = t.get("phase", "")
-            s_label, s_kind = STATUS_LABEL.get(status, (status.replace("_", " ").capitalize(), ""))
-            nct_html = f'<a href="https://clinicaltrials.gov/study/{nct}" target="_blank" rel="noopener">{nct}</a>' if nct.startswith("NCT") else nct
-            rows.append(
-                f'<tr><td>{nct_html}</td><td>{title}</td>'
-                f'<td class="ag-nowrap">{pill(PHASE_LABEL.get(phase, phase)) if phase else ""}</td>'
-                f'<td class="ag-nowrap">{pill(s_label, s_kind) if status else ""}</td></tr>')
-        trials_html = f"""
-<section class="ag-section" id="trials">
-<h2>Clinical Trials</h2>
-<p class="ag-sub">{len(trials)} trial(s) registered</p>
+        trs = []
+        for t in trials:
+            nct, st, ph = t.get("nct_id", ""), t.get("status", ""), t.get("phase", "")
+            s_label, s_kind = STATUS_LABEL.get(st, (st.replace("_", " ").capitalize(), ""))
+            nct_html = f'<a href="https://clinicaltrials.gov/study/{e(nct)}" rel="noopener">{e(nct)}</a>'
+            tconds = ", ".join(condition_label(c) for c in trial_conditions(t))
+            trs.append(f'<tr><td>{nct_html}</td><td>{e(t.get("title", ""))}</td><td>{e(tconds)}</td>'
+                       f'<td class="ag-nowrap">{pill(PHASE_LABEL.get(ph, ph)) if ph else ""}</td>'
+                       f'<td class="ag-nowrap">{pill(s_label, s_kind) if st else ""}</td>'
+                       f'<td class="ag-nowrap">{e((t.get("start_date") or "")[:7])}</td></tr>')
+        trials_html = f"""<section class="ag-section" id="trials">
+<h2>Registered trials</h2>
+<p class="ag-sub">{plural(len(trials), "trial", "trials")} on ClinicalTrials.gov that include {e(name)} as an intervention.</p>
 <div class="ag-table-wrap"><table class="ag-table">
-<thead><tr><th scope="col">NCT ID</th><th scope="col">Title</th><th scope="col">Phase</th><th scope="col">Status</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table></div>
+<thead><tr><th scope="col">NCT ID</th><th scope="col">Title</th><th scope="col">Condition</th><th scope="col">Phase</th><th scope="col">Status</th><th scope="col">Start</th></tr></thead>
+<tbody>{''.join(trs)}</tbody></table></div>
 </section>"""
 
-    # --- Studies section ---
+    # studies
     studies_html = ""
     if studies:
-        study_items = [f'<li>{ref_html(s)}</li>' for s in studies[:15]]
-        studies_html = f"""
-<section class="ag-section" id="references">
-<h2>Key Studies / References</h2>
-<ul class="ag-refs">{''.join(study_items)}</ul>
+        lis = []
+        for s in studies:
+            cl = ", ".join(condition_label(c) for c in s["conditions"])
+            if s["kind"] == "pubmed":
+                title_txt = s["title"] if not DOSE_RX.search(s["title"]) else "Title on PubMed"
+                meta = " · ".join(x for x in (s["year"], cl) if x)
+                lis.append(f'<li><span class="ag-ref-title">{e(title_txt)}</span>'
+                           f'<span class="ag-muted"><a href="https://pubmed.ncbi.nlm.nih.gov/{e(s["pmid"])}/" rel="noopener">PMID {e(s["pmid"])}</a>'
+                           f'{" · " + e(meta) if meta else ""}</span></li>')
+            else:
+                src = s["source"]
+                link = (f'<a href="{e(src)}" rel="noopener">{e(re.sub(r"^https?://(dx\.)?(doi\.org/)?", "", src))}</a>'
+                        if src.startswith("http") else e(src or "Source not recorded"))
+                design = s["design"] if s["design"] and not DOSE_RX.search(s["design"]) else "Design not recorded"
+                lis.append(f'<li><span class="ag-ref-title">{e(design)}</span>'
+                           f'<span class="ag-muted">PACVS evidence map · {e(cl)} · {link}</span></li>')
+        studies_html = f"""<section class="ag-section" id="studies">
+<h2>Published studies</h2>
+<p class="ag-sub">PubMed records and PACVS evidence-map entries linked to {e(name)}. Open each source for its findings.</p>
+<ul class="ag-refs">{''.join(lis)}</ul>
 </section>"""
 
-    # --- Aliases ---
-    aliases_html = ""
-    if aliases:
-        aliases_html = f'<p class="ag-aka">Also known as: {", ".join(aliases)}</p>'
+    # related
+    related_html = ""
+    if related:
+        basis, items = related[0][0], related
+        links = "".join(f'<a class="osmf-pill" href="/agents/{e(s)}/">{e(n)}</a>' for _, s, n in items)
+        related_html = f"""<div class="osmf-card">
+<h2>Related agents</h2>
+<p class="ag-muted">{e(basis)}</p>
+<div class="ag-conds">{links}</div>
+</div>"""
 
-    # --- PubChem link ---
+    pubchem = agent.get("PubChem", "")
     pubchem_html = ""
-    if pubchem and "pubchem" in pubchem.lower():
-        pubchem_html = f'<div class="ag-hero-links"><a class="ag-btn" href="{pubchem}" target="_blank" rel="noopener">PubChem entry ↗</a></div>'
+    if pubchem.startswith("https://pubchem.ncbi.nlm.nih.gov/") and agent_types(agent) & PUBCHEM_TYPES:
+        pubchem_html = f'<div class="ag-hero-links"><a class="ag-btn" href="{e(pubchem)}" rel="noopener">Search PubChem ↗</a></div>'
 
-    n_refs = len([s for s in studies if s and s != "See linked studies"])
+    method = f"""<section class="ag-section" id="method">
+<h2>How this page is made</h2>
+<p>Everything above is rendered from the tracker's data: <a href="/data/therapeutic_agents.json">therapeutic agents</a>, registered trials from ClinicalTrials.gov, PubMed records, and the <a href="/clinical_trials/PACVS_Evidence_Map.csv">PACVS evidence map</a>. Doses are not shown.</p>
+<p>The evidence level counts the records linked to an agent. It does not rate study quality or results. The headline level counts all of the agent's records; the table counts the records for each condition. Moderate: at least one phase 3 or phase 4 trial, or at least 2 trials and 5 studies. Preliminary: at least one trial, or at least 3 studies. Anecdotal: 1 or 2 studies and no trial.</p>
+</section>"""
+
+    hero_aliases = f'<p class="ag-aka">Also known as: {e(", ".join(aliases))}</p>' if aliases else ""
     body = f"""<nav class="osmf-crumbs ag-crumbs" aria-label="Breadcrumb"><div class="ag-wrap">
-<a href="/index.html">Research tracker</a><span aria-hidden="true">›</span><a href="/agents/">All agents</a><span aria-hidden="true">›</span><span aria-current="page">{name}</span>
+<a href="/index.html">Research tracker</a><span aria-hidden="true">›</span><a href="/agents/">All agents</a><span aria-hidden="true">›</span><span aria-current="page">{e(name)}</span>
 </div></nav>
+<div class="ag-status" role="note"><div class="ag-wrap">{STATUS_BANNER}</div></div>
 <header class="hero ag-hero"><div class="ag-wrap">
 <span class="osmf-eyebrow">Therapeutic agent</span>
-<h1>{name}</h1>
-{aliases_html}
+<h1>{e(name)}</h1>
+{hero_aliases}
 <div class="ag-stats">
-<div class="ag-stat"><b>{evidence_level}</b><span>Evidence level</span></div>
+<div class="ag-stat"><b>{e(level)}</b><span>Evidence level</span></div>
 <div class="ag-stat"><b>{len(trials)}</b><span>Registered trials</span></div>
-<div class="ag-stat"><b>{len(conditions)}</b><span>Conditions</span></div>
-<div class="ag-stat"><b>{n_refs}</b><span>Study references</span></div>
+<div class="ag-stat"><b>{len(studies)}</b><span>Published studies</span></div>
+<div class="ag-stat"><b>{len(rows)}</b><span>Conditions</span></div>
 </div>
 {pubchem_html}
 </div></header>
 
 <main class="ag-main"><div class="ag-wrap ag-layout">
 <div class="ag-content">
-<section class="ag-section" id="evidence">
-<h2>Evidence Summary</h2>
-<dl class="ag-facts">
-<div class="ag-fact"><dt>Evidence Level</dt><dd>{level_html(evidence_level)}</dd></div>
-<div class="ag-fact"><dt>Mechanism</dt><dd>{mechanism}</dd></div>
-<div class="ag-fact ag-fact--wide"><dt>Safety</dt><dd>{safety}</dd></div>
-{('<div class="ag-fact ag-fact--wide"><dt>Dosing</dt><dd>' + dosing + '</dd></div>') if dosing else ''}
-</dl>
-{('<div class="osmf-callout ag-note">' + clinical_notes + '</div>') if clinical_notes else ''}
+<section class="ag-section" id="summary">
+<h2>Summary</h2>
+{summary}
 </section>
+{studied_for}
 {trials_html}
 {studies_html}
+{method}
 </div>
 
 <aside class="ag-aside">
-<div class="osmf-card">
-<h2>Related Conditions</h2>
-<div class="ag-conds">{''.join(disease_links) if disease_links else '<span class="ag-muted">No mapped conditions</span>'}</div>
-</div>
+{related_html}
 <div class="osmf-card">
 <h2>About this page</h2>
-<p class="ag-note-foot">This page was generated from structured therapeutic agent data. Not medical advice. Always consult a qualified healthcare provider.</p>
+<p class="ag-note-foot">{STATUS_BANNER}</p>
 <p><a href="/therapeutic-agents.html">Therapeutics Atlas</a> · <a href="/agents/">All agents</a></p>
 </div>
 </aside>
 </div></main>"""
 
-    fresh_meta = f"""<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>{name} — Mechanism, Trials & Evidence | OSMF</title>
-<meta name="description" content="Evidence review for {name}: mechanism, clinical trials and safety evidence from the Open Source Medicine Foundation therapeutic agent database.">
-<link rel="canonical" href="https://research.opensourcemed.info/agents/{slug}/">"""
+    ld = json_ld(name, slug, title, desc, agent, updated)
     return f"""<!DOCTYPE html>
 <html lang="en">
-{page_head(fresh_meta, carried)}
+{page_head(title, desc, canonical, robots, ld)}
 <body>
 {body}
 </body>
 </html>"""
 
 
-def build_index_page(agents: list[dict], slug_map: dict, carried: str = "") -> str:
-    """Build agents/index.html — hub listing all agents."""
-    cards = []
-    for agent in agents:
-        name = agent.get("Therapeutic Agent", "")
-        slug = slug_map.get(name, "")
-        if not slug:
-            continue
-        conditions = ", ".join(agent.get("Primary Conditions", [])[:3]) or "No mapped conditions"
-        evidence = agent.get("Evidence Level", "Not rated")
-        trials_count = len(agent.get("trials", []))
-        kind = {"moderate": "ok", "preliminary": "warn", "anecdotal": "up"}.get(evidence.lower(), "")
-        cards.append(f"""<a class="card" href="/agents/{slug}/">
-<h3>{name}</h3>
-<p class="meta">Conditions: {conditions}</p>
-<div class="ag-card-pills">{pill("Evidence: " + evidence, kind)}{pill("Trials: " + str(trials_count))}</div>
-</a>""")
+def related_agents(agent: dict, pool: list, exclude: set, limit: int = 8) -> list:
+    """Agents sharing a condition and a mechanism-class tag; failing that, a
+    condition and an agent type. Pages with studies first."""
+    name = agent["Therapeutic Agent"]
+    conds, mechs, types = set(agent.get("Primary Conditions", [])), mechanism_tags(agent), agent_types(agent)
+    tiers = [("Share a condition and a mechanism class with this agent.", lambda o: mechs & o["mechs"]),
+             ("Share a condition and an agent type with this agent.", lambda o: types & o["types"])]
+    for basis, test in tiers:
+        found = [o for o in pool if o["name"] != name and o["slug"] not in exclude
+                 and conds & o["conds"] and test(o)]
+        if found:
+            found.sort(key=lambda o: (-o["has_studies"], -len(conds & o["conds"]), -o["n_trials"], o["name"]))
+            return [(basis, o["slug"], o["name"]) for o in found[:limit]]
+    return []
 
-    fresh_meta = f"""<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Therapeutic Agents — Evidence Database | OSMF</title>
-<meta name="description" content="Browse {len(cards)} therapeutic agents with mechanism, safety, dosing, and clinical trial evidence. Repurposed drugs, natural products, and investigational agents from the Open Source Medicine Foundation database.">
-<link rel="canonical" href="https://research.opensourcemed.info/agents/">"""
-    n_trials = sum(len(a.get("trials", [])) for a in agents if slug_map.get(a.get("Therapeutic Agent", "")))
-    n_moderate = sum(1 for a in agents if slug_map.get(a.get("Therapeutic Agent", "")) and a.get("Evidence Level") == "Moderate")
+
+# --------------------------------------------------------------------------- index
+def build_index_page(cards_data: list) -> str:
+    cards = []
+    for c in cards_data:
+        conds = ", ".join(c["conds"][:3]) or "No mapped conditions"
+        kind = {"Moderate": "ok", "Preliminary": "warn", "Anecdotal": "up"}.get(c["level"], "")
+        cards.append(f"""<a class="card" href="/agents/{e(c['slug'])}/">
+<h3>{e(c['name'])}</h3>
+<p class="meta">Conditions: {e(conds)}</p>
+<div class="ag-card-pills">{pill("Evidence: " + c['level'], kind)}{pill("Trials: " + str(c['n_trials']))}</div>
+</a>""")
+    n_trials = len({nct for c in cards_data for nct in c["ncts"]})
+    n_moderate = sum(1 for c in cards_data if c["level"] == "Moderate")
+    title = "Therapeutic agents: conditions studied, trials and evidence | OSMF"
+    desc = (f"Browse {len(cards)} agents studied for post-viral illness, with registered trials, published "
+            "studies and an evidence level for each condition. From the Open Source Medicine Foundation research tracker.")
+    robots, canonical, _ = head_decisions(INDEX_FILE, "")
+    canonical = f"{SITE}/agents/"
+    ld = ('<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": canonical + "#webpage", "url": canonical, "name": title,
+         "description": desc, "inLanguage": "en", "isPartOf": {"@id": SITE + "/#website"},
+         "publisher": {"@id": ORG_ID}}]}, ensure_ascii=False, indent=1) + "\n</script>")
     return f"""<!DOCTYPE html>
 <html lang="en">
-{page_head(fresh_meta, carried)}
+{page_head(title, desc, canonical, robots, ld)}
 <body>
 <nav class="osmf-crumbs ag-crumbs" aria-label="Breadcrumb"><div class="ag-wrap">
 <a href="/index.html">Research tracker</a><span aria-hidden="true">›</span><span aria-current="page">Therapeutic agents</span>
 </div></nav>
+<div class="ag-status" role="note"><div class="ag-wrap">{STATUS_BANNER}</div></div>
 <header class="hero ag-hero"><div class="ag-wrap">
 <span class="osmf-eyebrow">Evidence database</span>
 <h1>Therapeutic Agent Database</h1>
-<p class="lede ag-lede">{len(cards)} agents with mechanism, safety, dosing, and clinical trial evidence. Includes repurposed drugs, natural products, and investigational agents from the OSMF database. Not medical advice.</p>
+<p class="lede ag-lede">{len(cards)} agents studied for post-viral illness, each with its registered trials, published studies and conditions. Includes repurposed drugs, supplements, devices and rehabilitation approaches. Not medical advice.</p>
 <div class="ag-stats">
 <div class="ag-stat"><b>{len(cards)}</b><span>Agents</span></div>
 <div class="ag-stat"><b>{n_trials}</b><span>Linked trials</span></div>
-<div class="ag-stat"><b>{n_moderate}</b><span>Moderate evidence</span></div>
+<div class="ag-stat"><b>{n_moderate}</b><span>Moderate evidence level</span></div>
 </div>
 </div></header>
 <div class="ag-tools"><div class="ag-wrap">
@@ -396,7 +674,7 @@ def build_index_page(agents: list[dict], slug_map: dict, carried: str = "") -> s
 </div></div>
 <main class="ag-wrap">
 <div class="grid" id="grid">{''.join(cards)}</div>
-<p class="ag-foot">Generated from structured therapeutic agent data. CC BY 4.0. Not medical advice.</p>
+<p class="ag-foot">Generated from the tracker's structured data. CC BY 4.0. Not medical advice.</p>
 </main>
 <script>
 function filterCards() {{
@@ -415,58 +693,71 @@ function filterCards() {{
 </html>"""
 
 
+# --------------------------------------------------------------------------- main
 def main():
-    dry_run = "--dry-run" in sys.argv or "-n" in sys.argv
+    ap = argparse.ArgumentParser(description="Build the agent pages.")
+    ap.add_argument("--dry-run", "-n", action="store_true")
+    ap.add_argument("--only", nargs="*", help="slugs to write (the index is skipped)")
+    args = ap.parse_args()
 
     slug_map = load_agent_slugs()
     flagged = load_flagged_names()
     disease_map = load_disease_slug_map()
-
-    agents_data = json.loads(AGENTS_FILE.read_text(encoding="utf-8"))
-    all_agents = agents_data.get("agents", [])
-
-    # Filter: skip flagged (dosing artifacts) and agents without slugs
+    exclude = load_audit_exclusions()
+    all_agents = json.loads(AGENTS_FILE.read_text(encoding="utf-8")).get("agents", [])
     valid = [a for a in all_agents if a.get("Therapeutic Agent") not in flagged and a.get("Therapeutic Agent") in slug_map]
-
     print(f"Total agents: {len(all_agents)}, Flagged: {len(flagged)}, Valid: {len(valid)}")
 
+    evidence = Evidence()
+    built = {}
+    for a in valid:
+        ev = evidence.for_agent(a)
+        rows = condition_rows(a, ev)
+        built[a["Therapeutic Agent"]] = (ev, rows)
+    pool = [{"name": a["Therapeutic Agent"], "slug": slug_map[a["Therapeutic Agent"]],
+             "conds": set(a.get("Primary Conditions", [])), "mechs": mechanism_tags(a), "types": agent_types(a),
+             "has_studies": bool(built[a["Therapeutic Agent"]][0]["studies"]),
+             "n_trials": len(built[a["Therapeutic Agent"]][0]["trials"])} for a in valid]
+
     AGENTS_DIR.mkdir(parents=True, exist_ok=True)
-
-    generated = 0
-    noindexed = 0
-    for agent in valid:
-        name = agent.get("Therapeutic Agent", "")
+    only = set(args.only or [])
+    generated = noindexed = 0
+    for a in valid:
+        name = a["Therapeutic Agent"]
         slug = slug_map[name]
-
-        page_dir = AGENTS_DIR / slug
-        carried = carried_head(page_dir / "index.html")
-        page_html = build_agent_page(agent, slug, disease_map, carried)
-
-        # Run thin-content gate (new pages only: a published page keeps the
-        # robots directive already in its carried-over head)
+        if only and slug not in only:
+            continue
+        ev, _ = built[name]
+        page_path = AGENTS_DIR / slug / "index.html"
+        robots, canonical, existed = head_decisions(page_path, slug)
+        page_html = build_agent_page(a, slug, ev, related_agents(a, pool, exclude), disease_map, robots, canonical)
+        # Thin-content gate for new pages only: a published page keeps the
+        # robots decision already on it.
         result = thin_gate(page_html, min_words=MIN_WORDS_AGENT, corpus_dir=None)
-        if not result.indexable and not carried:
-            robots_meta = '<meta name="robots" content="noindex,follow">'
-            page_html = page_html.replace("<head>\n", f"<head>\n  {robots_meta}\n")
+        if not existed and not result.indexable:
+            page_html = page_html.replace("<head>\n", '<head>\n<meta name="robots" content="noindex,follow">\n', 1)
             noindexed += 1
-
-        if dry_run:
+        if args.dry_run:
             print(f"  [dry-run] {slug}: words={result.word_count} indexable={result.indexable}")
         else:
-            page_dir.mkdir(parents=True, exist_ok=True)
-            (page_dir / "index.html").write_text(page_html, encoding="utf-8")
-
+            page_path.parent.mkdir(parents=True, exist_ok=True)
+            page_path.write_text(page_html, encoding="utf-8")
         generated += 1
 
-    # Build index
-    index_html = build_index_page(valid, slug_map, carried_head(INDEX_FILE))
-    if dry_run:
-        print(f"  [dry-run] would write agents/index.html ({len(valid)} agents)")
-    else:
-        INDEX_FILE.write_text(index_html, encoding="utf-8")
+    if not only:
+        cards = []
+        for a in valid:
+            ev, rows = built[a["Therapeutic Agent"]]
+            cards.append({"name": a["Therapeutic Agent"], "slug": slug_map[a["Therapeutic Agent"]],
+                          "conds": [condition_label(r["condition"]) for r in rows], "level": highest_level(rows, ev),
+                          "n_trials": len(ev["trials"]), "ncts": [t["nct_id"] for t in ev["trials"]]})
+        if args.dry_run:
+            print(f"  [dry-run] would write agents/index.html ({len(cards)} agents)")
+        else:
+            INDEX_FILE.write_text(build_index_page(cards), encoding="utf-8")
 
-    print(f"\nGenerated: {generated} agent pages, {noindexed} noindexed, 1 index page")
-    print("Done.")
+    print(f"\nGenerated: {generated} agent pages, {noindexed} new pages noindexed by the thin-content gate"
+          + ("" if only else ", 1 index page"))
 
 
 if __name__ == "__main__":

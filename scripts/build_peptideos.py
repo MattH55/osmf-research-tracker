@@ -38,6 +38,22 @@ TODAY = date.today().isoformat()
 CHECK = PEP / "data" / "source-check.json"
 GA = "G-202S9N21TE"
 
+# Law and Policy Watch (opensourcemed.info/regulatory/). Pilot pages carry one empty, hidden box and the
+# shared script. The script fills the box when a published record names the compound; if the shared data
+# does not load or holds nothing for the compound, the box stays hidden. It sits outside the regulatory
+# status section, and nothing in that section reads from it.
+POLICY_WATCH_JS = "https://opensourcemed.info/regulatory/panels/panel.js"
+POLICY_WATCH_PILOT = frozenset({"aod-9604", "bpc-157", "cjc-1295", "epitalon", "ghk-cu", "ipamorelin", "kisspeptin-10", "kpv",
+                                "mots-c", "semax", "tb-500", "thymosin-alpha-1"})
+
+
+def policy_watch(slug: str) -> str:
+    if slug not in POLICY_WATCH_PILOT:
+        return ""
+    return ('<!-- policy-watch:start --><div data-osmf-policy-watch hidden></div>'
+            f'<script src="{POLICY_WATCH_JS}" data-site="peptideos" data-entity="{slug}" defer></script>'
+            '<!-- policy-watch:end -->')
+
 STANDING = {
     "B": ("This compound is an investigational drug. It is not approved in any jurisdiction. There is no lawful "
           "supply. Any material sold under this name is of unverified origin, and is neither manufactured nor "
@@ -600,7 +616,7 @@ def compound_page(rec: dict, counts: dict, n_recs: int = 0, slugs: frozenset = f
     first = ('<p class="kicker"><a href="../index.html">&larr; All compounds</a> &middot; evidence tier first, by design</p>'
              f'<section aria-label="Evidence tier by indication">{top}</section>')
     return page(title=fit_title(TITLE_STEM.get(rec["slug"]) or TITLE_DEFAULT.format(name=sname)), desc=desc,
-                path=f"compounds/{rec['slug']}.html", body=first + hero + body_secs + rv, active="idx",
+                path=f"compounds/{rec['slug']}.html", body=first + hero + policy_watch(rec["slug"]) + body_secs + rv, active="idx",
                 reviewed=rec["last_reviewed"], source=SRC + f"data/compounds/{rec['slug']}.yaml", jsonld=ld)
 
 
@@ -930,6 +946,13 @@ def coi_page() -> str:
 
 
 CORRECTIONS = [
+    ("2026-12-21", "Contradictory safety statement removed from seven compound pages",
+     "The pages for afamelanotide, bremelanotide, cagrilintide, mazdutide, retatrutide, setmelanotide and survodutide "
+     "said \u201cThere are no adequate human safety data\u201d next to safety grade S2 (substantial controlled-trial safety data). "
+     "Each of these records cites controlled-trial or prescribing-information safety data, so the statement contradicted "
+     "the grade and has been removed. The safety grades, the recorded safety signals and their citations are unchanged. "
+     "The limits of the evidence, such as long-term safety, are still listed under "
+     "\u201cWhat is unknown\u201d on each page. The build now rejects a record graded S1 or S2 that carries this statement."),
     ("2026-10-10", "Previous compound content and funding disclosure withdrawn",
      "An audit found that the first version of PeptideOS cited DOIs and ClinicalTrials.gov numbers that did not correspond to the claimed papers or trials: of 26 DOIs checked, 18 did not resolve and 7 of the 8 that did pointed to unrelated papers; all 5 NCT numbers checked were wrong. The conflict-of-interest page listed grants and amounts that could not be substantiated. All of that content has been withdrawn. Every record now published was rebuilt from scratch under a written protocol and passes automated checks: titles matched against Crossref and ClinicalTrials.gov, and regulatory statuses quoted from primary regulator pages with retrieval dates. Dose amounts, including label doses, are no longer shown anywhere."),
     ("2026-07-13", "Initial launch", "First build of PeptideOS governance pages, schema and lint rules."),

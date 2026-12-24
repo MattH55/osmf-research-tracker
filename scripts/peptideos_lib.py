@@ -191,6 +191,9 @@ def validate(rec: dict, fname: str) -> list[str]:
     sf = rec["safety"]
     if sf.get("grade") not in SAFETY:
         e.append(f"{fname}: safety.grade must be S1–S5")
+    elif sf.get("grade") in ("S1", "S2") and sf.get("no_data_statement"):
+        # the page would print "There are no adequate human safety data" beside a grade that says the opposite
+        e.append(f"{fname}: safety.no_data_statement cannot be true with grade {sf['grade']} ({SAFETY[sf['grade']]})")
     for i, s in enumerate(sf.get("known_signals") or []):
         c = s.get("citation") or {}
         if not s.get("signal") or not (c.get("doi") or c.get("pmid") or c.get("url")) or not c.get("title"):
