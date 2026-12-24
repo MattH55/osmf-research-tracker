@@ -144,35 +144,58 @@ def breadcrumb_items(page: Path) -> list[dict]:
     return items
 
 
-def detect_medical_conditions(markup: str) -> list[dict]:
-    """Detect medical conditions mentioned in the page for richer schema."""
-    conditions = []
-    patterns = {
-        "Long COVID": ["long.covid", "PASC", "post-acute sequelae of COVID"],
-        "ME/CFS": ["me.cfs", "myalgic encephalomyelitis", "chronic fatigue syndrome", "ME/CFS", "CFS"],
-        "PACVS": ["PACVS", "post-acute COVID-19 vaccination syndrome", "post-vaccination syndrome"],
-        "POTS": ["POTS", "postural orthostatic tachycardia", "dysautonomia"],
-        "MCAS": ["MCAS", "mast cell activation syndrome"],
-        "Gulf War Illness": ["gulf.war.illness", "GWI", "gulf war syndrome"],
-        "Lyme Disease": ["lyme", "PTLDS", "post-treatment lyme", "borreliosis"],
-        "Post-Polio Syndrome": ["post.polio", "polio"],
-        "Fibromyalgia": ["fibromyalgia", "chronic widespread pain"],
-        "Post-Sepsis Syndrome": ["post.sepsis", "PICS", "post-intensive care"],
-        "Type 2 Diabetes": ["type.2.diabetes"],
-        "Rheumatoid Arthritis": ["rheumatoid arthritis"],
-        "Major Depressive Disorder": ["major depressive disorder"],
-        "Alzheimer": ["alzheimer", "dementia"],
-        "Multiple Sclerosis": ["multiple sclerosis"],
-        "Asthma": ["asthma"],
-        "COPD": ["copd", "chronic obstructive pulmonary"],
-        "Chronic Kidney Disease": ["chronic kidney disease", "CKD"],
-        "Epilepsy": ["epilepsy"],
-    }
-    for condition, terms in patterns.items():
-        for term in terms:
-            if has(markup, term):
-                conditions.append({"@type": "MedicalCondition", "name": condition})
-                break
+# Conditions a page's JSON-LD can name in `about`, in this order (at most 5 are kept). Names match
+# in any case; acronyms only in capitals, so "topics" or "Pascal" can't match one. Every term
+# matches whole words only: "hotspots" is not POTS and "lymecycline" is not Lyme. A synonym is
+# listed only if it names the same condition, not a broader or a different one (so not
+# dysautonomia for POTS, polio for post-polio syndrome or dementia for Alzheimer's).
+CONDITION_TERMS = (
+    # (name written into `about`, names matched in any case, acronyms matched in capitals)
+    ("Long COVID", (r"long[\s-]+covid", r"post[\s-]+acute sequelae of (?:covid|sars-cov-2)"), ("PASC",)),
+    ("ME/CFS", (r"me[/\s-]+cfs", r"myalgic encephalomyelitis", r"chronic fatigue syndrome"), ("CFS",)),
+    ("PACVS", (r"post[\s-]+acute covid(?:-19)?[\s/-]+vaccination syndrome", r"post[\s-]+vaccination syndrome"),
+     ("PACVS",)),
+    ("POTS", (r"postural orthostatic tachycardia",), ("POTS",)),
+    ("MCAS", (r"mast cell activation syndrome",), ("MCAS",)),
+    ("Gulf War Illness", (r"gulf[\s-]+war[\s-]+(?:illness|syndrome)",), ("GWI",)),
+    ("Lyme Disease", (r"lyme",), ("PTLDS",)),
+    ("Post-Polio Syndrome", (r"post[\s-]*polio",), ()),
+    ("Fibromyalgia", (r"fibromyalgia",), ()),
+    ("Post-Sepsis Syndrome", (r"post[\s-]*sepsis",), ()),
+    ("Type 2 Diabetes", (r"type[\s-]*2[\s-]+diabetes",), ()),
+    ("Rheumatoid Arthritis", (r"rheumatoid arthritis",), ()),
+    ("Major Depressive Disorder", (r"major depressive disorder",), ()),
+    ("Alzheimer", (r"alzheimer(?:['’]?s)?",), ()),
+    ("Multiple Sclerosis", (r"multiple sclerosis",), ()),
+    ("Asthma", (r"asthma",), ()),
+    ("COPD", (r"chronic obstructive pulmonary",), ("COPD",)),
+    ("Chronic Kidney Disease", (r"chronic kidney disease",), ("CKD",)),
+    ("Epilepsy", (r"epilepsy",), ()),
+)
+CONDITION_PATTERNS = tuple(
+    (name, re.compile(r"(?<!\w)(?:" + "|".join([f"(?i:{term})" for term in names] + list(acronyms)) + r")(?!\w)"))
+    for name, names, acronyms in CONDITION_TERMS
+)
+
+
+def page_heading(markup: str) -> str:
+    """Text of the page's first <h1>, or "" when it has none."""
+    match = re.search(r"<h1\b[^>]*>(.*?)</h1\s*>", markup, re.I | re.S)
+    return text_content(match.group(1)) if match else ""
+
+
+def detect_medical_conditions(title: str, heading: str = "") -> list[dict]:
+    """Conditions named in the page's own title or first <h1>, for the WebPage's `about`.
+
+    Never the whole page: the shared menu names Long COVID, ME/CFS, PACVS, POTS, MCAS and Lyme
+    on every page, so reading the markup tagged unrelated pages with all of them. A condition
+    named only in the body text is missed, which is the safer mistake.
+    """
+    conditions = [
+        {"@type": "MedicalCondition", "name": name}
+        for name, pattern in CONDITION_PATTERNS
+        if any(pattern.search(text) for text in (title, heading))
+    ]
     return conditions[:5]  # Google recommends ≤5 about nodes
 
 
@@ -207,7 +230,7 @@ def structured_data(page: Path, markup: str, title: str, description: str) -> st
         ],
     }
     # medical enrichment
-    conditions = detect_medical_conditions(markup)
+    conditions = detect_medical_conditions(title, page_heading(markup))
     if conditions:
         wp = base["@graph"][1]  # WebPage node
         wp["about"] = conditions
