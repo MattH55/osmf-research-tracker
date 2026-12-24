@@ -221,6 +221,59 @@ def _alterations_table(alts: list[dict]) -> str:
     </div>"""
 
 
+# Opens the collapsed Alterations block when the URL hash is #alterations or
+# names an element inside the section (on load and on hashchange), and before
+# printing; the summary reads "Hide ..." while open. It sits inside the section,
+# so a splice of the section (rerender_alterations.py) carries it along.
+_ALTERATIONS_COLLAPSE_SCRIPT = """<script>
+      (function () {
+        var section = document.getElementById('alterations');
+        var box = section && section.querySelector('details');
+        if (!box) return;
+        var summary = box.querySelector('summary');
+        var shutLabel = summary.textContent;
+        var openLabel = summary.getAttribute('data-open-label') || shutLabel;
+        box.addEventListener('toggle', function () {
+          summary.textContent = box.open ? openLabel : shutLabel;
+        });
+        function openForHash(scroll) {
+          var id = location.hash.slice(1);
+          try { id = decodeURIComponent(id); } catch (e) {}
+          var target = id && document.getElementById(id);
+          if (!target || !section.contains(target)) return;
+          box.open = true;
+          if (scroll && target !== section) target.scrollIntoView();
+        }
+        openForHash(false);
+        window.addEventListener('load', function () { openForHash(true); });
+        window.addEventListener('hashchange', function () { openForHash(true); });
+        var reclose = false;
+        window.addEventListener('beforeprint', function () { reclose = !box.open; box.open = true; });
+        window.addEventListener('afterprint', function () { if (reclose) box.open = false; reclose = false; });
+      })();
+      </script>"""
+
+
+def _alterations_collapse_parts(count: int) -> tuple[str, str]:
+    """Markup placed before and after the Alterations section's content."""
+    noun = "alteration" if count == 1 else "alterations"
+    head = (
+        "\n      <details>"
+        f'\n        <summary data-open-label="Hide {count} {noun}">Show {count} {noun}</summary>'
+    )
+    tail = "\n      </details>\n      " + _ALTERATIONS_COLLAPSE_SCRIPT
+    return head, tail
+
+
+def _alterations_collapsed(inner: str, count: int) -> str:
+    """The section's content in a native <details> without the open attribute,
+    so it loads collapsed. The heading stays outside it, the summary gives the
+    number of rows, and the rows stay in the HTML (no loading on open), so
+    search engines and readers without JavaScript still get them."""
+    head, tail = _alterations_collapse_parts(count)
+    return head + inner + tail
+
+
 def _has_direct_clinical_evidence(item: dict) -> bool:
     """True when indexed registry trials or published trial/RCT literature exist."""
     ev = item.get("clinical_evidence")
@@ -590,6 +643,19 @@ def build_html(data: dict) -> str:
     shown_alts = summary.get("displayed_alterations", len(alts))
     total_alts = summary["alteration_count"]
     alt_note = f"Showing {shown_alts} of {total_alts}" if shown_alts < total_alts else f"{total_alts} total"
+    # Everything under the Alterations heading. It loads collapsed (see
+    # _alterations_collapsed); a condition with no alterations keeps its
+    # "No alterations" message and gets no collapsed block.
+    alt_inner = f"""
+      <p class="section-sub">{alt_note} · Types A (molecular) through E (functional). Molecular rows are Open Targets gene–disease associations (evidence column = OT association score), not measured levels; phenotypes are HPO terms annotated directly to this disease (Monarch); type T rows are outcome measures used in completed ClinicalTrials.gov studies, not alterations of the disease.</p>
+      <div class="filter-row" id="type-filters">
+        <button class="filter-chip active" data-filter="all" type="button">All</button>
+        {''.join(type_chips)}
+      </div>
+      {_alterations_value_toggle_html(alts)}
+      {_alterations_table(alts)}
+      <p class="no-data" id="alterations-no-value-msg" hidden>Every alteration recorded for this condition is missing a direction or frequency value.</p>"""
+    alt_body = _alterations_collapsed(alt_inner, shown_alts) if alts else alt_inner
 
     natural = ther.get("natural", [])
     natural_review = data.get("natural_review") or {}
@@ -667,15 +733,7 @@ def build_html(data: dict) -> str:
     <p class="meta-line">Identifiers: {id_rows or '—'}</p>
 
     <section id="alterations">
-      <h2 class="section-title">Alterations</h2>
-      <p class="section-sub">{alt_note} · Types A (molecular) through E (functional). Molecular rows are Open Targets gene–disease associations (evidence column = OT association score), not measured levels; phenotypes are HPO terms annotated directly to this disease (Monarch); type T rows are outcome measures used in completed ClinicalTrials.gov studies, not alterations of the disease.</p>
-      <div class="filter-row" id="type-filters">
-        <button class="filter-chip active" data-filter="all" type="button">All</button>
-        {''.join(type_chips)}
-      </div>
-      {_alterations_value_toggle_html(alts)}
-      {_alterations_table(alts)}
-      <p class="no-data" id="alterations-no-value-msg" hidden>Every alteration recorded for this condition is missing a direction or frequency value.</p>
+      <h2 class="section-title">Alterations</h2>{alt_body}
     </section>
 
     <section id="therapeutics">

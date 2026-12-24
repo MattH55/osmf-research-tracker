@@ -442,6 +442,8 @@ span.therapy-item{display:inline-flex;margin-right:6px;padding:3px 10px;border-r
 
     <section id="alterations">
       <h2 class="section-title">Alterations</h2>
+      <details>
+        <summary data-open-label="Hide 129 alterations">Show 129 alterations</summary>
       <p class="section-sub">129 total · Types A (molecular) through E (functional). Molecular rows are Open Targets gene–disease associations (evidence column = OT association score), not measured levels; phenotypes are HPO terms annotated directly to this disease (Monarch); type T rows are outcome measures used in completed ClinicalTrials.gov studies, not alterations of the disease.</p>
       <div class="filter-row" id="type-filters">
         <button class="filter-chip active" data-filter="all" type="button">All</button>
@@ -1883,6 +1885,34 @@ span.therapy-item{display:inline-flex;margin-right:6px;padding:3px 10px;border-r
       </table>
     </div>
       <p class="no-data" id="alterations-no-value-msg" hidden>Every alteration recorded for this condition is missing a direction or frequency value.</p>
+      </details>
+      <script>
+      (function () {
+        var section = document.getElementById('alterations');
+        var box = section && section.querySelector('details');
+        if (!box) return;
+        var summary = box.querySelector('summary');
+        var shutLabel = summary.textContent;
+        var openLabel = summary.getAttribute('data-open-label') || shutLabel;
+        box.addEventListener('toggle', function () {
+          summary.textContent = box.open ? openLabel : shutLabel;
+        });
+        function openForHash(scroll) {
+          var id = location.hash.slice(1);
+          try { id = decodeURIComponent(id); } catch (e) {}
+          var target = id && document.getElementById(id);
+          if (!target || !section.contains(target)) return;
+          box.open = true;
+          if (scroll && target !== section) target.scrollIntoView();
+        }
+        openForHash(false);
+        window.addEventListener('load', function () { openForHash(true); });
+        window.addEventListener('hashchange', function () { openForHash(true); });
+        var reclose = false;
+        window.addEventListener('beforeprint', function () { reclose = !box.open; box.open = true; });
+        window.addEventListener('afterprint', function () { if (reclose) box.open = false; reclose = false; });
+      })();
+      </script>
     </section>
 
     <section id="therapeutics">
