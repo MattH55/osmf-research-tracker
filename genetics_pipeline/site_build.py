@@ -77,6 +77,33 @@ def _enrich_associations(tables: dict) -> list[dict]:
     return enriched
 
 
+# Search-led page titles for phenotypes people look up as a question ("is POTS hereditary?").
+# The rest of the title comes from the phenotype's own search state, so it never claims more
+# than the page shows. Phenotypes not listed keep "<label> — Genetic Correlates Explorer".
+SEARCH_QUESTIONS = {"pots": ("Is POTS Hereditary?", "POTS")}
+STATE_TITLE = {
+    "searched_underpowered": "{q} Genetic Studies, None Genome-Wide Significant",
+    "searched_none": "{q} No Direct GWAS Evidence for {name} Yet",
+    "has_evidence": "{q} Genetic Associations Found for {name}",
+}
+STATE_DESC = {
+    "searched_underpowered": "Genetic studies of {label} exist but none reach genome-wide significance, as of {date}. Search queries and sources checked are listed.",
+    "searched_none": "No direct GWAS evidence for {label} was found as of {date}. Search queries and sources checked are listed.",
+}
+
+
+def search_title(p) -> tuple:
+    """(full page title or None, description or None) for a phenotype with a search question."""
+    spec = SEARCH_QUESTIONS.get(p.phenotype_id)
+    pattern = STATE_TITLE.get(p.search_state)
+    if not spec or not pattern:
+        return None, None
+    q, name = spec
+    desc = STATE_DESC.get(p.search_state)
+    return (pattern.format(q=q, name=name),
+            desc.format(label=p.label, date=p.last_searched) if desc else None)
+
+
 def build(check: bool = False) -> None:
     tables = load_all()
     grade_all(tables["associations"])
@@ -129,11 +156,13 @@ def build(check: bool = False) -> None:
         is_pacvs = p.phenotype_id == "pacvs"
         evidence_map_json = json.dumps(build_evidence_map(p.phenotype_id, tables)) if is_pacvs else "null"
 
+        full_title, search_desc = search_title(p)
         render(
             "phenotype.html.j2",
             SITE_DIR / "phenotype" / f"{p.phenotype_id}.html",
             title=p.label,
-            description=f"Genetic evidence for {p.label}: tiered associations, studies and search state.",
+            full_title=full_title,
+            description=search_desc or f"Genetic evidence for {p.label}: tiered associations, studies and search state.",
             canonical_url=f"https://research.opensourcemed.info/genetics/phenotype/{p.phenotype_id}.html",
             root_prefix="../../",
             genetics_prefix="../",

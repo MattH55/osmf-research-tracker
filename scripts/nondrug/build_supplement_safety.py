@@ -260,6 +260,53 @@ def reviews_html(sid: str, label: str, include_drafts: bool = False) -> str:
             f"<p class=\"nd-method\">Grades: {esc(key_txt)}.</p>")
 
 
+# Search-led titles: people search "<supplement> side effects". Each page shows reported reactions
+# (FDA CAERS), NIH's interaction text and, where a summary exists, what published studies report on
+# adverse effects, so the title names those sources. A page without a published-studies summary
+# (LIBRARY_KEYS) does not say "studies". Keep titles near 60 characters.
+SEARCH_NAME = {
+    "coq10": "CoQ10", "magnesium": "Magnesium", "vitamin-d": "Vitamin D", "zinc": "Zinc",
+    "turmeric-curcumin": "Turmeric and Curcumin", "omega-3": "Fish Oil (Omega-3)",
+    "nad-precursors": "NMN and NAD+ Precursor", "melatonin": "Melatonin", "creatine": "Creatine",
+    "vitamin-b12": "Vitamin B12",
+}
+
+
+def search_title(sid: str, label: str) -> str:
+    name = SEARCH_NAME.get(sid)
+    if not name:
+        return f"{label}: safety, interactions and trials"[:70]
+    if has_study_summary(sid):
+        full = f"{name} Side Effects: Studies, FDA Reports, Interactions"
+        return full if len(full) <= 62 else f"{name} Side Effects: Studies, FDA Reports"
+    return f"{name} Side Effects: FDA Reports and Interactions"
+
+
+def has_study_summary(sid: str) -> bool:
+    key = LIBRARY_KEYS.get(sid)
+    return bool(key) and (LIBRARY / f"{key}.json").exists()
+
+
+# A question people search about nightly use, answered only by NIH's own sentence on long-term use
+# (quoted verbatim from the cached fact sheet). No sentence about long-term use, no section.
+NIGHTLY_QUESTION = {"melatonin": ("every-night", "Is it bad to take melatonin every night?")}
+
+
+def nightly_html(sid: str, nih: dict, src_name: str, built: str) -> str:
+    spec = NIGHTLY_QUESTION.get(sid)
+    if not spec:
+        return ""
+    anchor, question = spec
+    sentences = [x.strip() for p in nih.get("paragraphs", []) for x in re.split(r"(?<=[.!?])\s+", p)]
+    hits = [x for x in sentences if "long-term" in x.lower()]
+    if not hits:
+        return ""
+    quote = "".join(f"<p>{esc(x)}</p>" for x in hits)
+    return (f'<h2 id="{anchor}">{esc(question)}</h2><p>NIH separates short-term from long-term use:</p>'
+            f"<blockquote class=\"nd-quote\">{quote}"
+            f"<cite>Quoted from <a href=\"{esc(nih['url'])}\">{src_name}</a>, retrieved {esc(nih.get('retrieved') or built)}.</cite></blockquote>")
+
+
 def in_sentence(label: str) -> str:
     """'Vitamin D' -> 'vitamin D'; 'N-acetylcysteine (NAC)' stays as written."""
     return label[:1].lower() + label[1:] if len(label) > 1 and label[1].islower() else label
@@ -299,6 +346,9 @@ def render() -> None:
                      if nih.get("items") and (nih.get("heading") or "").lower().startswith("interactions") else "")
             nih_html = (f"<h2>Interactions and safety, in NIH's words</h2><blockquote class=\"nd-quote\">{paras}{items}"
                         f"<cite>Quoted from the “{esc(nih.get('heading') or '')}” section: <a href=\"{esc(nih['url'])}\">{src_name}</a>, retrieved {esc(nih.get('retrieved') or doc['built'])}. Read the full page for the complete list and references.</cite></blockquote>")
+            nightly = nightly_html(sid, nih, src_name, doc["built"])
+            if nightly:
+                nih_html += "\n" + nightly
         else:
             nih_html = ("<h2>Interactions and safety</h2><p>NIH does not publish a fact sheet for this supplement. "
                         "Ask a pharmacist or clinician to check it against any medicines you take.</p>")
@@ -324,9 +374,15 @@ def render() -> None:
 {trials_html}
 <p class="nd-actions"><a href="/supplement-safety/index.html">All supplement safety pages</a> <a href="/nondrug/index.html">Non-drug evidence map</a></p>"""
         path = f"supplement-safety/{sid}.html"
-        desc = f"{label}: FDA adverse-event reports (reports are not rates), NIH guidance on interactions with medicines, and registered clinical trials. Research information, not medical advice."
-        write(path, shell(path=path, title=f"{label}: safety, interactions and trials"[:70], description=desc,
-                          eyebrow="Supplement safety · public sources", h1=label, h1_span="safety",
+        if sid in SEARCH_NAME:
+            studies = "what published studies report, " if has_study_summary(sid) else ""
+            desc = (f"{label} side effects and safety: {studies}FDA adverse-event reports (reports are not rates), "
+                    f"NIH guidance on interactions with medicines, and registered trials. Research information, not medical advice.")
+        else:
+            desc = f"{label}: FDA adverse-event reports (reports are not rates), NIH guidance on interactions with medicines, and registered clinical trials. Research information, not medical advice."
+        write(path, shell(path=path, title=search_title(sid, label), description=desc,
+                          eyebrow="Supplement safety · public sources", h1=label,
+                          h1_span="side effects and safety" if sid in SEARCH_NAME else "safety",
                           lede="FDA adverse-event reports, NIH guidance on interactions, and registered trials.", body=body,
                           crumbs=[("Supplement safety", f"{SITE}/supplement-safety/index.html"), (label, f"{SITE}/{path}")], modified=doc["built"]))
         n_rep = f"{cz['single']:,} single-ingredient CAERS reports" if cz else "no CAERS count (generic name)"

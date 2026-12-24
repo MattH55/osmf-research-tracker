@@ -664,8 +664,34 @@ def cohort_description(d, pmap):
     ])
 
 
+# Search-led titles for single cohort pages, worded the way people search for
+# the condition the cohort followed. Every listed term must appear literally
+# (case-insensitive) in that cohort's record, otherwise the build stops: the
+# title may only name what the page shows. The H1 stays the cohort's name.
+COHORT_TITLES = {
+    "bergen-giardiasis-2004": ("Post-Infectious IBS After Giardia: Bergen 10-Year Cohort",
+                               ["post-infectious ibs", "giardia", "10 years", "bergen"]),
+    "aucott-slice-ptlds": ("Persistent Symptoms After Lyme Disease: Johns Hopkins SLICE",
+                           ["persistent symptoms", "lyme disease", "johns hopkins", "slice"]),
+    "katz-2009-mononucleosis": ("Chronic Fatigue After Mono: Chicago Adolescent Cohort (Katz)",
+                                ["chronic fatigue", "mononucleosis", "chicago", "adolescent", "katz"]),
+    "white-1998-glandular-fever": ("Fatigue After Glandular Fever (EBV): London Cohort (White)",
+                                   ["fatigue", "glandular fever", "ebv", "london", "white"]),
+}
+COHORT_TITLE_MAX = 60
+
+
 def cohort_title(d, pmap):
     name = d["name"]
+    spec = COHORT_TITLES.get(d["id"])
+    if spec:
+        core, terms = spec
+        text = json.dumps(d, ensure_ascii=False).lower()
+        missing = [t for t in terms if t.lower() not in text]
+        if missing:
+            raise ValueError(f"cohort page title for '{d['id']}' uses {missing}, which the cohort "
+                             f"record does not contain; fix COHORT_TITLES")
+        return fit([f"{core} | PAIS", core], COHORT_TITLE_MAX)
     cls = pmap.get(d["pathogen_id"], {}).get("class")
     label = None if cls in ("unknown", "mixed") else pathogen_short(d["pathogen_id"], pmap)
     core = f"{name}: {label} cohort" if label else name
@@ -1760,6 +1786,9 @@ def pred_csv_rows(cohorts, pmap, fmap, mmap):
 def render_pages(cohorts, pmap, imap, mmap, fmap, ext_schemas, n_obs, warnings):
     """{relative path: html} for the hub, every cohort page and every pathogen page."""
     names = {d["id"]: d["name"] for _, d in cohorts}
+    stale = sorted(set(COHORT_TITLES) - set(names))
+    if stale:
+        raise ValueError(f"COHORT_TITLES names cohorts that no longer exist: {stale}")
     pages = {"pais-cohorts.html": build_main_page(cohorts, pmap, mmap, fmap, n_obs, warnings)}
     for _, d in cohorts:
         pages[f"pais-cohorts/{d['id']}.html"] = build_detail(d, pmap, imap, mmap, ext_schemas, names)
