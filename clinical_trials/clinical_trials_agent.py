@@ -584,6 +584,26 @@ def escape_html(text: str) -> str:
             .replace('"', "&quot;"))
 
 
+# latest.html is the copy of the report that stays indexable. The dated copies
+# (weekly_report_YYYY-MM-DD.html) are noindex: config/noindex-prefixes.txt, applied
+# by scripts/build_site_seo.py in the daily build.
+LATEST_HTML_URL = "https://research.opensourcemed.info/clinical_trials/reports/latest.html"
+
+
+def latest_report_html(html_report: str, trial_count: int) -> str:
+    """The report as written to latest.html: the same page plus a self-referencing
+    canonical and a meta description. The dated copies get neither."""
+    description = (
+        f"Latest Clinical Trials Card Agent report: {trial_count} trials from ClinicalTrials.gov "
+        "on PACVS, Long COVID/PASC and ME/CFS, each with its status, phase, conditions and agents."
+    )
+    tags = (
+        f'<link rel="canonical" href="{LATEST_HTML_URL}">\n'
+        f'<meta name="description" content="{escape_html(description)}">\n'
+    )
+    return html_report.replace("</head>", tags + "</head>", 1)
+
+
 
 def generate_weekly_report(trials: List[Dict[str, Any]], new_ids: Set[str], updated_ids: Set[str]) -> str:
     """Generate the full weekly Markdown report."""
@@ -730,9 +750,9 @@ def run_agent(generate_report: bool = True) -> None:
             f.write(html_report)
         print(f"✅ Weekly HTML report saved to: {html_path}")
 
-        # Also save latest.html
+        # Also save latest.html, with its canonical and description
         with open(REPORTS_DIR / "latest.html", "w", encoding="utf-8") as f:
-            f.write(html_report)
+            f.write(latest_report_html(html_report, len(parsed_trials)))
 
     print("\nDone.")
 
