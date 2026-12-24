@@ -28,7 +28,8 @@ file has an intro, its sourced sentences replace the carried-over description):
                                                   description at the top) and sections drafted
                                                   from cited PubMed abstracts (sentences with
                                                   numbered sources, Evidence Level tables, source
-                                                  list), rendered after the page cards
+                                                  list), rendered after the page cards; a file may
+                                                  hold an intro and no sections (ME/CFS)
 Doses are never shown: titles and sentences that carry a dose are left out.
 
 Trials are matched by the conditions and title the registry lists. The aggregator's
@@ -481,7 +482,9 @@ def source_list(cs: dict) -> str:
         lis.append(f'<li id="src-{s["n"]}">{e(s["authors"])} ({e(s["year"])}). {e(title)} <i>{e(s["journal"])}</i>. '
                    f'{e(s["publication_types"])}. <span class="ag-muted"><a href="https://pubmed.ncbi.nlm.nih.gov/'
                    f'{e(s["pmid"])}/" rel="noopener">PMID {e(s["pmid"])}</a>{doi}</span></li>')
-    return section("primary-sources", "Sources for the sections above",
+    # A file with an intro and no sections (ME/CFS) lists the sources of the description at the top.
+    heading = "Sources for the sections above" if cs["sections"] else "Sources for the description at the top"
+    return section("primary-sources", heading,
                    f"Numbered in the order they are first cited. PubMed records retrieved {e(cs['retrieved'])}.",
                    f'<ol class="cd-sources">{"".join(lis)}</ol>')
 
@@ -730,7 +733,7 @@ def overview_page(cond, studies, trials, n_treat, robots, draft):
                                   "which come from the tracker's data.</p>" if intro else
                                   "<p>The description at the top is carried over from the tracker's "
                                   f'<a href="/{e(cond["old"])}">{e(cond["short"])} research feed</a>.</p>')
-                                 + (sections_method(cs) if cs else "")))
+                                 + (sections_method(cs) if cs and cs["sections"] else "")))
     desc = (f"What is {cond['short']}? {cond['name'][0].upper() + cond['name'][1:]}: research overview with "
             f"{len(studies):,} recent studies, {len(trials):,} clinical trials and treatments studied.")
     return page(cond, "overview", cond["t_overview"], desc, f"What is {cond['short']}?", "Condition research",
