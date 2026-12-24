@@ -204,14 +204,21 @@ def build(check: bool = False) -> None:
 
     # ---- matrix pages + JSON ----
     column_labels = {p.phenotype_id: p.label for p in tables["phenotypes"]}
-    for level, filename in (("locus", "matrix.html"), ("gene", "matrix-gene.html")):
+    # The two pages hold different matrices (loci vs genes), so each names its own level.
+    matrix_pages = (
+        ("locus", "matrix.html", "Locus-Level Cross-Phenotype Matrix",
+         "Locus-level cross-phenotype genetic evidence matrix."),
+        ("gene", "matrix-gene.html", "Gene-Level Cross-Phenotype Matrix",
+         "Gene-level cross-phenotype genetic evidence matrix."),
+    )
+    for level, filename, matrix_title, matrix_description in matrix_pages:
         m = build_matrix(level, tables)
         write_json(m, SITE_DIR / "data" / f"matrix-{level}.json")
         render(
             "matrix.html.j2",
             SITE_DIR / filename,
-            title="Cross-Phenotype Matrix",
-            description="Locus/gene-level cross-phenotype genetic evidence matrix.",
+            title=matrix_title,
+            description=matrix_description,
             canonical_url=f"https://research.opensourcemed.info/genetics/{filename}",
             root_prefix="../",
             genetics_prefix="",

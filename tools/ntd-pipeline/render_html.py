@@ -323,6 +323,38 @@ def disease_page(row):
 </body></html>"""
 
 
+# Each disease page's meta description: its name plus one fact the page shows, the syndrome text
+# of its post-infectious section, under that section's own heading. Where that text names a
+# vaccine, the page's classification badge is used instead, so the search snippet does not repeat
+# vaccine-event wording in OSMF's voice. The longest form that fits 157 characters is used, the
+# length scripts/build_site_seo.py keeps when it copies a description into og/twitter/JSON-LD.
+DESC_MAX = 157
+
+
+def page_description(row) -> str:
+    pa = reg.get_post_acute(row["key"])
+    pr = pers.get(row["key"])
+    syndrome = pr.syndrome if pr else pa.syndrome
+    tail = " Burden and therapeutic agents by stage."
+    if "vaccin" in syndrome.lower():
+        kind_label = KIND_BADGE.get(pa.kind, KIND_BADGE["none"])[0]
+        forms = [f"{row['disease']} — post-infectious classification: {kind_label}.{tail}"]
+    else:
+        heading = "documented post-infectious syndrome" if pr else "post-acute status"
+        forms = [f"{row['disease']} — {heading}: {syndrome}.{tail}",
+                 f"{row['disease']} — {heading}: {syndrome}.",
+                 f"{row['disease']} — post-acute: {syndrome}."]
+    return next((f for f in forms if len(f) <= DESC_MAX), forms[-1])
+
+
+def with_description(page: str, description: str) -> str:
+    """Add the meta description after the viewport tag that head() writes."""
+    marker = '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+    if marker not in page:
+        raise ValueError("head() no longer writes the viewport tag")
+    return page.replace(marker, marker + f'  <meta name="description" content="{esc(description)}">\n', 1)
+
+
 def _index_rows(rows):
     body = []
     for r in rows:
@@ -403,7 +435,7 @@ def main():
         f.write(restyle_html(index_page(rows)))
     for r in rows:
         with open(os.path.join(OUT_DIR, f"{slug(r)}.html"), "w", encoding="utf-8") as f:
-            f.write(restyle_html(disease_page(r)))
+            f.write(restyle_html(with_description(disease_page(r), page_description(r))))
     print(f"Rendered {len(rows) + 1} pages into ./{OUT_DIR}/ (index + {len(rows)} diseases)")
 
 

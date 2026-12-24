@@ -80,6 +80,11 @@ PAGE_SLUG_OVERRIDES = {
     "psoriasis-vulgaris": "psoriasis",
     "psoriasis-plaque": "psoriasis",
     "psoriasis-nail-palmoplantar": "psoriasis",
+    # Legacy cure_vs_chronic_50.csv slugs (the CSV fallback in main()). The first publish wrote
+    # pages under them that duplicate the disease_db_100 pages, which have more inbound links and
+    # are kept; the legacy pages canonicalise to them.
+    "chronic-fatigue-syndrome-me-cfs": "myalgic-encephalomyelitis-chronic-fatigue-syndrome",
+    "peripheral-artery-disease": "peripheral-arterial-disease",
 }
 
 
