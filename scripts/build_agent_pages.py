@@ -87,6 +87,21 @@ CONDITION_PAGE = {
     "POTS": "/therapeutic-agents-pots.html",
     "PACVS": "/therapeutic-agents-pacvs.html",
 }
+# Agent and condition pairs people search for together (DataForSEO, US,
+# Dec 2026), such as "midodrine for pots" and "ldn for long covid". A page's
+# title names the condition only when its own "Studied for" table shows
+# records for that condition; otherwise the standard title stays.
+SEARCHED_CONDITION = {
+    "ivabradine": "POTS",
+    "midodrine": "POTS",
+    "fludrocortisone": "POTS",
+    "pyridostigmine": "POTS",
+    "cromolyn-sodium": "MCAS",
+    "ketotifen": "MCAS",
+    "low-dose-naltrexone-ldn": "Long COVID",
+    "metformin": "Long COVID",
+    "paxlovid-nirmatrelvir-ritonavir": "Long COVID",
+}
 PHASE_RANK = {"PHASE4": 6, "PHASE3": 5, "PHASE2": 4, "PHASE1": 3, "EARLY_PHASE1": 2, "NA": 1}
 PHASE_LABEL = {"PHASE4": "Phase 4", "PHASE3": "Phase 3", "PHASE2": "Phase 2", "PHASE1": "Phase 1",
                "EARLY_PHASE1": "Early phase 1", "NA": "No drug phase"}
@@ -464,6 +479,9 @@ def build_agent_page(agent: dict, slug: str, ev: dict, related: list, disease_ma
     aliases = [a for a in agent.get("aliases", []) if a and a.lower() != name.lower() and not DOSE_RX.search(a)]
 
     title = f"{name}: conditions studied, trials and evidence | OSMF"
+    searched = SEARCHED_CONDITION.get(slug)
+    if searched and any(condition_label(r["condition"]) == searched and (r["trials"] or r["studies"]) for r in rows):
+        title = f"{name} for {searched}: what has been studied | OSMF"
     cond_text = ", ".join(conds[:3]) + (" and others" if len(conds) > 3 else "")
     desc = (f"{name} in post-viral illness research: {plural(len(trials), 'registered trial', 'registered trials')} "
             f"and {plural(len(studies), 'published study', 'published studies')} for {cond_text}. "
