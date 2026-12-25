@@ -95,7 +95,9 @@ jobs:
           # Medical Freedom Map access pages (access/): render from the committed verified export.
           python scripts/build_access_atlas.py || echo "::warning::access pages not rebuilt"
           python scripts/apply_osmf_chrome.py
+          python network/osmf_network.py build
           python scripts/apply_osmf_ui.py
+          python network/osmf_network.py check . || echo "::warning::links to a retired OSMF domain found (see log)"
           python scripts/build_site_seo.py
           # Fails the build if an indexable page is missing from the sitemap or a sitemap URL has no page.
           python scripts/check_sitemap.py
@@ -110,7 +112,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           git add data/*.json data/clinical_trials/ clinical_trials/data/ clinical_trials/reports/
-          git add biomarkers/ compare/ trials/ pairs/ digest/ feeds/ reports/ js/generated/ sitemap.xml 'sitemap-*.xml' index.html *.html disease-intelligence/ chronic-disease-interventions/ ntd/ pais-cohorts/ agents/ tools/ embed/ access/
+          git add biomarkers/ compare/ trials/ pairs/ digest/ feeds/ reports/ js/generated/ sitemap.xml 'sitemap-*.xml' index.html *.html network/cache/ network/dist/ disease-intelligence/ chronic-disease-interventions/ ntd/ pais-cohorts/ agents/ tools/ embed/ access/
 
           # Only commit if something actually changed
           if git diff --cached --quiet; then
