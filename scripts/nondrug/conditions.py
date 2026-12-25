@@ -15,6 +15,11 @@ POST_VIRAL = [
     {"slug": "lyme-ptlds", "name": "Lyme disease and post-treatment Lyme disease syndrome", "query": "Lyme Disease", "page": "/lyme.html"},
 ]
 
+# Post-viral slugs that name the same condition as a RepurpOS slug. The non-drug pages give such a
+# slug no evidence-gap map of its own and link to the RepurpOS slug's map, which is the kept page
+# (evidence-gaps/mcas.html canonicalises to it). The trial data keeps both slugs.
+SAME_AS = {"mcas": "mast-cell-activation-syndrome"}
+
 
 # Combined condition names search badly as one phrase; query each part.
 QUERY_OVERRIDES = {

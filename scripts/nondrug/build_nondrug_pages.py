@@ -22,6 +22,7 @@ sys.path.insert(0, str(HERE))
 from outcomes import DOMAIN_LABEL  # noqa: E402
 from ndsite import filter_box, DISCLAIMER, ROOT, SITE, dataset_ld, esc, load_dataset, shell, trial_li, write, write_csv  # noqa: E402
 from taxonomy import ALL_CLASSES, GROUP_LABEL, GROUPS, is_catchall  # noqa: E402
+from conditions import SAME_AS  # noqa: E402
 
 SHOW_PER_CONDITION = 15
 
@@ -122,7 +123,7 @@ def build() -> None:
             more = (f'<li class="meta">and {len(cts) - SHOW_PER_CONDITION} more in the <a href="/nondrug/data/{cid}.csv">CSV download</a></li>'
                     if len(cts) > SHOW_PER_CONDITION else "")
             name = esc(cm["name"])
-            name_html = f'<a href="/evidence-gaps/{cslug}.html">{name}</a>'
+            name_html = f'<a href="/evidence-gaps/{SAME_AS.get(cslug, cslug)}.html">{name}</a>'
             rows.append(f"""<tr><th scope="row">{name_html}
 <details class="nd-trials"><summary>Show trials</summary><ul class="nd-tlist">{lis}{more}</ul></details></th>
 <td class="n">{len(cn)}</td><td class="n">{sum(trials[n]['g'] == 'completed' for n in cn)}</td>
@@ -186,7 +187,7 @@ def build() -> None:
     for slug, c in sorted(conds.items(), key=lambda kv: kv[1]["name"].lower()):
         kept = sum(1 for t in trials.values() if slug in t["c"])
         capped = (c.get("total") or 0) > (c.get("fetched") or 0)
-        links = [f'<a href="/evidence-gaps/{slug}.html">Evidence-gap map</a>']
+        links = [f'<a href="/evidence-gaps/{SAME_AS.get(slug, slug)}.html">Evidence-gap map</a>']
         if c.get("repurpos"):
             links.append(f'<a href="/briefs/{slug}.html">Evidence brief</a>')
         if c.get("page"):

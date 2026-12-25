@@ -25,6 +25,7 @@ sys.path.insert(0, str(HERE))
 from ndsite import filter_box, DISCLAIMER, ROOT, SITE, dataset_ld, esc, load_dataset, shell, write, write_csv  # noqa: E402
 from gaps import DOMAIN_COLS, compute  # noqa: E402
 from taxonomy import ALL_CLASSES, GROUPS  # noqa: E402
+from conditions import SAME_AS  # noqa: E402
 
 DECENTRIAL = "https://protocol-forge-five.vercel.app/"
 SUPPORT = "https://opensourcemed.info/support.html"
@@ -50,7 +51,9 @@ def build() -> None:
     trials, conds, built = d["trials"], d["conditions"], d["built"]
     agreement = rule_agreement()
     index_rows = []
-    for slug, cm in sorted(conds.items(), key=lambda kv: kv[1]["name"].lower()):
+    # A slug in SAME_AS is the same condition as another slug's map, so it gets no page of its own.
+    maps = {s: c for s, c in conds.items() if s not in SAME_AS}
+    for slug, cm in sorted(maps.items(), key=lambda kv: kv[1]["name"].lower()):
         mine = {n: t for n, t in trials.items() if slug in t["c"]}
         g = compute(mine)
         cell, group_tot, dom_tot, class_tot = g["cell"], g["group_tot"], g["dom_tot"], g["class_tot"]
@@ -150,12 +153,12 @@ def build() -> None:
 {fjs}
 <p class="nd-method">Method: <a href="/nondrug/index.html#method">how trials are selected</a>. A gap means no matching trial was found among those searched, not that an approach would work.</p>
 """
-    desc = f"Evidence-gap maps for non-drug interventions across {len(conds)} conditions: which approaches and outcomes have registered trials, and which do not."
+    desc = f"Evidence-gap maps for non-drug interventions across {len(maps)} conditions: which approaches and outcomes have registered trials, and which do not."
     write("evidence-gaps/index.html", shell(path="evidence-gaps/index.html", title="Evidence-gap maps for non-drug interventions", description=desc,
                                             eyebrow="Research Tracker · evidence-gap maps", h1="Evidence-gap", h1_span="maps",
-                                            lede=f"{len(conds)} conditions, updated {esc(built)}.", body=body,
+                                            lede=f"{len(maps)} conditions, updated {esc(built)}.", body=body,
                                             crumbs=[("Evidence-gap maps", f"{SITE}/evidence-gaps/index.html")], modified=built))
-    print(f"evidence-gaps: {len(conds)} condition maps + index")
+    print(f"evidence-gaps: {len(maps)} condition maps + index")
 
 
 if __name__ == "__main__":
