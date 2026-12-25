@@ -823,6 +823,34 @@ def build_html(data: dict) -> str:
 </html>""")
 
 
+def index_card_html(p: dict) -> str:
+    """One condition's card on the RepurpOS index (also used by
+    disease_pipeline/rerender_index_cards.py)."""
+    slug = p["slug"]
+    short = p["condition"]["shortName"]
+    s = p["summary"]
+    tc = s["therapeutic_counts"]
+    np_n = s.get("natural_product_count", len(p.get("natural_products", [])))
+    nat_n = tc.get("natural", 0)
+    markers = biomarker_count(p)
+    clinical = clinical_biomarker_count(p)
+    marker_bits = [f"{markers} biomarkers"]
+    if clinical:
+        marker_bits.append(f"{clinical} clinical")
+    extra = []
+    if np_n:
+        extra.append(f"{np_n} natural products")
+    if nat_n:
+        extra.append(f"{nat_n} OSMF review agents")
+    extra_txt = f" · {' · '.join(extra)}" if extra else ""
+    return f"""
+        <a class="disease-card" href="{_esc(slug)}.html" data-slug="{_esc(slug)}">
+          <h3>{_esc(short)}</h3>
+          <p class="muted">{' · '.join(marker_bits)} · {tc['merged']} therapeutics{extra_txt}</p>
+          <p class="date">Updated {_esc(p['page']['dateModified'])}</p>
+        </a>"""
+
+
 def build_index_html(pages: list[dict]) -> str:
     rows = []
     published = [p for p in pages if is_publishable(p) and on_db100_index(p)]
@@ -833,29 +861,7 @@ def build_index_html(pages: list[dict]) -> str:
         else f"{len(published)} conditions"
     )
     for p in sorted(published, key=lambda x: x["condition"]["shortName"]):
-        slug = p["slug"]
-        short = p["condition"]["shortName"]
-        s = p["summary"]
-        tc = s["therapeutic_counts"]
-        np_n = s.get("natural_product_count", len(p.get("natural_products", [])))
-        nat_n = tc.get("natural", 0)
-        markers = biomarker_count(p)
-        clinical = clinical_biomarker_count(p)
-        marker_bits = [f"{markers} biomarkers"]
-        if clinical:
-            marker_bits.append(f"{clinical} clinical")
-        extra = []
-        if np_n:
-            extra.append(f"{np_n} natural products")
-        if nat_n:
-            extra.append(f"{nat_n} OSMF review agents")
-        extra_txt = f" · {' · '.join(extra)}" if extra else ""
-        rows.append(f"""
-        <a class="disease-card" href="{_esc(slug)}.html" data-slug="{_esc(slug)}">
-          <h3>{_esc(short)}</h3>
-          <p class="muted">{' · '.join(marker_bits)} · {tc['merged']} therapeutics{extra_txt}</p>
-          <p class="date">Updated {_esc(p['page']['dateModified'])}</p>
-        </a>""")
+        rows.append(index_card_html(p))
     nav = render_nav(
         depth="di",
         active="di",

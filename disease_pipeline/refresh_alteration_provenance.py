@@ -23,6 +23,9 @@ What it does, per published page (data/disease-intelligence/<slug>.json):
    legal-access block that scripts/build_access_atlas.py writes just above the
    alterations section is carried over).
 
+The cards on the RepurpOS index (disease-intelligence/index.html) are not
+touched: after a refresh, run rerender_index_cards.py with the same --slugs.
+
 A run with --slugs merges its pages into the manifest: the top-level date and
 Open Targets release stay those of the full run, each re-run page records its
 own, and the run is listed under "reruns". The ten pages ischemic-stroke to
