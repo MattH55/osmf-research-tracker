@@ -14,12 +14,12 @@ no JSON is written, so with an unchanged generator every page stays
 byte-identical; a change to how the section is rendered reaches the published
 pages without re-running the pipeline.
 
-Known difference (2026-12-24): --check lists ten pages, ischemic-stroke to
-melanoma in alphabetical order, whose committed sub-line predates the
-generator's provenance note ("Molecular rows are Open Targets gene-disease
-associations ..."). Their rows match. A run without --check adds the note to
-those pages; it was left off when the section was made collapsible, because
-that change was limited to structure.
+The section's sub-line carries the provenance note ("Molecular rows are Open
+Targets gene-disease associations ..."), which describes data that went
+through refresh_alteration_provenance.py. Use that script, not this one, for a
+page whose stored data predates it: this one would add the note without
+changing the rows. The ten pages ischemic-stroke to melanoma (alphabetical)
+were such pages until their refresh was re-run on 2026-12-24.
 
 Usage:  python -m disease_pipeline.rerender_alterations [--slugs a,b] [--check]
   --check   list the pages whose section would change and write nothing;

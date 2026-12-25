@@ -19,7 +19,15 @@ What it does, per published page (data/disease-intelligence/<slug>.json):
 4. ClinicalTrials.gov rows: re-typed T "Trial outcome measure".
 5. Writes the JSON back and splices the re-rendered identifiers line, overview
    card and alterations section into the published HTML page (the rest of the
-   page was post-processed by other scripts and is left untouched).
+   page was post-processed by other scripts and is left untouched; the
+   legal-access block that scripts/build_access_atlas.py writes just above the
+   alterations section is carried over).
+
+A run with --slugs merges its pages into the manifest: the top-level date and
+Open Targets release stay those of the full run, each re-run page records its
+own, and the run is listed under "reruns". The ten pages ischemic-stroke to
+melanoma (alphabetical) were re-run on 2026-12-24: their refreshed JSON and
+HTML from 2026-10-15 had never been committed.
 
 A full pipeline re-run (main.py --web --html) gives the same alteration tables
 because the adapters now implement the same rules (clinical.get_hpo_phenotypes,
@@ -175,13 +183,23 @@ SPLICES = [
     ("alterations", r'<p class="meta-line">Identifiers:.*?<section id="alterations">.*?</section>'),
 ]
 
+# scripts/build_access_atlas.py writes a legal-access block just above
+# <section id="alterations">, inside the "alterations" splice. It is carried
+# over, where that script puts it.
+ACCESS_RE = re.compile(r"<!-- OSMF_ACCESS_START -->.*?<!-- OSMF_ACCESS_END -->", re.S)
+
 
 def splice_html(live: str, rendered: str, old_hero: str, new_hero: str) -> tuple[str, list[str]]:
     done = []
     for name, pat in SPLICES:
         a, b = _block(pat, live), _block(pat, rendered)
         if a and b:
-            live = live[: a.start()] + b.group(0) + live[a.end():]
+            new = b.group(0)
+            kept = ACCESS_RE.findall(a.group(0))
+            if kept:
+                i = new.find('<section id="alterations"')
+                new = new[:i] + "".join(block + "\n\n    " for block in kept) + new[i:]
+            live = live[: a.start()] + new + live[a.end():]
             done.append(name)
     if old_hero != new_hero:
         for old, new in ((old_hero, new_hero), (html_lib.escape(old_hero), html_lib.escape(new_hero))):
@@ -338,9 +356,14 @@ async def main_async(slugs: list[str] | None, dry_run: bool) -> int:
                 "ols": "https://www.ebi.ac.uk/ols4/api", "pages": reports}
     if MANIFEST.exists() and slugs:
         # Partial re-run: merge into the existing manifest, keeping the original
-        # "before" state of pages already refreshed.
-        prev = {p["slug"]: p for p in json.loads(MANIFEST.read_text(encoding="utf-8")).get("pages", [])}
+        # "before" state of pages already refreshed. The top-level date and
+        # release stay those of the full run; each re-run page records its own,
+        # and the run is listed under "reruns".
+        old_manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        prev = {p["slug"]: p for p in old_manifest.get("pages", [])}
         for rep in reports:
+            rep["refreshed"] = today
+            rep["open_targets_release"] = ot_release
             old = prev.get(rep["slug"])
             if old:
                 rep["identifiers_before"] = old["identifiers_before"]
@@ -348,7 +371,17 @@ async def main_async(slugs: list[str] | None, dry_run: bool) -> int:
                 if rep["hpo"]["before"] != old["hpo"]["before"]:
                     rep["hpo"] = {**rep["hpo"], "before": old["hpo"]["before"]}
             prev[rep["slug"]] = rep
-        manifest["pages"] = [prev[k] for k in sorted(prev)]
+        reruns = old_manifest.get("reruns", []) + [
+            {"refreshed": today, "open_targets_release": ot_release, "slugs": [r["slug"] for r in reports]}
+        ]
+        manifest = {
+            "refreshed": old_manifest.get("refreshed", today),
+            "open_targets_release": old_manifest.get("open_targets_release", ot_release),
+            "monarch_api": manifest["monarch_api"],
+            "ols": manifest["ols"],
+            "reruns": reruns,
+            "pages": [prev[k] for k in sorted(prev)],
+        }
     if not dry_run:
         MANIFEST.write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")
     else:
