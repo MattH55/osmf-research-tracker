@@ -190,7 +190,7 @@
     var out = [cols.join(',')];
     rows.forEach(function (r) {
       var vals = [CONDS[r.d] ? CONDS[r.d].short : r.d, r.n, r.ty, r.m || '', r.tier, r.sc, r.tb[0], r.tb[1], r.tb[2], r.tb[3], r.tb[4], r.ph3, r.lit, r.ap ? 'yes' : 'no',
-        r.pu ? 'https://research.opensourcemed.info' + r.pu : '', r.au ? 'https://research.opensourcemed.info' + r.au : ''];
+        r.pu ? location.origin + r.pu : '', r.au ? location.origin + r.au : ''];
       out.push(vals.map(function (v) { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','));
     });
     var blob = new Blob([out.join('\n')], { type: 'text/csv' });
