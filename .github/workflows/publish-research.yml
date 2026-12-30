@@ -1,0 +1,64 @@
+# Builds the copy of the tracker served at opensourcemed.info/research/, checks
+# it, and uploads the changed files over FTPS.
+#
+# Runs after every Pages deploy, so it follows the daily update, the price and
+# weekly-post jobs, and every merge. On a pull request it builds and checks only.
+#
+# Uploads only when BOTH are set in the repository settings:
+#   variable  PUBLISH_RESEARCH = true
+#   secrets   OSMF_FTP_HOST, OSMF_FTP_USER, OSMF_FTP_PASS
+name: Publish /research/ copy
+
+on:
+  workflow_run:
+    workflows: ["Deploy GitHub Pages"]
+    types: [completed]
+  pull_request:
+    paths:
+      - "scripts/*_research_mount.py"
+      - "config/research-mount.json"
+      - ".github/workflows/publish-research.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-research-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: python scripts/build_research_mount.py
+      - name: Check
+        run: python scripts/check_research_mount.py
+      - name: Keep the check results and the old-to-new address list
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-mount-check
+          path: |
+            dist/research-url-map.csv
+            dist/research-check.json
+            dist/research-problems.txt
+      - name: Upload to the main site
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PUBLISH_RESEARCH == 'true' }}
+        env:
+          OSMF_FTP_HOST: ${{ secrets.OSMF_FTP_HOST }}
+          OSMF_FTP_USER: ${{ secrets.OSMF_FTP_USER }}
+          OSMF_FTP_PASS: ${{ secrets.OSMF_FTP_PASS }}
+        run: python scripts/deploy_research_mount.py
