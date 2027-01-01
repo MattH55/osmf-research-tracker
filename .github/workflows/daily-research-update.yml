@@ -127,6 +127,10 @@ jobs:
       # Pages deploy has to be dispatched explicitly or the live site stays stale.
       - name: Trigger GitHub Pages deploy
         if: steps.commit.outputs.committed == 'true'
-        run: gh workflow run deploy-pages.yml --ref main
+        # The upload to opensourcemed.info/research/ is started here too: GitHub does
+        # not start it after a Pages deploy that a job like this one dispatched.
+        run: |
+          gh workflow run deploy-pages.yml --ref main
+          gh workflow run publish-research.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}
