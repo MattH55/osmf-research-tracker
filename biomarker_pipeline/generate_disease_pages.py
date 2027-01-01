@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from disease_pipeline.adapters.burden.loader import get_burden_for_slug
-from disease_pipeline.adapters.remission.hero import hero_burden_html, hero_remission_html
+from disease_pipeline.adapters.remission.hero import hero_burden_html, hero_remission_html, link_pmids
 from disease_pipeline.light_theme import LIGHT_CSS, restyle_html
 from disease_pipeline.site_nav import GOOGLE_ANALYTICS_SNIPPET
 
@@ -547,7 +547,7 @@ def build_page(
       </div>
       <div class="rem-cell">
         <div class="label">Best-intervention remission</div>
-        <div class="value">{best or "—"}</div>
+        <div class="value">{link_pmids(best) or "—"}</div>
       </div>
       <div class="rem-cell">
         <div class="label">Gap size</div>

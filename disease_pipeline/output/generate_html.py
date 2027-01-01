@@ -14,7 +14,7 @@ from ..published_conditions import (
     on_db100_index,
 )
 from ..adapters.burden.loader import get_burden_for_slug
-from ..adapters.remission.hero import hero_burden_html, hero_remission_html
+from ..adapters.remission.hero import hero_burden_html, hero_remission_html, link_pmids
 from ..light_theme import LIGHT_CSS, restyle_html
 from ..adapters.remission.slug_map import display_names_for_slug
 from ..display_np_names import resolve_np_display_name
@@ -520,7 +520,7 @@ def _remission_section(data: dict) -> str:
         return f"""
         <div class="rem-cell">
           <div class="label">{_esc(label)}</div>
-          <div class="value">{_esc(value) or "—"}</div>
+          <div class="value">{link_pmids(_esc(value)) or "—"}</div>
         </div>"""
 
     grid = "".join([
