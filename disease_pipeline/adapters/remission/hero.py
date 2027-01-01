@@ -9,6 +9,15 @@ def _esc(text: str | None) -> str:
     return html.escape(str(text or ""))
 
 
+def link_pmids(escaped: str) -> str:
+    """Turn "PMID 12345678" in already-escaped text into a PubMed link."""
+    return re.sub(
+        r"\bPMID (\d{5,9})\b",
+        r'<a href="https://pubmed.ncbi.nlm.nih.gov/\1/" target="_blank" rel="noopener">PMID \1</a>',
+        escaped,
+    )
+
+
 def _truncate(text: str, max_len: int = 120) -> str:
     text = re.sub(r"\s+", " ", text.strip())
     if len(text) <= max_len:
